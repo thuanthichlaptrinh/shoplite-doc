@@ -4,14 +4,14 @@
 
 ## 1. Thông tin màn hình
 
-| Hạng mục   | Nội dung                       |
-| ---------- | ------------------------------ |
-| Screen ID  | AD-00                          |
-| App        | admin / seller / buyer         |
-| Đường dẫn  | `/...`                         |
-| Người dùng | ADMIN / SELLER / BUYER / Khách |
-| Milestone  | M0                             |
-| Trạng thái | Nháp / Đã chốt / Đã làm        |
+| Hạng mục   | Nội dung                                      |
+| ---------- | --------------------------------------------- |
+| Screen ID  | AD-00                                         |
+| App        | admin / seller / buyer                        |
+| Đường dẫn  | `/...`                                        |
+| Người dùng | Nhân viên có quyền … / SELLER / BUYER / Khách |
+| Milestone  | M0                                            |
+| Trạng thái | Nháp / Đã chốt / Đã làm                       |
 
 ## 2. Mục đích
 
