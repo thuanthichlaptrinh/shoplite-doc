@@ -73,7 +73,7 @@ Mục không ghi gì là đã có trong source. **(GĐ n)** là dự kiến thê
 
 ## Infrastructure / DevOps
 
-- Containerization: Docker, Docker Compose cho local
+- Containerization: Docker, Docker Compose cho API và PostgreSQL ở local. Frontend chạy bằng `pnpm dev`
 - Version Control: Git + GitHub
 - CI/CD: GitHub Actions (GĐ 7)
 - Cloud Service: AWS (GĐ 7)

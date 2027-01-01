@@ -91,11 +91,7 @@ Không áp dụng.
 - Test case: [Sản phẩm](../../../../testing/test-case/04-product.md)
 - Task: M1-API-08, M1-UI-04
 
-**Cần sửa khi nối API**, vì giao diện đang hiện đủ bộ lọc của mọi milestone:
-
-- Ẩn khoảng giá tới M3, đánh giá tới M6, Phổ biến và Bán chạy tới M4. Gửi các tham số này sớm hơn thì API trả 422.
-- Đổi cách sắp xếp mặc định từ `popular` sang `newest`.
-- `category_id=0` trên thanh địa chỉ đang được coi là hợp lệ. Phải bỏ qua.
+**Khi dùng API thật**, giao diện chỉ hiện bộ lọc và cách sắp xếp mà API đã có (`app/config/features.ts` của app người mua): khoảng giá ẩn tới M3, Phổ biến và Bán chạy tới M4, đánh giá tới M6. Link cũ có các tham số này vẫn mở được, vì chúng bị bỏ qua trước khi gọi API. Dữ liệu mẫu thì hiện đủ.
 
 ## 13. Chưa chốt
 

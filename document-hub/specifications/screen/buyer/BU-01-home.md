@@ -95,12 +95,12 @@ Không áp dụng.
 - Test case: [Sản phẩm](../../../../testing/test-case/04-product.md)
 - Task: M1-API-08, M1-UI-04
 
-**Cần sửa khi nối API**, vì giao diện đang chạy bằng dữ liệu mẫu:
+**Khi dùng API thật**, phần chưa có dữ liệu được ẩn (`app/config/features.ts` của app người mua):
 
-- Banner đang trỏ tới `id` danh mục của dữ liệu mẫu. Đổi sang tìm theo `slug`.
-- Khối flash sale đang lấy sản phẩm bán chạy và đồng hồ giả. Ẩn tới M7.
-- Thẻ sản phẩm phải ẩn được các phần chưa có dữ liệu: nơi bán, đã bán, điểm đánh giá, nhãn giảm giá.
-- Khối gợi ý đang xếp theo `popular`. Đổi sang `newest`.
+- Khối flash sale ẩn tới M7.
+- Thẻ sản phẩm chỉ hiện nơi bán, đã bán, điểm đánh giá, nhãn giảm giá khi API có trả về.
+- Banner tìm danh mục theo `slug`. Không có danh mục nào khớp thì banner chính dẫn tới trang tìm kiếm, banner phụ ẩn.
+- Bấm vào sản phẩm ra thông báo trang chi tiết đang được xây dựng, tới khi có [BU-04-API-01](../../api/buyer/BU-04-API-01-get-product.md) ở M3.
 
 ## 13. Chưa chốt
 
