@@ -39,7 +39,7 @@ Chưa đặt ngày hoàn thành vì tùy thời gian học của bạn mỗi tu�
 
 **Đặc tả:** [Catalog](../document-hub/specifications/business-rules/01-catalog.md), phần M1
 
-Backend đã xong: danh mục, sản phẩm, API xem hàng cho người mua. Còn lại là nối giao diện (M1-UI-03, M1-UI-04).
+Đã xong: admin quản lý danh mục và sản phẩm, người mua xem và tìm hàng bằng dữ liệu thật.
 
 **Để học từ code có sẵn:** đọc [README của `src/modules/catalog`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/src/modules/catalog/README.md) theo thứ tự gợi ý, rồi [cách thêm một tính năng](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/docs/guides/add-a-feature.md).
 

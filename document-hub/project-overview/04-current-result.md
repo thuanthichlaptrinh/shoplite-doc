@@ -1,16 +1,16 @@
 # Kết quả hiện tại
 
-Cập nhật 2027-01-01. Web đang trông thế nào, màn nào xem được, phần nào còn thiếu.
+Cập nhật 2027-01-02. Web đang trông thế nào, màn nào xem được, phần nào còn thiếu.
 
 ## Tóm tắt
 
-| Phần                | Tình trạng              | Chi tiết                                                                                                                             |
-| ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Giao diện           | **20 / 27 màn**         | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu                                                                                     |
-| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có                                                     |
-| Nối hai bên         | **6 màn**               | Đăng nhập, người dùng, role, danh mục của admin; đăng ký, đăng nhập của người mua. Bật bằng `VITE_USE_API=true` trong `.env` của app |
-| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                                                                        |
-| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                                                                          |
+| Phần                | Tình trạng              | Chi tiết                                                                                                                                                            |
+| ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giao diện           | **20 / 27 màn**         | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu                                                                                                                    |
+| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có                                                                                    |
+| Nối hai bên         | **9 màn**               | Đăng nhập, người dùng, role, danh mục, sản phẩm của admin; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Bật bằng `VITE_USE_API=true` trong `.env` của app |
+| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                                                                                                       |
+| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                                                                                                         |
 
 ## Xem web
 
@@ -49,6 +49,8 @@ Chạy trong `shoplite-ui`, không cần backend:
 ### BU-03 Đăng nhập
 
 ![Đăng nhập người mua](images/BU-03.webp)
+
+**Khi dùng API thật**, trang chủ và tìm kiếm chỉ hiện phần API đã có, và bấm vào sản phẩm ra thông báo đang xây dựng. Xem chi tiết và giỏ hàng thì dùng dữ liệu mẫu.
 
 **Còn thiếu:** đặt hàng, đơn của tôi, chi tiết đơn, kết quả thanh toán, đánh giá, thông báo, trang flash sale. Bấm "Mua hàng" hoặc "Đơn của tôi" hiện báo đang xây dựng.
 
@@ -98,6 +100,8 @@ Chạy trong `shoplite-ui`, không cần backend:
 
 ![Quản lý sản phẩm](images/AD-02.webp)
 
+![Form sản phẩm của admin](images/AD-02-form.webp)
+
 ### AD-01 Danh mục
 
 ![Danh mục](images/AD-01.webp)
@@ -114,19 +118,19 @@ Chạy trong `shoplite-ui`, không cần backend:
 
 ![Đăng nhập quản trị](images/AD-03.webp)
 
-Menu và nút hiện theo quyền của người đăng nhập. Tổng quan, shop, sản phẩm vẫn là dữ liệu mẫu.
+Menu và nút hiện theo quyền của người đăng nhập. Tổng quan, shop và việc ẩn sản phẩm vẫn là dữ liệu mẫu.
 
 ## Dùng thử trọn một luồng
 
 Phần đã làm đủ để thử các việc sau:
 
-| Luồng     | Các bước                                                     | Thử được     |
-| --------- | ------------------------------------------------------------ | ------------ |
-| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng    | Tới giỏ hàng |
-| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                           | Trọn luồng   |
-| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho          | Trọn luồng   |
-| Quản trị  | Khóa shop, ẩn sản phẩm, thêm danh mục, tạo role và nhân viên | Trọn luồng   |
+| Luồng     | Các bước                                                             | Thử được     |
+| --------- | -------------------------------------------------------------------- | ------------ |
+| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng            | Tới giỏ hàng |
+| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                                   | Trọn luồng   |
+| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho                  | Trọn luồng   |
+| Quản trị  | Khóa shop, thêm và ẩn sản phẩm, thêm danh mục, tạo role và nhân viên | Trọn luồng   |
 
 ## Việc tiếp theo
 
-Bước kế tiếp là **nối sản phẩm với API (M1-UI-03, M1-UI-04)**, rồi làm shop ở M3. Các việc khác ở [danh sách task](../../task-db/tasks.md).
+M1 và M2 đã xong cả hai phía. Bước kế tiếp là **shop và sản phẩm nhiều phân loại ở M3**, bắt đầu từ M3-API-01. Các việc khác ở [danh sách task](../../task-db/tasks.md).
