@@ -45,7 +45,7 @@ Khung dự án và CRUD danh mục đã có, dùng làm mẫu. Phần còn lại
 
 ### Hướng dẫn
 
-Đọc README của `src/modules/catalog` trong `shoplite-api` theo thứ tự gợi ý ở đó, rồi làm trong cùng module:
+Đọc [README của `src/modules/catalog`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/src/modules/catalog/README.md) trong `shoplite-api` theo thứ tự gợi ý ở đó, rồi làm trong cùng module:
 
 1. Thêm model `Product` vào `prisma/schema/catalog.prisma`, chạy `pnpm db:migrate --name create_mst_product --create-only`, thêm partial unique index cho `slug`, rồi chạy `pnpm db:migrate`.
 2. Viết entity `Product` và các luật trong `domain/`, kèm unit test.

@@ -41,4 +41,4 @@ Viết spec **trước mỗi milestone**, không viết hết từ đầu, vì l
 | [06-engagement](business-rules/06-engagement.md) | `REV`, `VOU`, `NOTI` | M6, phác thảo |
 | [07-flash-sale](business-rules/07-flash-sale.md) | `FS`                 | M7, phác thảo |
 
-Quy ước chung cho mọi API (envelope, lỗi, phân trang, `lock_version`) nằm ở `docs/api-conventions.md` của `shoplite-api`. Tiền luôn là số nguyên, đơn vị đồng.
+Quy ước chung cho mọi API (envelope, lỗi, phân trang, `lock_version`) nằm ở [`docs/api-conventions.md`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/docs/api-conventions.md) của `shoplite-api`. Tiền luôn là số nguyên, đơn vị đồng.

@@ -48,7 +48,7 @@ Lúc đầu chỉ có `apps/admin`, API và PostgreSQL. Các phần khác thêm 
 
 **Sau MVP, M5–M7:** thanh toán online, email, đánh giá, voucher, thông báo, flash sale, deploy.
 
-**Không làm:** kết nối đơn vị vận chuyển, hoàn tiền tự động, rút tiền cho người bán, quảng cáo, livestream, app di động, nhiều ngôn ngữ, gợi ý sản phẩm bằng AI. Repo `shoplite-rag` chưa có phạm vi, xem lại sau MVP.
+**Không làm:** kết nối đơn vị vận chuyển, hoàn tiền tự động, rút tiền cho người bán, quảng cáo, livestream, app di động, nhiều ngôn ngữ, gợi ý sản phẩm bằng AI. Repo [`shoplite-rag`](https://github.com/thuanthichlaptrinh/shoplite-rag) chưa có phạm vi, xem lại sau MVP.
 
 ## Điểm cần chốt
 

@@ -1,6 +1,6 @@
 > Mẫu đặc tả API. Dòng bắt đầu bằng `>` là hướng dẫn, xóa khi viết thật. Giữ nguyên số mục; mục không dùng thì ghi `Không áp dụng`.
 >
-> Không chép lại điều giống mọi API (envelope, status chung, phân trang, header): chúng nằm ở `docs/api-conventions.md` của `shoplite-api`. Phép thử cho mỗi dòng: bỏ đi thì người viết code có làm sai không? Không thì bỏ.
+> Không chép lại điều giống mọi API (envelope, status chung, phân trang, header): chúng nằm ở [`docs/api-conventions.md`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/docs/api-conventions.md) của `shoplite-api`. Phép thử cho mỗi dòng: bỏ đi thì người viết code có làm sai không? Không thì bỏ.
 
 # <API-ID>: <Tên API>
 

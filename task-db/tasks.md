@@ -2,7 +2,7 @@
 
 Nơi duy nhất ghi trạng thái. `[ ]` chưa làm, `[~]` đang làm, `[x]` xong. Làm lần lượt từ trên xuống; trong một milestone, làm API trước rồi tới UI dùng nó.
 
-Mã: `API` ở `shoplite-api`, `UI` ở `shoplite-ui`, `QA` là kiểm thử, `OPS` là hạ tầng. Cột quy tắc dẫn tới [đặc tả](../document-hub/specifications/README.md).
+Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api), `UI` ở [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui), `QA` là kiểm thử, `OPS` là hạ tầng. Cột quy tắc dẫn tới [đặc tả](../document-hub/specifications/README.md).
 
 **Việc tiếp theo: M1-API-03.**
 

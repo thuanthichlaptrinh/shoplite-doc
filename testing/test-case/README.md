@@ -72,13 +72,13 @@ Gom theo **nghiệp vụ ▸ luồng ▸ case**. Mỗi file là một nghiệp v
 
 ## Đọc trước
 
-| Mục           | Nội dung                                                                                          |
-| ------------- | ------------------------------------------------------------------------------------------------- |
-| Trình duyệt   | Chrome                                                                                            |
-| Chạy hệ thống | Theo README của `shoplite-api` và `shoplite-ui`                                                   |
-| App admin     | http://localhost:5274                                                                             |
-| Dữ liệu mẫu   | `pnpm db:seed` trong `shoplite-api`: Điện tử (Điện thoại, Laptop), Thời trang (Áo, Giày), Nhà cửa |
-| Tài khoản     | Chưa có, thêm ở M2                                                                                |
+| Mục           | Nội dung                                                                                                                                                   |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trình duyệt   | Chrome                                                                                                                                                     |
+| Chạy hệ thống | Theo README của [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api) và [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui) |
+| App admin     | http://localhost:5274                                                                                                                                      |
+| Dữ liệu mẫu   | `pnpm db:seed` trong `shoplite-api`: Điện tử (Điện thoại, Laptop), Thời trang (Áo, Giày), Nhà cửa                                                          |
+| Tài khoản     | Chưa có, thêm ở M2                                                                                                                                         |
 
 ## Cách ghi từng cột
 
