@@ -13,7 +13,7 @@ Gom theo **nghiệp vụ ▸ luồng ▸ case**. Mỗi file là một nghiệp v
 | --- | --: | --: | --: | --: | --: |
 | [0. Luồng xuyên suốt toàn hệ thống](00-end-to-end.md) | 1 | 0 | 0 | 0 | 1 |
 | [1. Tài khoản, đăng nhập](01-account.md) | 5 | 0 | 0 | 0 | 5 |
-| [2. Phân quyền, tách dữ liệu](02-permission.md) | 3 | 0 | 0 | 0 | 3 |
+| [2. Phân quyền, tách dữ liệu](02-permission.md) | 14 | 0 | 0 | 0 | 14 |
 | [3. Danh mục](03-category.md) | 12 | 0 | 0 | 0 | 12 |
 | [4. Sản phẩm](04-product.md) | 7 | 0 | 0 | 0 | 7 |
 | [5. Shop](05-shop.md) | 1 | 0 | 0 | 0 | 1 |
@@ -21,7 +21,7 @@ Gom theo **nghiệp vụ ▸ luồng ▸ case**. Mỗi file là một nghiệp v
 | [7. Xử lý đơn hàng](07-order.md) | 3 | 0 | 0 | 0 | 3 |
 | [8. Giao diện chung](08-ui.md) | 1 | 0 | 0 | 0 | 1 |
 | [9. Chờ: chức năng chưa có trong MVP](09-waiting.md) | 0 | 0 | 0 | 0 | 0 |
-| **Tổng** | **40** | **0** | **0** | **0** | **40** |
+| **Tổng** | **51** | **0** | **0** | **0** | **51** |
 
 ### Theo luồng
 
@@ -33,6 +33,8 @@ Gom theo **nghiệp vụ ▸ luồng ▸ case**. Mỗi file là một nghiệp v
 | [2.1](02-permission.md) | Chặn theo vai trò | M2 | 1 | 0 | 0 | 0 | 1 |
 | [2.2](02-permission.md) | Shop này không đụng được dữ liệu shop kia | M3 | 1 | 0 | 0 | 0 | 1 |
 | [2.3](02-permission.md) | Người mua này không đụng được đơn người kia | M4 | 1 | 0 | 0 | 0 | 1 |
+| [2.4](02-permission.md) | Tạo nhân viên, khóa, đổi role | M2 | 6 | 0 | 0 | 0 | 6 |
+| [2.5](02-permission.md) | Tạo role, chọn quyền | M2 | 5 | 0 | 0 | 0 | 5 |
 | [3.1](03-category.md) | Xem, tìm, chuyển trang | M1 | 2 | 0 | 0 | 0 | 2 |
 | [3.2](03-category.md) | Thêm danh mục | M1 | 3 | 0 | 0 | 0 | 3 |
 | [3.3](03-category.md) | Sửa, chuyển danh mục cha | M1 | 4 | 0 | 0 | 0 | 4 |
