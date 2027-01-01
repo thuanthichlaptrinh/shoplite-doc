@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-11-API-01 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -48,9 +49,7 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên          | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                            |
-| ------------ | ------- | -------- | -------- | -------------------------------------------------------------------------------------------------- |
-| `assignable` | boolean | Không    | `false`  | `true` thì chỉ trả role **người gọi gán được**: bỏ `BUYER`, `SELLER` và role có quyền cao hơn mình |
+Không áp dụng. Muốn lấy các role mình gán được thì dùng [AD-11-API-07](AD-11-API-07-list-assignable-roles.md).
 
 ## 5. Request body
 
@@ -82,13 +81,11 @@ Mỗi phần tử:
 
 ### 6.3 Mã lỗi
 
-| Status | `code`              | Khi nào                                  | `field` / `message_key`      | Frontend xử lý     |
-| ------ | ------------------- | ---------------------------------------- | ---------------------------- | ------------------ |
-| 422    | `VALIDATION_FAILED` | Query sai quy tắc 4.4 hoặc có tham số lạ | Tên tham số / `validation.*` | Hiện khung lỗi tải |
+Không có lỗi riêng.
 
 ## 7. Validation
 
-Theo 4.3, 4.4 và 5.2.
+Không có.
 
 ## 8. Quy tắc nghiệp vụ
 
@@ -100,9 +97,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                                                                | Phạm vi dữ liệu |
-| -------------------------------------------------------------------------------------- | --------------- |
-| Nhân viên có quyền `role.view`. Với `assignable=true` thì `user.assign_role` cũng được | Mọi role        |
+| Vai trò                        | Phạm vi dữ liệu |
+| ------------------------------ | --------------- |
+| Nhân viên có quyền `role.view` | Mọi role        |
 
 ## 10. Xử lý
 
@@ -139,7 +136,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+Có feature test trong `staff.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

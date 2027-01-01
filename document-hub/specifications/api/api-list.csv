@@ -17,22 +17,23 @@ AD-04-API-02,Quản trị,POST,/admin/shops/{id}/suspend,Khóa shop,AD-04,shop.m
 AD-04-API-03,Quản trị,POST,/admin/shops/{id}/activate,Mở lại shop,AD-04,shop.moderate,SHOP-04,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-03-activate-shop.md
 AD-04-API-04,Quản trị,GET,/admin/shops/summary,"Số shop theo trạng thái, doanh số 30 ngày",AD-04,shop.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-04-shop-summary.md
 AD-05-API-01,Quản trị,GET,/admin/dashboard,Số liệu toàn sàn theo `days`,AD-05,dashboard.view,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-05-API-01-dashboard.md
-AD-09-API-01,Quản trị,GET,/admin/users,"Danh sách, tìm, lọc theo role, trạng thái",AD-09,user.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-01-list-users.md
-AD-09-API-02,Quản trị,GET,/admin/users/{id},"Chi tiết, kèm shop, số đơn, thay đổi gần đây",AD-09,user.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-02-get-user.md
-AD-09-API-03,Quản trị,POST,/admin/users,"Tạo nhân viên, sinh mật khẩu tạm",AD-09,user.manage,USER-01; USER-02; USER-07; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-03-create-user.md
-AD-09-API-04,Quản trị,PUT,/admin/users/{id},"Sửa họ tên, email",AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-04-update-user.md
-AD-09-API-05,Quản trị,DELETE,/admin/users/{id},Xóa mềm,AD-09,user.manage,USER-04 → USER-06; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-05-delete-user.md
-AD-09-API-06,Quản trị,POST,/admin/users/{id}/lock,"Khóa, đăng xuất mọi thiết bị",AD-09,user.manage,USER-03 → USER-05; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-06-lock-user.md
-AD-09-API-07,Quản trị,POST,/admin/users/{id}/unlock,Mở khóa,AD-09,user.manage,USER-03; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-07-unlock-user.md
-AD-09-API-08,Quản trị,PUT,/admin/users/{id}/roles,"Gán, gỡ role",AD-09,user.assign_role,USER-04; USER-05; USER-07 → USER-09; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-08-assign-roles.md
-AD-09-API-09,Quản trị,POST,/admin/users/{id}/reset-password,Cấp lại mật khẩu tạm cho nhân viên,AD-09,user.manage,USER-02; USER-04; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-09-reset-password.md
-AD-09-API-10,Quản trị,POST,/admin/users/{id}/revoke-sessions,Đăng xuất khỏi mọi thiết bị,AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-10-revoke-sessions.md
-AD-11-API-01,Quản trị,GET,/admin/roles,"Danh sách role kèm quyền, số người dùng",AD-11; AD-09,role.view,ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-01-list-roles.md
-AD-11-API-02,Quản trị,GET,/admin/roles/{id},Chi tiết role,AD-11,role.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-02-get-role.md
-AD-11-API-03,Quản trị,POST,/admin/roles,"Tạo role, chọn quyền",AD-11,role.manage,ROLE-01; ROLE-03; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-03-create-role.md
-AD-11-API-04,Quản trị,PUT,/admin/roles/{id},"Sửa role, đổi quyền",AD-11,role.manage,ROLE-02; ROLE-03; ROLE-05; ROLE-06,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-04-update-role.md
-AD-11-API-05,Quản trị,DELETE,/admin/roles/{id},Xóa role không còn ai giữ,AD-11,role.manage,ROLE-02; ROLE-04,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-05-delete-role.md
-AD-11-API-06,Quản trị,GET,/admin/permissions,Danh sách quyền theo nhóm,AD-11,role.view,ROLE-01,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-06-list-permissions.md
+AD-09-API-01,Quản trị,GET,/admin/users,"Danh sách, tìm, lọc theo role, trạng thái",AD-09,user.view,,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-01-list-users.md
+AD-09-API-02,Quản trị,GET,/admin/users/{id},"Chi tiết, kèm shop, số đơn, thay đổi gần đây",AD-09,user.view,,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-02-get-user.md
+AD-09-API-03,Quản trị,POST,/admin/users,"Tạo nhân viên, sinh mật khẩu tạm",AD-09,user.manage; user.assign_role,USER-01; USER-02; USER-07; ROLE-05,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-03-create-user.md
+AD-09-API-04,Quản trị,PUT,/admin/users/{id},"Sửa họ tên, email",AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-04-update-user.md
+AD-09-API-05,Quản trị,DELETE,/admin/users/{id},Xóa mềm,AD-09,user.manage,USER-04 → USER-06; USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-05-delete-user.md
+AD-09-API-06,Quản trị,POST,/admin/users/{id}/lock,"Khóa, đăng xuất mọi thiết bị",AD-09,user.manage,USER-03 → USER-05; USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-06-lock-user.md
+AD-09-API-07,Quản trị,POST,/admin/users/{id}/unlock,Mở khóa,AD-09,user.manage,USER-03; USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-07-unlock-user.md
+AD-09-API-08,Quản trị,PUT,/admin/users/{id}/roles,"Gán, gỡ role",AD-09,user.assign_role,USER-04; USER-05; USER-07 → USER-09; ROLE-05,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-08-assign-roles.md
+AD-09-API-09,Quản trị,POST,/admin/users/{id}/reset-password,Cấp lại mật khẩu tạm cho nhân viên,AD-09,user.manage,USER-02; USER-04; USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-09-reset-password.md
+AD-09-API-10,Quản trị,POST,/admin/users/{id}/revoke-sessions,Đăng xuất khỏi mọi thiết bị,AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-09-API-10-revoke-sessions.md
+AD-11-API-01,Quản trị,GET,/admin/roles,"Danh sách role kèm quyền, số người dùng",AD-11; AD-09,role.view,ROLE-05,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-01-list-roles.md
+AD-11-API-02,Quản trị,GET,/admin/roles/{id},Chi tiết role,AD-11,role.view,,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-02-get-role.md
+AD-11-API-03,Quản trị,POST,/admin/roles,"Tạo role, chọn quyền",AD-11,role.manage,ROLE-01; ROLE-03; ROLE-05,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-03-create-role.md
+AD-11-API-04,Quản trị,PUT,/admin/roles/{id},"Sửa role, đổi quyền",AD-11,role.manage,ROLE-02; ROLE-03; ROLE-05; ROLE-06,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-04-update-role.md
+AD-11-API-05,Quản trị,DELETE,/admin/roles/{id},Xóa role không còn ai giữ,AD-11,role.manage,ROLE-02; ROLE-04,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-05-delete-role.md
+AD-11-API-06,Quản trị,GET,/admin/permissions,Danh sách quyền theo nhóm,AD-11,role.view,ROLE-01,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-06-list-permissions.md
+AD-11-API-07,Quản trị,GET,/admin/roles/assignable,Role mà người gọi được phép gán,AD-09,user.assign_role,USER-07; ROLE-05,M2,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-11-API-07-list-assignable-roles.md
 SE-02-API-01,Người bán,GET,/seller/shop,Shop của tôi,SE-01; SE-02; mọi màn,Đã đăng nhập,SHOP-06,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-01-get-my-shop.md
 SE-02-API-02,Người bán,POST,/seller/shop,Mở shop,SE-02,Đã đăng nhập,SHOP-01 → SHOP-03; SHOP-07,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-02-open-shop.md
 SE-02-API-03,Người bán,PUT,/seller/shop,Sửa thông tin shop,SE-02,SELLER,SHOP-03; SHOP-07,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-03-update-shop.md
@@ -73,12 +74,12 @@ BU-09-API-01,Người mua,GET,/buyer/checkouts/{id},Trạng thái thanh toán,BU
 BU-09-API-02,Người mua,POST,/buyer/checkouts/{id}/cancel,Hủy khi đang chờ thanh toán,BU-08; BU-09,BUYER,PAY-07,M5,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-09-API-02-cancel-checkout.md
 BU-10-API-01,Người mua,POST,/buyer/order-items/{id}/review,Gửi đánh giá,BU-10,BUYER,REV-01; REV-02,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-10-API-01-create-review.md
 BU-12-API-01,Người mua,GET,/buyer/flash-sales/current,Đợt đang chạy và sản phẩm,BU-12; BU-01,Khách,FS-01; FS-04,M7,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-12-API-01-current-flash-sale.md
-AUTH-API-01,Tài khoản,POST,/auth/register,Đăng ký,BU-02,Khách,AUTH-01 → AUTH-03,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-01-register.md
-AUTH-API-02,Tài khoản,POST,/auth/login,Đăng nhập,AD-03; SE-01; BU-03,Khách,AUTH-04 → AUTH-06,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-02-login.md
-AUTH-API-03,Tài khoản,POST,/auth/refresh,Đổi token mới,Mọi app,Refresh token,AUTH-07; AUTH-10,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-03-refresh.md
-AUTH-API-04,Tài khoản,POST,/auth/logout,Đăng xuất,Mọi app,Đã đăng nhập,AUTH-08,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-04-logout.md
-AUTH-API-05,Tài khoản,GET,/auth/me,Thông tin và vai trò của mình,Mọi app,Đã đăng nhập,AUTH-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-05-me.md
-AUTH-API-06,Tài khoản,POST,/auth/password/change,"Đổi mật khẩu, thu hồi các phiên khác",AD-03; BU-16,Đã đăng nhập,AUTH-03; USER-02,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-06-change-password.md
+AUTH-API-01,Tài khoản,POST,/auth/register,Đăng ký,BU-02,Khách,AUTH-01 → AUTH-03,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-01-register.md
+AUTH-API-02,Tài khoản,POST,/auth/login,Đăng nhập,AD-03; SE-01; BU-03,Khách,AUTH-04 → AUTH-06,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-02-login.md
+AUTH-API-03,Tài khoản,POST,/auth/refresh,Đổi token mới,Mọi app,Refresh token,AUTH-07; AUTH-10,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-03-refresh.md
+AUTH-API-04,Tài khoản,POST,/auth/logout,Đăng xuất,Mọi app,Đã đăng nhập,AUTH-08,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-04-logout.md
+AUTH-API-05,Tài khoản,GET,/auth/me,Thông tin và vai trò của mình,Mọi app,Đã đăng nhập,AUTH-09,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-05-me.md
+AUTH-API-06,Tài khoản,POST,/auth/password/change,"Đổi mật khẩu, thu hồi các phiên khác",AD-03; BU-16,Đã đăng nhập,AUTH-03; USER-02,M2,Trong kế hoạch,Có,document-hub/specifications/api/auth/AUTH-API-06-change-password.md
 NOTI-API-01,Thông báo,GET,/notifications,"Thông báo của tôi, kèm số chưa đọc",BU-11,Đã đăng nhập,NOTI-02,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-01-list-notifications.md
 NOTI-API-02,Thông báo,POST,/notifications/{id}/read,Đánh dấu đã đọc,BU-11,Đã đăng nhập,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-02-read-notification.md
 NOTI-API-03,Thông báo,POST,/notifications/read-all,Đánh dấu đọc hết,BU-11,Đã đăng nhập,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-03-read-all.md

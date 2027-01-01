@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-09-API-02 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -28,7 +29,7 @@
 
 ### 3.2 Mô tả
 
-Trả một người dùng, kèm shop, số đơn, số phiên đang mở và các lần bị tác động gần nhất.
+Trả một người dùng, kèm số phiên đang mở và các lần bị tác động gần nhất. Shop có từ M3, số đơn từ M4.
 
 ## 4. Endpoint
 
@@ -74,8 +75,6 @@ Không áp dụng.
     "last_login_at": "2027-01-01T08:00:00.000Z",
     "lock_version": 0,
     "created_at": "2027-01-01T03:00:00.000Z",
-    "shop": { "id": 3, "name": "Tiệm Nhà Mây", "status": "ACTIVE" },
-    "order_count": 8,
     "active_sessions": 2,
     "recent_changes": [
       {
@@ -91,18 +90,18 @@ Không áp dụng.
 
 ### 6.2 Định nghĩa trường
 
-| Trường                                   | Cột DB                      | Kiểu     | Cho null | Mô tả                                |
-| ---------------------------------------- | --------------------------- | -------- | -------- | ------------------------------------ |
-| `id`, `email`, `full_name`, `created_at` | Cùng tên                    | -        | Không    |                                      |
-| `status`                                 | `status`                    | string   | Không    | `ACTIVE`, `LOCKED`                   |
-| `roles[]`                                | `mst_user_role`, `mst_role` | array    | Không    | Gồm cả `BUYER`, `SELLER`             |
-| `must_change_password`                   | Cùng tên                    | boolean  | Không    | Đang dùng mật khẩu tạm               |
-| `last_login_at`                          | Cùng tên                    | datetime | Có       | `null` là chưa đăng nhập lần nào     |
-| `lock_version`                           | Cùng tên                    | integer  | Không    | Gửi lại khi sửa, xóa                 |
-| `shop`                                   | `mst_shop`                  | object   | Có       | Qua `public-api` của `shop`, từ M3   |
-| `order_count`                            | `t_order`                   | integer  | Không    | Qua `ordering`, từ M4; trước đó là 0 |
-| `active_sessions`                        | `tmp_refresh_token`         | integer  | Không    | Số phiên còn hạn                     |
-| `recent_changes[]`                       | `t_audit_log`               | array    | Không    | Tối đa 10 dòng, mới nhất trước       |
+| Trường                                   | Cột DB                      | Kiểu     | Cho null | Mô tả                                  |
+| ---------------------------------------- | --------------------------- | -------- | -------- | -------------------------------------- |
+| `id`, `email`, `full_name`, `created_at` | Cùng tên                    | -        | Không    |                                        |
+| `status`                                 | `status`                    | string   | Không    | `ACTIVE`, `LOCKED`                     |
+| `roles[]`                                | `mst_user_role`, `mst_role` | array    | Không    | Gồm cả `BUYER`, `SELLER`               |
+| `must_change_password`                   | Cùng tên                    | boolean  | Không    | Đang dùng mật khẩu tạm                 |
+| `last_login_at`                          | Cùng tên                    | datetime | Có       | `null` là chưa đăng nhập lần nào       |
+| `lock_version`                           | Cùng tên                    | integer  | Không    | Gửi lại khi sửa, xóa                   |
+| `shop`                                   | `mst_shop`                  | object   | Có       | **Từ M3**, qua `public-api` của `shop` |
+| `order_count`                            | `t_order`                   | integer  | Không    | **Từ M4**, qua `ordering`              |
+| `active_sessions`                        | `tmp_refresh_token`         | integer  | Không    | Số phiên còn hạn                       |
+| `recent_changes[]`                       | `t_audit_log`               | array    | Không    | Tối đa 10 dòng, mới nhất trước         |
 
 ### 6.3 Mã lỗi
 
@@ -165,7 +164,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+Có feature test trong `staff.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

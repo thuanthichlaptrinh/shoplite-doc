@@ -6,13 +6,14 @@
 | ---------- | ----------- |
 | API ID     | AUTH-API-03 |
 | Khu vực    | auth        |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -40,7 +41,7 @@ POST /api/v1/auth/refresh
 
 ### 4.2 Header
 
-Mọi API dùng cookie refresh kiểm tra thêm header `Origin` nằm trong danh sách app được phép, để trang khác không gửi hộ được.
+Mọi API dùng cookie refresh kiểm tra thêm header `Origin`: có gửi thì phải nằm trong `CORS_ORIGINS`, để trang khác không gửi hộ được. Trình duyệt luôn gửi header này với `POST`; công cụ dòng lệnh không gửi thì bỏ qua.
 
 ### 4.3 Path parameter
 
@@ -111,14 +112,15 @@ Không áp dụng.
 
 ### 10.1 Các bước
 
-1. Băm token trong cookie, tìm dòng tương ứng.
-2. Dòng đã dùng (`used_at` có giá trị): **token đã bị lộ hoặc gửi lại**. Thu hồi mọi dòng cùng `family_id`, rồi trả 401. Việc thu hồi phải được commit, không rollback theo lỗi.
-3. Dòng còn dùng được: `UPDATE … SET used_at = now() WHERE id = ? AND used_at IS NULL AND revoked_at IS NULL`. Cập nhật 0 dòng nghĩa là có request khác vừa dùng nó, quay lại bước 2.
-4. Thêm dòng mới cùng `family_id`.
+1. Băm token trong cookie, tìm phiên. Không có thì trả 401.
+2. **Khóa dòng người dùng** bằng `FOR UPDATE`, rồi đọc lại phiên. Nhờ vậy mỗi lúc chỉ một request của một người được đổi token: không token nào đổi được hai lần, và người đang bị khóa không kịp lấy token mới.
+3. Đã thu hồi, hết hạn, hoặc tài khoản không còn hoạt động: trả 401.
+4. Đã dùng rồi (`used_at` có giá trị): **token đã bị lộ hoặc gửi lại**. Thu hồi mọi token cùng `family_id`, rồi trả 401.
+5. Còn dùng được: ghi `used_at`, thêm token mới cùng `family_id`.
 
 ### 10.2 Transaction và khóa
 
-Một transaction cho bước 3 và 4. Việc thu hồi ở bước 2 là transaction riêng.
+Một transaction cho bước 2 tới 5. Lỗi 401 được ném **sau khi** transaction đã commit; ném bên trong thì việc thu hồi ở bước 4 bị rollback.
 
 ### 10.3 Bảng đọc và ghi
 
@@ -139,7 +141,7 @@ Không áp dụng.
 
 ## 11. Lịch sử và log
 
-Log mức cảnh báo `auth.refresh_reused` với `user_id`, `family_id`, IP.
+Log mức cảnh báo `auth.refresh_reused` với `user_id`, `family_id`.
 
 ## 12. Tác vụ nền, thông báo, hệ thống ngoài
 
@@ -147,7 +149,7 @@ Tác vụ hằng ngày xóa token hết hạn quá 30 ngày.
 
 ## 13. Ghi chú test
 
-TC-AUTH-003, TC-AUTH-006.
+TC-AUTH-003, TC-AUTH-006. Có feature test trong `auth.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

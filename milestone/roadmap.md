@@ -49,6 +49,8 @@ Backend đã xong: danh mục, sản phẩm, API xem hàng cho người mua. Cò
 
 **Đặc tả:** [Identity](../document-hub/specifications/business-rules/02-identity.md)
 
+Backend đã xong: đăng nhập, phiên, người dùng, role, quyền. Còn lại là giao diện (M2-UI-01 tới M2-UI-05).
+
 **Dễ sai:** lưu refresh token dạng gốc; quên đổi token khi làm mới; chỉ chặn ở giao diện mà không chặn ở API.
 
 **Xong khi:** người mua gọi API của admin nhận 403, chưa đăng nhập nhận 401, và mọi API `/admin` đều kiểm tra đúng quyền. Tạo được role mới, gán cho nhân viên, và thu hồi quyền có hiệu lực ngay.

@@ -1,4 +1,4 @@
-# Identity: tài khoản, người dùng, phân quyền (M2)
+# Identity: tài khoản, người dùng, phân quyền (M2, backend đã có)
 
 Module `identity`. Màn hình AD-03, AD-09, AD-11, SE-01, BU-02, BU-03.
 
@@ -22,17 +22,17 @@ Chưa làm: xác minh email, quên mật khẩu, đăng nhập Google. Giới h�
 
 ## Người dùng
 
-| Mã      | Quy tắc                                                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------------- |
-| USER-01 | Người có quyền `user.manage` tạo được tài khoản nhân viên. Hệ thống sinh mật khẩu tạm, chỉ hiện một lần |
-| USER-02 | Đăng nhập bằng mật khẩu tạm thì phải đổi mật khẩu trước khi làm việc khác                               |
-| USER-03 | Trạng thái `ACTIVE` hoặc `LOCKED`. Khóa thì thu hồi mọi phiên và không đăng nhập được                   |
-| USER-04 | Không tự khóa, tự xóa, tự đổi role của chính mình                                                       |
-| USER-05 | Luôn còn ít nhất một `SUPER_ADMIN` đang hoạt động, kể cả khi hai người thao tác cùng lúc                |
-| USER-06 | Chỉ xóa mềm được người chưa có shop và chưa có đơn hàng. Còn lại thì khóa                               |
-| USER-07 | `BUYER` có khi tạo tài khoản, `SELLER` có khi mở shop. Không gán hay gỡ hai role này bằng tay           |
-| USER-08 | Chỉ `SUPER_ADMIN` được sửa, khóa, xóa, đổi role của một `SUPER_ADMIN` khác                              |
-| USER-09 | Mọi thay đổi về người dùng và role ghi vào `t_audit_log`, trong cùng transaction                        |
+| Mã      | Quy tắc                                                                                                                                                     |
+| ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| USER-01 | Người có quyền `user.manage` tạo được tài khoản nhân viên. Hệ thống sinh mật khẩu tạm, chỉ hiện một lần                                                     |
+| USER-02 | Đăng nhập bằng mật khẩu tạm thì phải đổi mật khẩu trước khi làm việc khác                                                                                   |
+| USER-03 | Trạng thái `ACTIVE` hoặc `LOCKED`. Khóa thì thu hồi mọi phiên và không đăng nhập được                                                                       |
+| USER-04 | Không tự khóa, tự xóa, tự đổi role của chính mình                                                                                                           |
+| USER-05 | Luôn còn ít nhất một `SUPER_ADMIN` đang hoạt động, kể cả khi hai người thao tác cùng lúc                                                                    |
+| USER-06 | Chỉ xóa mềm được người chưa có shop và chưa có đơn hàng. Còn lại thì khóa                                                                                   |
+| USER-07 | `BUYER` có khi tạo tài khoản, `SELLER` có khi mở shop. Không gán hay gỡ hai role này bằng tay                                                               |
+| USER-08 | Chỉ sửa, khóa, xóa, đổi role, cấp lại mật khẩu được cho người có quyền **không cao hơn mình**. Riêng `SUPER_ADMIN` chỉ `SUPER_ADMIN` khác mới đụng tới được |
+| USER-09 | Mọi thay đổi về người dùng và role ghi vào `t_audit_log`, trong cùng transaction                                                                            |
 
 ## Role và quyền
 

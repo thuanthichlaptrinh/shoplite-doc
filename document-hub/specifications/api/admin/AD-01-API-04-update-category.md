@@ -140,9 +140,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                                      | Phạm vi dữ liệu       |
-| ------------------------------------------------------------ | --------------------- |
-| Nhân viên có quyền `category.manage` (từ M2, hiện chưa chặn) | Mọi danh mục chưa xóa |
+| Vai trò                              | Phạm vi dữ liệu       |
+| ------------------------------------ | --------------------- |
+| Nhân viên có quyền `category.manage` | Mọi danh mục chưa xóa |
 
 ## 10. Xử lý
 

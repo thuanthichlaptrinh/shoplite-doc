@@ -6,13 +6,14 @@
 | ---------- | ----------- |
 | API ID     | AUTH-API-02 |
 | Khu vực    | auth        |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -144,14 +145,15 @@ Không áp dụng.
 
 ### 10.2 Transaction và khóa
 
-Không cần transaction, chỉ một câu INSERT.
+Một transaction sau khi mật khẩu đã đúng: khóa dòng người dùng, **đọc lại** mật khẩu và trạng thái, ghi lần đăng nhập gần nhất, mở phiên. Nếu không đọc lại, người vừa bị khóa trong lúc đang so mật khẩu vẫn vào được.
 
 ### 10.3 Bảng đọc và ghi
 
-| Bảng                | Thao tác | Điều kiện                            |
-| ------------------- | -------- | ------------------------------------ |
-| `mst_user`          | SELECT   | `lower(email)`, `deleted_at IS NULL` |
-| `tmp_refresh_token` | INSERT   | `expires_at` sau 7 ngày              |
+| Bảng                | Thao tác                                    | Điều kiện                            |
+| ------------------- | ------------------------------------------- | ------------------------------------ |
+| `mst_user`          | SELECT                                      | `lower(email)`, `deleted_at IS NULL` |
+| `mst_user`          | SELECT … FOR UPDATE, UPDATE `last_login_at` | `id`                                 |
+| `tmp_refresh_token` | INSERT                                      | `expires_at` sau 7 ngày              |
 
 ### 10.4 Việc làm sau commit
 
@@ -163,7 +165,7 @@ Không áp dụng.
 
 ## 11. Lịch sử và log
 
-Log `auth.login_failed` kèm IP và mã băm của email, đủ để phát hiện dò mật khẩu mà không lưu email.
+Log `auth.login_failed` với `user_id`, hoặc `unknown` khi email không tồn tại. Không log email, mật khẩu.
 
 ## 12. Tác vụ nền, thông báo, hệ thống ngoài
 
@@ -171,7 +173,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-AUTH-002, TC-AUTH-005.
+TC-AUTH-002, TC-AUTH-005. Có feature test trong `auth.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

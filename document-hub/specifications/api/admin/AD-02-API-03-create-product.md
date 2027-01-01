@@ -142,9 +142,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                                     | Phạm vi dữ liệu |
-| ----------------------------------------------------------- | --------------- |
-| Nhân viên có quyền `product.manage` (từ M2, hiện chưa chặn) | Không giới hạn  |
+| Vai trò                             | Phạm vi dữ liệu |
+| ----------------------------------- | --------------- |
+| Nhân viên có quyền `product.manage` | Không giới hạn  |
 
 ## 10. Xử lý
 

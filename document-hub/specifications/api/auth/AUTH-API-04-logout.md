@@ -6,13 +6,14 @@
 | ---------- | ----------- |
 | API ID     | AUTH-API-04 |
 | Khu vực    | auth        |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -40,7 +41,7 @@ POST /api/v1/auth/logout
 
 ### 4.2 Header
 
-Mọi API dùng cookie refresh kiểm tra thêm header `Origin` nằm trong danh sách app được phép, để trang khác không gửi hộ được.
+Mọi API dùng cookie refresh kiểm tra thêm header `Origin`: có gửi thì phải nằm trong `CORS_ORIGINS`, để trang khác không gửi hộ được. Trình duyệt luôn gửi header này với `POST`; công cụ dòng lệnh không gửi thì bỏ qua.
 
 ### 4.3 Path parameter
 
@@ -124,7 +125,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case. Cần thử: đăng xuất rồi dùng lại cookie cũ nhận 401.
+Có feature test trong `auth.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

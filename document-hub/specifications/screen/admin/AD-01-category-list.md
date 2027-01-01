@@ -17,7 +17,7 @@ Admin xem, tìm, thêm, sửa và xóa danh mục sản phẩm. Thêm và sửa 
 
 ## 3. Điều kiện truy cập
 
-Cần đăng nhập và có quyền `category.view`. **Phần này làm ở M2**, hiện ai mở được app cũng vào được.
+Cần đăng nhập và có quyền `category.view`. API đã chặn; giao diện chưa có màn đăng nhập (M2-UI-02), nên hiện chỉ chạy bằng dữ liệu mẫu.
 
 ## 4. Di chuyển màn hình
 

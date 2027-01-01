@@ -4,13 +4,13 @@ Cập nhật 2027-01-01. Web đang trông thế nào, màn nào xem được, ph
 
 ## Tóm tắt
 
-| Phần                | Tình trạng            | Chi tiết                                                            |
-| ------------------- | --------------------- | ------------------------------------------------------------------- |
-| Giao diện           | **15 / 27 màn**       | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu                    |
-| Backend             | **Xong M1, 12 API**   | Danh mục, sản phẩm, API xem hàng. Đăng nhập, shop, đơn hàng chưa có |
-| Nối hai bên         | **1 màn**             | AD-01 gọi được API thật khi đặt `VITE_USE_API=true`                 |
-| Dữ liệu giữa ba app | **Chưa chung**        | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua       |
-| Ngôn ngữ            | Tiếng Việt, tiếng Anh | Đổi không cần tải lại trang                                         |
+| Phần                | Tình trạng              | Chi tiết                                                                         |
+| ------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| Giao diện           | **15 / 27 màn**         | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu                                 |
+| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có |
+| Nối hai bên         | **Chưa**                | AD-01 từng gọi được API thật, nhưng API giờ cần đăng nhập mà giao diện chưa có   |
+| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                    |
+| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                      |
 
 ## Xem web
 
@@ -109,4 +109,4 @@ Phần đã làm đủ để thử các việc sau:
 
 ## Việc tiếp theo
 
-Backend đang chậm hơn giao diện khá xa, nên bước kế tiếp là **nối giao diện với API của M1**, rồi làm đăng nhập (M2). Các việc khác ở [danh sách task](../../task-db/tasks.md).
+Backend đang chậm hơn giao diện khá xa, nên bước kế tiếp là **làm màn đăng nhập và nối giao diện với API của M1, M2**. Các việc khác ở [danh sách task](../../task-db/tasks.md).

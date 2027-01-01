@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-11-API-06 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -142,7 +143,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-ROLE-005.
+TC-ROLE-005. Chưa có test tự động riêng.
 
 ## 14. Liên quan và chưa chốt
 

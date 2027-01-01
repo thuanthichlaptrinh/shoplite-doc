@@ -6,13 +6,14 @@
 | ---------- | ----------- |
 | API ID     | AUTH-API-06 |
 | Khu vực    | auth        |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -85,11 +86,12 @@ Như [AUTH-API-02](AUTH-API-02-login.md).
 
 ### 6.3 Mã lỗi
 
-| Status | `code`              | Khi nào                                          | `field` / `message_key`                          | Frontend xử lý      |
-| ------ | ------------------- | ------------------------------------------------ | ------------------------------------------------ | ------------------- |
-| 400    | `BAD_REQUEST`       | JSON hỏng                                        | -                                                | Thông báo lỗi chung |
-| 422    | `VALIDATION_FAILED` | Mật khẩu hiện tại sai                            | `current_password` / `validation.password_wrong` | Lỗi dưới ô          |
-| 422    | `VALIDATION_FAILED` | Mật khẩu mới sai quy tắc, hoặc trùng mật khẩu cũ | `new_password` / `validation.*`                  | Lỗi dưới ô          |
+| Status | `code`              | Khi nào                              | `field` / `message_key`                          | Frontend xử lý      |
+| ------ | ------------------- | ------------------------------------ | ------------------------------------------------ | ------------------- |
+| 400    | `BAD_REQUEST`       | JSON hỏng                            | -                                                | Thông báo lỗi chung |
+| 422    | `VALIDATION_FAILED` | Mật khẩu hiện tại sai                | `current_password` / `validation.password_wrong` | Lỗi dưới ô          |
+| 422    | `VALIDATION_FAILED` | Mật khẩu mới sai quy tắc             | `new_password` / `validation.*`                  | Lỗi dưới ô          |
+| 422    | `VALIDATION_FAILED` | Mật khẩu mới trùng mật khẩu hiện tại | `new_password` / `validation.password_same`      | Lỗi dưới ô          |
 
 ## 7. Validation
 
@@ -147,7 +149,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-USER-002.
+TC-USER-002. Có feature test trong `auth.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

@@ -22,7 +22,7 @@ Admin xem và tìm mọi sản phẩm trên sàn. Việc admin làm được kh�
 
 ## 3. Điều kiện truy cập
 
-Cần đăng nhập và có quyền `product.view`. **Phần này làm ở M2**, trước đó ai mở được app cũng vào được.
+Cần đăng nhập và có quyền `product.view`. API đã chặn; giao diện chưa có màn đăng nhập (M2-UI-02).
 
 ## 4. Di chuyển màn hình
 

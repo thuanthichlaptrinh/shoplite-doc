@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-09-API-09 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -74,13 +75,13 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                   | Khi nào                                                   | `field` / `message_key`              | Frontend xử lý               |
-| ------ | ------------------------ | --------------------------------------------------------- | ------------------------------------ | ---------------------------- |
-| 400    | `BAD_REQUEST`            | `id` không phải số nguyên từ 1 tới 2.147.483.647          | -                                    | Thông báo lỗi chung          |
-| 403    | `FORBIDDEN`              | Người bị thao tác là `SUPER_ADMIN` mà người gọi thì không | -                                    | Thông báo nổi                |
-| 404    | `NOT_FOUND`              | Không tồn tại, hoặc ngoài phạm vi ở mục 9                 | -                                    | Thông báo, tải lại danh sách |
-| 422    | `BUSINESS_RULE_CONFLICT` | Thao tác trên chính mình                                  | `id` / `business.cannot_change_self` | Thông báo nổi                |
-| 422    | `BUSINESS_RULE_CONFLICT` | Người này không có role quản trị nào                      | `id` / `business.not_staff`          | Thông báo nổi                |
+| Status | `code`                   | Khi nào                                                                 | `field` / `message_key`              | Frontend xử lý               |
+| ------ | ------------------------ | ----------------------------------------------------------------------- | ------------------------------------ | ---------------------------- |
+| 400    | `BAD_REQUEST`            | `id` không phải số nguyên từ 1 tới 2.147.483.647                        | -                                    | Thông báo lỗi chung          |
+| 403    | `FORBIDDEN`              | Người bị thao tác có quyền mà người gọi không có, hoặc là `SUPER_ADMIN` | -                                    | Thông báo nổi                |
+| 404    | `NOT_FOUND`              | Không tồn tại, hoặc ngoài phạm vi ở mục 9                               | -                                    | Thông báo, tải lại danh sách |
+| 422    | `BUSINESS_RULE_CONFLICT` | Thao tác trên chính mình                                                | `id` / `business.cannot_change_self` | Thông báo nổi                |
+| 422    | `BUSINESS_RULE_CONFLICT` | Người này không có role quản trị nào                                    | `id` / `business.not_staff`          | Thông báo nổi                |
 
 ## 7. Validation
 
@@ -140,7 +141,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+TC-USER-004. Có feature test trong `staff.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

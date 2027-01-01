@@ -131,9 +131,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                                   | Phạm vi dữ liệu       |
-| --------------------------------------------------------- | --------------------- |
-| Nhân viên có quyền `product.view` (từ M2, hiện chưa chặn) | Mọi sản phẩm chưa xóa |
+| Vai trò                           | Phạm vi dữ liệu       |
+| --------------------------------- | --------------------- |
+| Nhân viên có quyền `product.view` | Mọi sản phẩm chưa xóa |
 
 ## 10. Xử lý
 

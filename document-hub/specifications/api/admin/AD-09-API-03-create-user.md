@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-09-API-03 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -116,6 +117,7 @@ Không áp dụng.
 | 400    | `BAD_REQUEST`            | JSON hỏng                                | -                                             | Thông báo lỗi chung |
 | 422    | `VALIDATION_FAILED`      | Sai quy tắc 5.2 hoặc có trường lạ        | Tên trường / `validation.*`                   | Lỗi dưới ô          |
 | 422    | `VALIDATION_FAILED`      | Email đã có                              | `email` / `validation.unique`                 | Lỗi dưới ô          |
+| 422    | `BUSINESS_RULE_CONFLICT` | Một role không tồn tại hoặc đã xóa       | `role_ids` / `business.role_not_found`        | Lỗi dưới ô role     |
 | 422    | `BUSINESS_RULE_CONFLICT` | Role có quyền mà người gọi không có      | `role_ids` / `business.permission_escalation` | Lỗi dưới ô role     |
 | 422    | `BUSINESS_RULE_CONFLICT` | Có `BUYER` hoặc `SELLER` trong danh sách | `role_ids` / `business.role_not_assignable`   | Lỗi dưới ô role     |
 
@@ -137,9 +139,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                          | Phạm vi dữ liệu |
-| -------------------------------- | --------------- |
-| Nhân viên có quyền `user.manage` | Toàn sàn        |
+| Vai trò                                                           | Phạm vi dữ liệu |
+| ----------------------------------------------------------------- | --------------- |
+| Nhân viên có **cả hai** quyền `user.manage` và `user.assign_role` | Toàn sàn        |
 
 ## 10. Xử lý
 
@@ -177,7 +179,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-USER-001, TC-USER-002.
+TC-USER-001, TC-USER-002. Có feature test trong `staff.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

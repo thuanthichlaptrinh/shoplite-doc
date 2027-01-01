@@ -6,13 +6,14 @@
 | ---------- | ----------- |
 | API ID     | AUTH-API-01 |
 | Khu vực    | auth        |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -169,7 +170,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-AUTH-001, TC-AUTH-005.
+TC-AUTH-001, TC-AUTH-005. Có feature test trong `auth.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

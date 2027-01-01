@@ -93,7 +93,8 @@ Danh sách như [AD-04](AD-04-shop-list.md): tab, ô tìm, bảng, nút thao tá
 | API ID                                                                                                                 | Dùng ở sự kiện | Trường gửi lên lấy từ đâu |
 | ---------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------- |
 | [AD-09-API-01](../../api/admin/AD-09-API-01-list-users.md) Danh sách                                                   | E01            | I02, I03, I04, trang      |
-| [AD-11-API-01](../../api/admin/AD-11-API-01-list-roles.md) Role                                                        | E01, mở I22    | I22 gửi `assignable=true` |
+| [AD-11-API-01](../../api/admin/AD-11-API-01-list-roles.md) Role                                                        | E01            | Cho I04                   |
+| [AD-11-API-07](../../api/admin/AD-11-API-07-list-assignable-roles.md) Role gán được                                    | Mở I22         | Không gửi gì              |
 | [AD-09-API-02](../../api/admin/AD-09-API-02-get-user.md) Chi tiết                                                      | E02            | `id` trên URL             |
 | [AD-09-API-03](../../api/admin/AD-09-API-03-create-user.md) Thêm                                                       | E03            | I20, I21, I22             |
 | [AD-09-API-04](../../api/admin/AD-09-API-04-update-user.md) Sửa                                                        | E04            | I20, I21, `lock_version`  |
