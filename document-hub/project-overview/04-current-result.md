@@ -1,0 +1,112 @@
+# Kết quả hiện tại
+
+Cập nhật 2027-01-01. Web đang trông thế nào, màn nào xem được, phần nào còn thiếu.
+
+## Tóm tắt
+
+| Phần                | Tình trạng            | Chi tiết                                                      |
+| ------------------- | --------------------- | ------------------------------------------------------------- |
+| Giao diện           | **15 / 27 màn**       | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu              |
+| Backend             | **Chỉ có danh mục**   | 5 API của AD-01. Sản phẩm, đăng nhập, shop, đơn hàng chưa có  |
+| Nối hai bên         | **1 màn**             | AD-01 gọi được API thật khi đặt `VITE_USE_API=true`           |
+| Dữ liệu giữa ba app | **Chưa chung**        | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua |
+| Ngôn ngữ            | Tiếng Việt, tiếng Anh | Đổi không cần tải lại trang                                   |
+
+## Xem web
+
+Chạy trong `shoplite-ui`, không cần backend:
+
+| App       | Lệnh              | Địa chỉ               | Vào bằng                      |
+| --------- | ----------------- | --------------------- | ----------------------------- |
+| Người mua | `pnpm dev:buyer`  | http://localhost:5276 | Không cần đăng nhập           |
+| Người bán | `pnpm dev:seller` | http://localhost:5275 | Chọn "Chủ shop đã có dữ liệu" |
+| Quản trị  | `pnpm dev:admin`  | http://localhost:5274 | Không cần đăng nhập           |
+
+Ở app người bán và quản trị, tải lại trang thì dữ liệu trở về ban đầu. Giỏ hàng của người mua được giữ trong trình duyệt.
+
+## Người mua
+
+### BU-01 Trang chủ
+
+![Trang chủ](images/BU-01.webp)
+
+### BU-13 Tìm kiếm
+
+![Tìm kiếm](images/BU-13.webp)
+
+### BU-04 Chi tiết sản phẩm
+
+![Chi tiết sản phẩm](images/BU-04.webp)
+
+### BU-05 Giỏ hàng
+
+![Giỏ hàng](images/BU-05.webp)
+
+**Còn thiếu:** đăng ký, đăng nhập, đặt hàng, đơn của tôi, chi tiết đơn, kết quả thanh toán, đánh giá, thông báo, trang flash sale. Bấm "Mua hàng" hoặc "Đăng nhập" hiện báo đang xây dựng.
+
+## Người bán
+
+### SE-07 Tổng quan
+
+![Tổng quan người bán](images/SE-07.webp)
+
+### SE-05 Đơn hàng
+
+![Đơn hàng](images/SE-05.webp)
+
+### SE-06 Chi tiết đơn
+
+![Chi tiết đơn](images/SE-06.webp)
+
+### SE-03 Sản phẩm
+
+![Sản phẩm của shop](images/SE-03.webp)
+
+### SE-04 Thêm, sửa sản phẩm
+
+![Form sản phẩm](images/SE-04.webp)
+
+### SE-02 Hồ sơ shop
+
+![Hồ sơ shop](images/SE-02.webp)
+
+### SE-01 Đăng nhập
+
+![Đăng nhập](images/SE-01.webp)
+
+**Còn thiếu:** đăng nhập thật. Hiện chỉ vào bằng tài khoản mẫu, không có mật khẩu.
+
+## Quản trị
+
+### AD-05 Tổng quan
+
+![Tổng quan quản trị](images/AD-05.webp)
+
+### AD-04 Shop
+
+![Quản lý shop](images/AD-04.webp)
+
+### AD-02 Sản phẩm
+
+![Quản lý sản phẩm](images/AD-02.webp)
+
+### AD-01 Danh mục
+
+![Danh mục](images/AD-01.webp)
+
+**Còn thiếu:** đăng nhập, quản lý người dùng (AD-09), role và quyền (AD-11). Chưa đưa trang này lên mạng trước khi xong M2.
+
+## Dùng thử trọn một luồng
+
+Phần đã làm đủ để thử các việc sau:
+
+| Luồng     | Các bước                                                  | Thử được     |
+| --------- | --------------------------------------------------------- | ------------ |
+| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng | Tới giỏ hàng |
+| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                        | Trọn luồng   |
+| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho       | Trọn luồng   |
+| Quản trị  | Khóa shop, ẩn sản phẩm, thêm danh mục                     | Trọn luồng   |
+
+## Việc tiếp theo
+
+Backend đang chậm hơn giao diện khá xa, nên bước kế tiếp là **M1-API-03: thiết kế bảng sản phẩm**. Các việc khác ở [danh sách task](../../task-db/tasks.md).
