@@ -22,7 +22,7 @@ Admin xem và tìm mọi sản phẩm trên sàn. Việc admin làm được kh�
 
 ## 3. Điều kiện truy cập
 
-Cần đăng nhập và có quyền `product.view`. API đã chặn; giao diện chưa có màn đăng nhập (M2-UI-02).
+Cần đăng nhập và có quyền `product.view`. Thiếu `product.moderate` thì ẩn nút ẩn, hiện lại.
 
 ## 4. Di chuyển màn hình
 

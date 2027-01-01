@@ -9,7 +9,7 @@
 | Đường dẫn  | `/roles`, `/roles/new`, `/roles/:id` |
 | Người dùng | Nhân viên có `role.view`             |
 | Milestone  | M2                                   |
-| Trạng thái | Nháp                                 |
+| Trạng thái | Đã làm                               |
 
 ## 2. Mục đích
 
@@ -29,7 +29,7 @@ Cần đăng nhập và có quyền `role.view`. Chưa đăng nhập thì sang [
 
 ## 5. Bố cục
 
-Chưa có giao diện.
+![Role và quyền](../../../project-overview/images/AD-11.webp)
 
 Danh sách là bảng như [AD-01](AD-01-category-list.md). Form mở thành trang riêng, vì bảng quyền cần nhiều chỗ: thông tin role ở trên, bên dưới là bảng quyền, mỗi nhóm một khối.
 

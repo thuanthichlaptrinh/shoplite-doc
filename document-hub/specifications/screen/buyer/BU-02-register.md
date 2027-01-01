@@ -9,7 +9,7 @@
 | Đường dẫn  | `/register` |
 | Người dùng | Khách       |
 | Milestone  | M2          |
-| Trạng thái | Nháp        |
+| Trạng thái | Đã làm      |
 
 ## 2. Mục đích
 
@@ -29,7 +29,7 @@ Khách. Đã đăng nhập thì chuyển về [BU-01](BU-01-home.md). Chỉ nh�
 
 ## 5. Bố cục
 
-Chưa có giao diện.
+![Đăng ký](../../../project-overview/images/BU-02.webp)
 
 Một thẻ ở giữa, giữ thanh đầu trang rút gọn chỉ có logo và đổi ngôn ngữ.
 

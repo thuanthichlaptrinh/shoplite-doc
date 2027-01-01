@@ -9,7 +9,7 @@
 | Đường dẫn  | `/users`, `/users/:id`   |
 | Người dùng | Nhân viên có `user.view` |
 | Milestone  | M2                       |
-| Trạng thái | Nháp                     |
+| Trạng thái | Đã làm                   |
 
 ## 2. Mục đích
 
@@ -21,16 +21,16 @@ Cần đăng nhập và có quyền `user.view`. Chưa đăng nhập thì sang [
 
 ## 4. Di chuyển màn hình
 
-| Từ                          | Hành động                      | Tới                                            |
-| --------------------------- | ------------------------------ | ---------------------------------------------- |
-| Menu trái                   | Chọn "Người dùng"              | AD-09                                          |
-| [AD-11](AD-11-role-list.md) | Bấm số người dùng của một role | AD-09, đã lọc theo role                        |
-| I05                         | Bấm một dòng                   | `/users/:id`                                   |
-| I12                         | Bấm shop                       | [AD-04](AD-04-shop-list.md), tìm theo tên shop |
+| Từ                          | Hành động                      | Tới                                                           |
+| --------------------------- | ------------------------------ | ------------------------------------------------------------- |
+| Menu trái                   | Chọn "Người dùng"              | AD-09                                                         |
+| [AD-11](AD-11-role-list.md) | Bấm số người dùng của một role | AD-09, đã lọc theo role                                       |
+| I05                         | Bấm một dòng                   | `/users/:id`                                                  |
+| I12                         | Bấm shop                       | **Từ M3, M4.** [AD-04](AD-04-shop-list.md), tìm theo tên shop |
 
 ## 5. Bố cục
 
-Chưa có giao diện.
+![Người dùng](../../../project-overview/images/AD-09.webp)
 
 Danh sách như [AD-04](AD-04-shop-list.md): tab, ô tìm, bảng, nút thao tác trên dòng. Chi tiết mở thành trang riêng, chia hai cột: thông tin và role bên trái, hoạt động gần đây bên phải.
 
@@ -51,9 +51,9 @@ Danh sách như [AD-04](AD-04-shop-list.md): tab, ô tìm, bảng, nút thao tá
 
 | ID  | Tên              | Loại                   | Input | Bắt buộc | Mặc định | Nguồn                 | Mô tả                                                       |
 | --- | ---------------- | ---------------------- | ----- | -------- | -------- | --------------------- | ----------------------------------------------------------- |
-| I10 | Thông tin        | Chữ, nút Sửa           | -     | -        | -        | `data`                | Họ tên, email, trạng thái, lần đăng nhập gần nhất           |
+| I10 | Thông tin        | Chữ, nút Sửa           | -     | -        | -        | `data`                | Email, trạng thái, lần đăng nhập gần nhất, ngày tạo         |
 | I11 | Role             | Các nhãn, nút Đổi role | -     | -        | -        | `roles[]`             | Nút cần `user.assign_role`                                  |
-| I12 | Liên quan        | Chữ, liên kết          | -     | -        | -        | `shop`, `order_count` | Không có shop thì ẩn                                        |
+| I12 | Liên quan        | Chữ, liên kết          | -     | -        | -        | `shop`, `order_count` | **Từ M3, M4.** Không có shop thì ẩn                         |
 | I13 | Bảo mật          | Hai nút                | -     | -        | -        | `active_sessions`     | Đăng xuất mọi thiết bị; Cấp lại mật khẩu, chỉ với nhân viên |
 | I14 | Thay đổi gần đây | Dòng thời gian         | -     | -        | -        | `recent_changes[]`    | Ai, việc gì, lý do, lúc nào                                 |
 

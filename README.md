@@ -6,9 +6,9 @@ Tài liệu chung của ShopLite: một sàn thương mại điện tử thu g�
 
 | Phần              | Tình trạng                                                                     |
 | ----------------- | ------------------------------------------------------------------------------ |
-| Giao diện         | 15 / 27 màn, đủ ba app, chạy bằng dữ liệu mẫu                                  |
+| Giao diện         | 20 / 27 màn, đủ ba app, chạy bằng dữ liệu mẫu                                  |
 | Backend           | Xong M1, M2: danh mục, sản phẩm, đăng nhập, người dùng, role và quyền (35 API) |
-| Còn thiếu cho MVP | Đăng nhập, quản lý user và role, đặt hàng, đơn của người mua, và phần lớn API  |
+| Còn thiếu cho MVP | Shop và sản phẩm thật, đặt hàng, đơn của người mua, và phần lớn API            |
 
 **[Xem ảnh chụp và cách mở từng app](document-hub/project-overview/04-current-result.md)**
 

@@ -9,7 +9,7 @@
 | Đường dẫn  | `/login` |
 | Người dùng | Khách    |
 | Milestone  | M2       |
-| Trạng thái | Nháp     |
+| Trạng thái | Đã làm   |
 
 ## 2. Mục đích
 
@@ -30,7 +30,7 @@ Khách. Chỉ nhận đường dẫn bắt đầu bằng một dấu `/` ở tha
 
 ## 5. Bố cục
 
-Chưa có giao diện.
+![Đăng nhập người mua](../../../project-overview/images/BU-03.webp)
 
 Như [BU-02](BU-02-register.md).
 

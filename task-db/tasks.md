@@ -4,7 +4,7 @@ Nơi duy nhất ghi trạng thái. `[ ]` chưa làm, `[~]` đang làm, `[x]` xon
 
 Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api), `UI` ở [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui), `QA` là kiểm thử, `OPS` là hạ tầng. Cột quy tắc dẫn tới [đặc tả](../document-hub/specifications/README.md).
 
-**Việc tiếp theo: nối giao diện M1, M2 (M1-UI-03 tới M2-UI-05), rồi M3-API-01.**
+**Việc tiếp theo: M1-UI-03, M1-UI-04 (nối sản phẩm), rồi M3-API-01.**
 
 ## M1: Nền tảng
 
@@ -34,11 +34,11 @@ Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-a
 | [x] | M2-API-05 | Ghi `created_by`, `updated_by`                                                              |                           |
 | [x] | M2-API-06 | Bảng role, quyền, `t_audit_log`; API role (AD-11)                                           | ROLE-01 → ROLE-06         |
 | [x] | M2-API-07 | API người dùng (AD-09), đổi mật khẩu                                                        | USER-01 → USER-09         |
-| [ ] | M2-UI-01  | Phiên đăng nhập dùng chung: giữ token, tự làm mới, chặn trang                               | AUTH-05 → AUTH-10         |
-| [ ] | M2-UI-02  | AD-03 Đăng nhập admin                                                                       | AUTH-04                   |
-| [ ] | M2-UI-03  | BU-02, BU-03 Đăng ký, đăng nhập người mua                                                   | AUTH-01 → AUTH-04         |
-| [ ] | M2-UI-04  | AD-09 Người dùng; ẩn menu, nút theo quyền                                                   | USER-01 → USER-09         |
-| [ ] | M2-UI-05  | AD-11 Role và quyền                                                                         | ROLE-01 → ROLE-06         |
+| [x] | M2-UI-01  | Phiên đăng nhập dùng chung: giữ token, tự làm mới, chặn trang                               | AUTH-05 → AUTH-10         |
+| [x] | M2-UI-02  | AD-03 Đăng nhập admin                                                                       | AUTH-04                   |
+| [x] | M2-UI-03  | BU-02, BU-03 Đăng ký, đăng nhập người mua                                                   | AUTH-01 → AUTH-04         |
+| [x] | M2-UI-04  | AD-09 Người dùng; ẩn menu, nút theo quyền                                                   | USER-01 → USER-09         |
+| [x] | M2-UI-05  | AD-11 Role và quyền                                                                         | ROLE-01 → ROLE-06         |
 
 ## M3: Shop và sản phẩm đầy đủ
 

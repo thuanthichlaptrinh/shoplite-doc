@@ -9,7 +9,7 @@
 | Đường dẫn  | `/login` |
 | Người dùng | Khách    |
 | Milestone  | M2       |
-| Trạng thái | Nháp     |
+| Trạng thái | Đã làm   |
 
 ## 2. Mục đích
 
@@ -28,9 +28,9 @@ Không cần đăng nhập. Chỉ nhận đường dẫn bắt đầu bằng m�
 
 ## 5. Bố cục
 
-Chưa có giao diện.
+![Đăng nhập quản trị](../../../project-overview/images/AD-03.webp)
 
-Một thẻ ở giữa màn hình: logo, tiêu đề, form. Không có liên kết đăng ký.
+Một thẻ ở giữa màn hình: logo, tiêu đề, form. Không có liên kết đăng ký. Khi chạy bằng dữ liệu mẫu, bên dưới có hai tài khoản mẫu: quản trị cấp cao và nhân viên hỗ trợ ít quyền hơn, để xem giao diện đổi theo quyền.
 
 ## 6. Thành phần
 
