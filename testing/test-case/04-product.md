@@ -5,11 +5,11 @@
 
 ## 4.1 Admin thêm, sửa, xóa sản phẩm (M1)
 
-| Tên                                                   | Ưu tiên | Điều kiện | Các bước | Kết quả mong đợi         | Nguồn  | Kết quả | Bug | Ghi chú           |
-| ----------------------------------------------------- | ------- | --------- | -------- | ------------------------ | ------ | ------- | --- | ----------------- |
-| **TC-PRD-001 · Thêm sản phẩm vào danh mục đã xóa**    | A       |           |          | 422, lỗi ở ô danh mục    | PRD-02 |         |     | Viết feature test |
-| **TC-PRD-002 · Giá 0, âm, lẻ**                        | B       |           |          | Theo quyết định ở PRD-03 | PRD-03 |         |     | Viết feature test |
-| **TC-PRD-004 · Nhập sai nhiều ô trong form sản phẩm** | B       |           |          | Mỗi ô hiện lỗi của nó    |        |         |     |                   |
+| Tên                                                   | Ưu tiên | Điều kiện         | Các bước                                               | Kết quả mong đợi                                 | Nguồn  | Kết quả | Bug | Ghi chú         |
+| ----------------------------------------------------- | ------- | ----------------- | ------------------------------------------------------ | ------------------------------------------------ | ------ | ------- | --- | --------------- |
+| **TC-PRD-001 · Thêm sản phẩm vào danh mục đã xóa**    | A       | Danh mục X đã xóa | 1. Gọi API thêm sản phẩm với `category_id` của X       | Bước 1: 422 `category_not_found` ở `category_id` | PRD-02 |         |     | Có feature test |
+| **TC-PRD-002 · Giá 0, âm, lẻ**                        | B       |                   | 1. Thêm sản phẩm với giá 0<br>2. Giá -1<br>3. Giá 10.5 | Bước 1, 2, 3: 422 ở ô giá, không thêm dòng nào   | PRD-03 |         |     | Có feature test |
+| **TC-PRD-004 · Nhập sai nhiều ô trong form sản phẩm** | B       |                   |                                                        | Mỗi ô hiện lỗi của nó                            |        |         |     |                 |
 
 ## 4.2 Chuyển dữ liệu sang biến thể (M3)
 
@@ -25,7 +25,7 @@
 
 ## 4.4 Người mua tìm, lọc, xem chi tiết (M3)
 
-| Tên                                                                        | Ưu tiên | Điều kiện | Các bước | Kết quả mong đợi                | Nguồn           | Kết quả | Bug | Ghi chú           |
-| -------------------------------------------------------------------------- | ------- | --------- | -------- | ------------------------------- | --------------- | ------- | --- | ----------------- |
-| **TC-SHOP-006 · Lọc theo danh mục cha**                                    | B       |           |          | Có cả sản phẩm của danh mục con | PRD-18          |         |     | Viết feature test |
-| **TC-SHOP-004 · Người mua mở sản phẩm nháp, bị ẩn, hoặc của shop bị khóa** | A       |           |          | 404, không có trong danh sách   | PRD-14, SHOP-05 |         |     | Viết feature test |
+| Tên                                                                        | Ưu tiên | Điều kiện                   | Các bước                 | Kết quả mong đợi                        | Nguồn           | Kết quả | Bug | Ghi chú           |
+| -------------------------------------------------------------------------- | ------- | --------------------------- | ------------------------ | --------------------------------------- | --------------- | ------- | --- | ----------------- |
+| **TC-SHOP-006 · Lọc theo danh mục cha**                                    | B       | Sản phẩm nằm ở danh mục con | 1. Lọc theo danh mục cha | Bước 1: Có cả sản phẩm của danh mục con | PRD-18          |         |     | Có feature test   |
+| **TC-SHOP-004 · Người mua mở sản phẩm nháp, bị ẩn, hoặc của shop bị khóa** | A       |                             |                          | 404, không có trong danh sách           | PRD-14, SHOP-05 |         |     | Viết feature test |

@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | BU-01-API-01 |
 | Khu vực    | buyer        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -95,13 +96,11 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`              | Khi nào                       | `field` / `message_key`                  | Frontend xử lý     |
-| ------ | ------------------- | ----------------------------- | ---------------------------------------- | ------------------ |
-| 422    | `VALIDATION_FAILED` | Gửi tham số bất kỳ trên query | Tên tham số / `validation.unknown_field` | Hiện khung lỗi tải |
+Không có lỗi riêng.
 
 ## 7. Validation
 
-Không nhận tham số nào.
+Không nhận tham số nào; gửi thừa trên query thì bỏ qua.
 
 ## 8. Quy tắc nghiệp vụ
 
@@ -151,7 +150,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case. Cần thử: danh mục ba cấp; không trả `lock_version`; danh mục đã xóa không xuất hiện.
+Có feature test trong `product.spec.ts` của `shoplite-api`: cây nhiều cấp, không trả `lock_version`.
 
 ## 14. Liên quan và chưa chốt
 

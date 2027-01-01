@@ -82,14 +82,14 @@ Giống một phần tử `data[]` của [AD-01-API-01, mục 6.2](AD-01-API-01-
 
 ### 6.3 Mã lỗi
 
-| Status | `code`        | Khi nào                   | `field` / `message_key` | Frontend xử lý      |
-| ------ | ------------- | ------------------------- | ----------------------- | ------------------- |
-| 400    | `BAD_REQUEST` | `id` không phải số        | -                       | Thông báo lỗi chung |
-| 404    | `NOT_FOUND`   | Không tồn tại hoặc đã xóa | -                       | Thông báo lỗi chung |
+| Status | `code`        | Khi nào                                          | `field` / `message_key` | Frontend xử lý      |
+| ------ | ------------- | ------------------------------------------------ | ----------------------- | ------------------- |
+| 400    | `BAD_REQUEST` | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                       | Thông báo lỗi chung |
+| 404    | `NOT_FOUND`   | Không tồn tại hoặc đã xóa                        | -                       | Thông báo lỗi chung |
 
 ## 7. Validation
 
-Chỉ kiểm tra `id` là số.
+Chỉ kiểm tra `id` là số nguyên từ 1 tới 2.147.483.647.
 
 ## 8. Quy tắc nghiệp vụ
 

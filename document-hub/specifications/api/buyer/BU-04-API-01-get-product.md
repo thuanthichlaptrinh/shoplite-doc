@@ -103,7 +103,7 @@ Không áp dụng.
 
 | Status | `code`        | Khi nào                                                                             | `field` / `message_key` | Frontend xử lý       |
 | ------ | ------------- | ----------------------------------------------------------------------------------- | ----------------------- | -------------------- |
-| 400    | `BAD_REQUEST` | `id` không phải số                                                                  | -                       | Thông báo lỗi chung  |
+| 400    | `BAD_REQUEST` | `id` không phải số nguyên từ 1 tới 2.147.483.647                                    | -                       | Thông báo lỗi chung  |
 | 404    | `NOT_FOUND`   | Không tồn tại, là nháp, bị ẩn, đã xóa, hoặc shop bị khóa. **Không phân biệt** lý do | -                       | Trang không tìm thấy |
 
 ## 7. Validation

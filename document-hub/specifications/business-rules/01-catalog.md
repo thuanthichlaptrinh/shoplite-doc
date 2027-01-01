@@ -12,7 +12,7 @@ Module `catalog`. Màn hình AD-01, AD-02, SE-03, SE-04, BU-01, BU-04.
 | CAT-04 | Không được nằm dưới chính nó hoặc con cháu của nó                                         |
 | CAT-05 | Không xóa được khi còn danh mục con                                                       |
 
-## Sản phẩm, bản đơn giản (M1)
+## Sản phẩm, bản đơn giản (M1, đã có)
 
 Chưa có shop và biến thể: admin quản lý, giá và tồn kho nằm ngay ở sản phẩm.
 
@@ -20,9 +20,9 @@ Chưa có shop và biến thể: admin quản lý, giá và tồn kho nằm ngay
 | ------ | ----------------------------------------------------------------------------------------------------- |
 | PRD-01 | `name` bắt buộc, tối đa 200 ký tự; `slug` theo cùng luật CAT-02, duy nhất trong các sản phẩm chưa xóa |
 | PRD-02 | Thuộc đúng một danh mục đang tồn tại                                                                  |
-| PRD-03 | Giá là số nguyên. Giá 0, giá âm, giá lẻ xử lý ra sao: **bạn chốt khi làm M1-API-06**                  |
+| PRD-03 | Giá là số nguyên từ 1, đơn vị đồng. Giá 0, âm, lẻ đều bị từ chối                                      |
 | PRD-04 | Tồn kho là số nguyên từ 0 trở lên                                                                     |
-| PRD-05 | Xóa danh mục còn sản phẩm thì sao: **bạn chốt khi làm M1-API-07**                                     |
+| PRD-05 | Không xóa được danh mục khi còn sản phẩm chưa xóa                                                     |
 
 ## Sản phẩm đầy đủ (M3)
 

@@ -141,7 +141,6 @@ Bản M1 dùng cùng bố cục, bớt thẻ số liệu, tab, lọc theo shop v
 
 ## 13. Chưa chốt
 
-| #   | Câu hỏi                                                                | Giả định đang dùng      |
-| --- | ---------------------------------------------------------------------- | ----------------------- |
-| 1   | PRD-03: giá 0, giá âm, giá lẻ xử lý ra sao? Bạn chốt khi làm M1-API-06 | Từ 1 trở lên, số nguyên |
-| 2   | M1 chưa có ảnh, cột ảnh hiện gì?                                       | Ảnh "chưa có hình"      |
+| #   | Câu hỏi                          | Giả định đang dùng |
+| --- | -------------------------------- | ------------------ |
+| 1   | M1 chưa có ảnh, cột ảnh hiện gì? | Ảnh "chưa có hình" |

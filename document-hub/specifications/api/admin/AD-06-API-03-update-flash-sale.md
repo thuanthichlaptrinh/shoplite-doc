@@ -124,7 +124,7 @@ Như [AD-06-API-02](AD-06-API-02-create-flash-sale.md).
 
 | Status | `code`                      | Khi nào                                              | `field` / `message_key`                          | Frontend xử lý               |
 | ------ | --------------------------- | ---------------------------------------------------- | ------------------------------------------------ | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số                                   | -                                                | Thông báo lỗi chung          |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647     | -                                                | Thông báo lỗi chung          |
 | 400    | `BAD_REQUEST`               | JSON hỏng                                            | -                                                | Thông báo lỗi chung          |
 | 404    | `NOT_FOUND`                 | Không tồn tại, hoặc ngoài phạm vi ở mục 9            | -                                                | Thông báo, tải lại danh sách |
 | 409    | `INVALID_STATE_TRANSITION`  | Trạng thái hiện tại không cho phép, xem mục 8.1      | -                                                | Thông báo, tải lại dữ liệu   |

@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | BU-01-API-02 |
 | Khu vực    | buyer        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -48,16 +49,16 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên                      | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                                     |
-| ------------------------ | ------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------- |
-| `page`                   | integer | Không    | 1        | Từ 1. Quá trang cuối thì `data` rỗng                                                                        |
-| `per_page`               | integer | Không    | 20       | 1 tới 100                                                                                                   |
-| `keyword`                | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu |
-| `category_id`            | integer | Không    | -        | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                            |
-| `sort`                   | string  | Không    | `newest` | `newest`, `price`, `-price`. Bằng nhau thì `id` giảm dần. **Từ M4** thêm `popular`, `best_selling`          |
-| `shop_id`                | integer | Không    | -        | **Từ M3, nếu duyệt màn BU-14.** Chỉ sản phẩm của shop này                                                   |
-| `min_price`, `max_price` | integer | Không    | -        | **Từ M3.** Từ 0, tính cả hai đầu. `min_price` lớn hơn `max_price` thì danh sách rỗng                        |
-| `min_rating`             | integer | Không    | -        | **Từ M6.** 1 tới 5                                                                                          |
+| Tên                      | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                                                               |
+| ------------------------ | ------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`                   | integer | Không    | 1        | Từ 1. Quá trang cuối thì `data` rỗng                                                                                                  |
+| `per_page`               | integer | Không    | 20       | 1 tới 100                                                                                                                             |
+| `keyword`                | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu                           |
+| `category_id`            | integer | Không    | -        | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                      |
+| `sort`                   | string  | Không    | `newest` | `newest`, `price`, `-price`. Bằng nhau: `newest` theo `id` giảm dần, giá theo `id` tăng dần. **Từ M4** thêm `popular`, `best_selling` |
+| `shop_id`                | integer | Không    | -        | **Từ M3, nếu duyệt màn BU-14.** Chỉ sản phẩm của shop này                                                                             |
+| `min_price`, `max_price` | integer | Không    | -        | **Từ M3.** Từ 0, tính cả hai đầu. `min_price` lớn hơn `max_price` thì danh sách rỗng                                                  |
+| `min_rating`             | integer | Không    | -        | **Từ M6.** 1 tới 5                                                                                                                    |
 
 ## 5. Request body
 
@@ -162,7 +163,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-SHOP-006. Cần thử thêm: không trả `lock_version`, `stock`; hai trang không trùng dòng khi giá bằng nhau.
+TC-SHOP-006. Có feature test trong `product.spec.ts` của `shoplite-api`: không trả `lock_version`, `stock`; không trùng dòng khi giá bằng nhau; từ chối bộ lọc chưa có.
 
 ## 14. Liên quan và chưa chốt
 

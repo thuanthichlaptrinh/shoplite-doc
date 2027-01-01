@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-01 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -130,9 +131,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                   | Phạm vi dữ liệu       |
-| ----------------------------------------- | --------------------- |
-| Nhân viên có quyền `product.view` (từ M2) | Mọi sản phẩm chưa xóa |
+| Vai trò                                                   | Phạm vi dữ liệu       |
+| --------------------------------------------------------- | --------------------- |
+| Nhân viên có quyền `product.view` (từ M2, hiện chưa chặn) | Mọi sản phẩm chưa xóa |
 
 ## 10. Xử lý
 
@@ -169,7 +170,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case. Cần thử: lọc danh mục cha ra cả sản phẩm của danh mục con; hai trang không trùng dòng khi `updated_at` bằng nhau.
+Có feature test trong `product.spec.ts` của `shoplite-api`: lọc danh mục cha ra cả sản phẩm của danh mục con, từ khóa, không trùng dòng giữa hai trang.
 
 ## 14. Liên quan và chưa chốt
 

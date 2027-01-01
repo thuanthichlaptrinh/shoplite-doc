@@ -100,14 +100,14 @@ Như một phần tử của [BU-04-API-02](BU-04-API-02-list-reviews.md).
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                     | Khi nào                                   | `field` / `message_key`            | Frontend xử lý               |
-| ------ | -------------------------- | ----------------------------------------- | ---------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`              | `id` không phải số                        | -                                  | Thông báo lỗi chung          |
-| 400    | `BAD_REQUEST`              | JSON hỏng                                 | -                                  | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                | Không tồn tại, hoặc ngoài phạm vi ở mục 9 | -                                  | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED`        | Sai quy tắc 5.2 hoặc có trường lạ         | Tên trường / `validation.*`        | Lỗi dưới ô                   |
-| 409    | `INVALID_STATE_TRANSITION` | Đơn chưa ở trạng thái `DELIVERED`         | -                                  | Thông báo, tải lại đơn       |
-| 422    | `BUSINESS_RULE_CONFLICT`   | Món này đã đánh giá                       | `id` / `business.already_reviewed` | Thông báo, tải lại đơn       |
+| Status | `code`                     | Khi nào                                          | `field` / `message_key`            | Frontend xử lý               |
+| ------ | -------------------------- | ------------------------------------------------ | ---------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`              | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                                  | Thông báo lỗi chung          |
+| 400    | `BAD_REQUEST`              | JSON hỏng                                        | -                                  | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                | Không tồn tại, hoặc ngoài phạm vi ở mục 9        | -                                  | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED`        | Sai quy tắc 5.2 hoặc có trường lạ                | Tên trường / `validation.*`        | Lỗi dưới ô                   |
+| 409    | `INVALID_STATE_TRANSITION` | Đơn chưa ở trạng thái `DELIVERED`                | -                                  | Thông báo, tải lại đơn       |
+| 422    | `BUSINESS_RULE_CONFLICT`   | Món này đã đánh giá                              | `id` / `business.already_reviewed` | Thông báo, tải lại đơn       |
 
 ## 7. Validation
 

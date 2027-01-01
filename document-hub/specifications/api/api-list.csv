@@ -4,11 +4,11 @@ AD-01-API-02,Quản trị,GET,/admin/categories/{id},Chi tiết,,category.view,,
 AD-01-API-03,Quản trị,POST,/admin/categories,Thêm,AD-01,category.manage,CAT-01 → CAT-03,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-03-create-category.md
 AD-01-API-04,Quản trị,PUT,/admin/categories/{id},"Sửa, chuyển danh mục cha",AD-01,category.manage,CAT-01 → CAT-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-04-update-category.md
 AD-01-API-05,Quản trị,DELETE,/admin/categories/{id},Xóa mềm,AD-01,category.manage,CAT-05; PRD-05,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-05-delete-category.md
-AD-02-API-01,Quản trị,GET,/admin/products,"Danh sách, lọc theo từ khóa, danh mục, shop, tab",AD-02; AD-06,product.view,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-01-list-products.md
-AD-02-API-02,Quản trị,GET,/admin/products/{id},"Chi tiết, gỡ ở M3",AD-02,product.view,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-02-get-product.md
-AD-02-API-03,Quản trị,POST,/admin/products,"Thêm, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-03-create-product.md
-AD-02-API-04,Quản trị,PUT,/admin/products/{id},"Sửa, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-04-update-product.md
-AD-02-API-05,Quản trị,DELETE,/admin/products/{id},"Xóa mềm, gỡ ở M3",AD-02,product.manage,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-05-delete-product.md
+AD-02-API-01,Quản trị,GET,/admin/products,"Danh sách, lọc theo từ khóa, danh mục, shop, tab",AD-02; AD-06,product.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-01-list-products.md
+AD-02-API-02,Quản trị,GET,/admin/products/{id},"Chi tiết, gỡ ở M3",AD-02,product.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-02-get-product.md
+AD-02-API-03,Quản trị,POST,/admin/products,"Thêm, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-03-create-product.md
+AD-02-API-04,Quản trị,PUT,/admin/products/{id},"Sửa, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-04-update-product.md
+AD-02-API-05,Quản trị,DELETE,/admin/products/{id},"Xóa mềm, gỡ ở M3",AD-02,product.manage,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-05-delete-product.md
 AD-02-API-06,Quản trị,POST,/admin/products/{id}/hide,Ẩn sản phẩm vi phạm,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-06-hide-product.md
 AD-02-API-07,Quản trị,POST,/admin/products/{id}/unhide,Cho hiện lại,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-07-unhide-product.md
 AD-02-API-08,Quản trị,GET,/admin/products/summary,"Số đang hiện, bị ẩn, hết hàng",AD-02,product.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-08-product-summary.md
@@ -53,8 +53,8 @@ SE-06-API-02,Người bán,POST,/seller/orders/{id}/confirm,Xác nhận,SE-05; S
 SE-06-API-03,Người bán,POST,/seller/orders/{id}/ship,Giao hàng,SE-05; SE-06,SELLER,ORD-10; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-03-ship-order.md
 SE-06-API-04,Người bán,POST,/seller/orders/{id}/cancel,"Hủy, bắt buộc có lý do",SE-05; SE-06,SELLER,ORD-10; ORD-11; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-04-cancel-order.md
 SE-07-API-01,Người bán,GET,/seller/dashboard,Số liệu của shop theo `days`,SE-07,SELLER,SHOP-06,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-07-API-01-dashboard.md
-BU-01-API-01,Người mua,GET,/buyer/categories,Cây danh mục,BU-01; BU-13; SE-04; AD-02; SE-03,Khách,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-01-API-01-list-categories.md
-BU-01-API-02,Người mua,GET,/buyer/products,"Tìm, lọc, sắp xếp, phân trang",BU-01; BU-04; BU-13; BU-14,Khách,PRD-14; PRD-18; PRD-19,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-01-API-02-list-products.md
+BU-01-API-01,Người mua,GET,/buyer/categories,Cây danh mục,BU-01; BU-13; SE-04; AD-02; SE-03,Khách,,M1,Trong kế hoạch,Có,document-hub/specifications/api/buyer/BU-01-API-01-list-categories.md
+BU-01-API-02,Người mua,GET,/buyer/products,"Tìm, lọc, sắp xếp, phân trang",BU-01; BU-04; BU-13; BU-14,Khách,PRD-14; PRD-18; PRD-19,M1,Trong kế hoạch,Có,document-hub/specifications/api/buyer/BU-01-API-02-list-products.md
 BU-04-API-01,Người mua,GET,/buyer/products/{id},"Chi tiết, kèm biến thể và shop",BU-04,Khách,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-04-API-01-get-product.md
 BU-04-API-02,Người mua,GET,/buyer/products/{id}/reviews,Đánh giá của sản phẩm,BU-04,Khách,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-04-API-02-list-reviews.md
 BU-05-API-01,Người mua,GET,/buyer/cart,"Xem giỏ, nhóm theo shop",BU-05; BU-06; thanh đầu trang,BUYER,CART-01; CART-04; CART-05,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-01-get-cart.md

@@ -122,13 +122,13 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`              | Khi nào                                   | `field` / `message_key`                                      | Frontend xử lý               |
-| ------ | ------------------- | ----------------------------------------- | ------------------------------------------------------------ | ---------------------------- |
-| 400    | `BAD_REQUEST`       | `id` không phải số                        | -                                                            | Thông báo lỗi chung          |
-| 400    | `BAD_REQUEST`       | JSON hỏng                                 | -                                                            | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`         | Không tồn tại, hoặc ngoài phạm vi ở mục 9 | -                                                            | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED` | Sai quy tắc 5.2 hoặc có trường lạ         | Tên trường / `validation.*`                                  | Lỗi dưới ô                   |
-| 409    | `OUT_OF_STOCK`      | Tổng số lượng vượt tồn kho                | `quantity` / `business.not_enough_stock`, `params.available` | Báo còn bao nhiêu            |
+| Status | `code`              | Khi nào                                          | `field` / `message_key`                                      | Frontend xử lý               |
+| ------ | ------------------- | ------------------------------------------------ | ------------------------------------------------------------ | ---------------------------- |
+| 400    | `BAD_REQUEST`       | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                                                            | Thông báo lỗi chung          |
+| 400    | `BAD_REQUEST`       | JSON hỏng                                        | -                                                            | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`         | Không tồn tại, hoặc ngoài phạm vi ở mục 9        | -                                                            | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED` | Sai quy tắc 5.2 hoặc có trường lạ                | Tên trường / `validation.*`                                  | Lỗi dưới ô                   |
+| 409    | `OUT_OF_STOCK`      | Tổng số lượng vượt tồn kho                       | `quantity` / `business.not_enough_stock`, `params.available` | Báo còn bao nhiêu            |
 
 ## 7. Validation
 

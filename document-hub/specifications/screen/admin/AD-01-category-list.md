@@ -106,6 +106,7 @@ Cần đăng nhập và có quyền `category.view`. **Phần này làm ở M2**
 | `business.parent_not_found`      | Danh mục cha không còn tồn tại                               | Dưới ô danh mục cha |
 | `business.category_cycle`        | Không thể đặt danh mục vào chính nó hoặc danh mục con của nó | Dưới ô danh mục cha |
 | `business.category_has_children` | Hãy chuyển hoặc xóa các danh mục con trước                   | Thông báo nổi       |
+| `business.category_has_products` | Hãy chuyển hoặc xóa các sản phẩm trước                       | Thông báo nổi       |
 | `optimistic_lock`                | Dữ liệu đã bị người khác thay đổi. Hãy mở lại và thử lại     | Thông báo nổi       |
 
 ## 11. Trạng thái và lỗi
@@ -121,7 +122,7 @@ Cần đăng nhập và có quyền `category.view`. **Phần này làm ở M2**
 
 ## 12. Liên quan
 
-- Quy tắc: [CAT-01 → CAT-05](../../business-rules/01-catalog.md)
+- Quy tắc: [CAT-01 → CAT-05, PRD-05](../../business-rules/01-catalog.md)
 - Test case: [Danh mục](../../../../testing/test-case/03-category.md)
 - Task: M1-UI-02
 

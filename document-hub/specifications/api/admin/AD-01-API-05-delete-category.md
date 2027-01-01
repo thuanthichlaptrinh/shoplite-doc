@@ -10,9 +10,10 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung                                                               |
-| ------- | ---------- | ---------------------------------------------------------------------- |
-| v1.0    | 2027-01-01 | Bản đầu tiên, viết theo code đang có; phần sản phẩm (PRD-05) chưa code |
+| Version | Ngày       | Nội dung                             |
+| ------- | ---------- | ------------------------------------ |
+| v1.0    | 2027-01-01 | Bản đầu tiên, viết theo code đang có |
+| v1.1    | 2027-01-01 | Chặn xóa khi còn sản phẩm (PRD-05)   |
 
 ## 3. Tổng quan
 
@@ -70,31 +71,31 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                      | Khi nào                              | `field` / `message_key`                 | Frontend xử lý               |
-| ------ | --------------------------- | ------------------------------------ | --------------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số                   | -                                       | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa            | -                                       | Thông báo, tải lại danh sách |
-| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                 | `lock_version` / `optimistic_lock`      | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED`         | Thiếu hoặc sai `lock_version`        | `lock_version` / `validation.*`         | Thông báo lỗi chung          |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Còn danh mục con                     | `id` / `business.category_has_children` | Thông báo nổi                |
-| 422    | `BUSINESS_RULE_CONFLICT`    | **Chưa code.** Còn sản phẩm chưa xóa | `id` / `business.category_has_products` | Thông báo nổi                |
+| Status | `code`                      | Khi nào                                          | `field` / `message_key`                 | Frontend xử lý               |
+| ------ | --------------------------- | ------------------------------------------------ | --------------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                                       | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa                        | -                                       | Thông báo, tải lại danh sách |
+| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                             | `lock_version` / `optimistic_lock`      | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED`         | Thiếu hoặc sai `lock_version`                    | `lock_version` / `validation.*`         | Thông báo lỗi chung          |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Còn danh mục con                                 | `id` / `business.category_has_children` | Thông báo nổi                |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Còn sản phẩm chưa xóa                            | `id` / `business.category_has_products` | Thông báo nổi                |
 
 ## 7. Validation
 
-| Bước | Kiểm tra                                               | Lỗi trả về                  |
-| ---- | ------------------------------------------------------ | --------------------------- |
-| 1    | `lock_version` hợp lệ                                  | 422 `VALIDATION_FAILED`     |
-| 2    | Danh mục tồn tại                                       | 404                         |
-| 3    | Không còn danh mục con                                 | 422 `category_has_children` |
-| 4    | **Chưa code (M1-API-07).** Không còn sản phẩm chưa xóa | 422 `category_has_products` |
-| 5    | `lock_version` khớp, kiểm tra ngay trong câu UPDATE    | 409                         |
+| Bước | Kiểm tra                                            | Lỗi trả về                  |
+| ---- | --------------------------------------------------- | --------------------------- |
+| 1    | `lock_version` hợp lệ                               | 422 `VALIDATION_FAILED`     |
+| 2    | Danh mục tồn tại                                    | 404                         |
+| 3    | Không còn danh mục con                              | 422 `category_has_children` |
+| 4    | Không còn sản phẩm chưa xóa                         | 422 `category_has_products` |
+| 5    | `lock_version` khớp, kiểm tra ngay trong câu UPDATE | 409                         |
 
 ## 8. Quy tắc nghiệp vụ
 
 | Mã                                           | Áp dụng thế nào ở API này |
 | -------------------------------------------- | ------------------------- |
 | [CAT-05](../../business-rules/01-catalog.md) | Áp dụng đầy đủ            |
-| [PRD-05](../../business-rules/01-catalog.md) | Chờ bạn chốt, xem mục 14  |
+| [PRD-05](../../business-rules/01-catalog.md) | Áp dụng đầy đủ            |
 
 ### 8.1 Chuyển trạng thái
 
@@ -110,19 +111,19 @@ Không áp dụng.
 
 ### 10.1 Các bước
 
-Khi thêm bước 4, phải khóa dòng danh mục bằng `SELECT … FOR UPDATE` **trước** khi đếm sản phẩm. Đếm trước rồi mới khóa thì một sản phẩm đang được thêm cùng lúc sẽ lọt qua, và nằm trong danh mục đã xóa. Bên thêm sản phẩm giữ khóa `FOR SHARE`, xem [AD-02-API-03](AD-02-API-03-create-product.md).
+Trước bước 4, khóa dòng danh mục bằng `SELECT … FOR UPDATE` **trước** khi đếm sản phẩm. Đếm trước rồi mới khóa thì một sản phẩm đang được thêm cùng lúc sẽ lọt qua, và nằm trong danh mục đã xóa. Bên thêm sản phẩm giữ khóa `FOR SHARE`, xem [AD-02-API-03](AD-02-API-03-create-product.md).
 
 ### 10.2 Transaction và khóa
 
-Một transaction cho bước 2 tới 5. Advisory lock của cây danh mục; từ M1-API-07 thêm khóa dòng danh mục.
+Một transaction cho bước 2 tới 5. Advisory lock của cây danh mục, và khóa dòng danh mục trước bước 4.
 
 ### 10.3 Bảng đọc và ghi
 
-| Bảng           | Thao tác                                   | Điều kiện                                       |
-| -------------- | ------------------------------------------ | ----------------------------------------------- |
-| `mst_category` | SELECT cả cây (`id`, `parent_id`)          | `deleted_at IS NULL`                            |
-| `mst_product`  | Kiểm tra còn dòng nào không (từ M1-API-07) | `category_id`, `deleted_at IS NULL`             |
-| `mst_category` | UPDATE `deleted_at`, `lock_version + 1`    | `id`, `lock_version` khớp, `deleted_at IS NULL` |
+| Bảng           | Thao tác                                | Điều kiện                                       |
+| -------------- | --------------------------------------- | ----------------------------------------------- |
+| `mst_category` | SELECT cả cây (`id`, `parent_id`)       | `deleted_at IS NULL`                            |
+| `mst_product`  | Kiểm tra còn dòng nào không             | `category_id`, `deleted_at IS NULL`             |
+| `mst_category` | UPDATE `deleted_at`, `lock_version + 1` | `id`, `lock_version` khớp, `deleted_at IS NULL` |
 
 ### 10.4 Việc làm sau commit
 
@@ -146,6 +147,4 @@ TC-CAT-010, TC-CAT-011, TC-PRD-003.
 
 ## 14. Liên quan và chưa chốt
 
-| #   | Câu hỏi                                                                   | Giả định đang dùng               |
-| --- | ------------------------------------------------------------------------- | -------------------------------- |
-| 1   | PRD-05: xóa danh mục còn sản phẩm thì sao? **Bạn chốt khi làm M1-API-07** | Chặn, giống khi còn danh mục con |
+Không có điểm chưa chốt.

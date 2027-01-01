@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-05 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -70,12 +71,12 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                      | Khi nào                       | `field` / `message_key`            | Frontend xử lý               |
-| ------ | --------------------------- | ----------------------------- | ---------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số            | -                                  | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa     | -                                  | Thông báo, tải lại danh sách |
-| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ          | `lock_version` / `optimistic_lock` | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED`         | Thiếu hoặc sai `lock_version` | `lock_version` / `validation.*`    | Thông báo lỗi chung          |
+| Status | `code`                      | Khi nào                                          | `field` / `message_key`            | Frontend xử lý               |
+| ------ | --------------------------- | ------------------------------------------------ | ---------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                                  | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa                        | -                                  | Thông báo, tải lại danh sách |
+| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                             | `lock_version` / `optimistic_lock` | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED`         | Thiếu hoặc sai `lock_version`                    | `lock_version` / `validation.*`    | Thông báo lỗi chung          |
 
 ## 7. Validation
 
@@ -95,9 +96,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                     | Phạm vi dữ liệu       |
-| ------------------------------------------- | --------------------- |
-| Nhân viên có quyền `product.manage` (từ M2) | Mọi sản phẩm chưa xóa |
+| Vai trò                                                     | Phạm vi dữ liệu       |
+| ----------------------------------------------------------- | --------------------- |
+| Nhân viên có quyền `product.manage` (từ M2, hiện chưa chặn) | Mọi sản phẩm chưa xóa |
 
 ## 10. Xử lý
 
@@ -134,7 +135,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case. Cần thử: xóa rồi thêm lại cùng slug.
+Có feature test trong `product.spec.ts` của `shoplite-api`: xóa rồi thêm lại cùng slug.
 
 ## 14. Liên quan và chưa chốt
 

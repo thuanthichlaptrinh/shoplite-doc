@@ -35,30 +35,13 @@ Chưa đặt ngày hoàn thành vì tùy thời gian học của bạn mỗi tu�
 
 **Một task xong khi** đúng đặc tả, `pnpm verify` đạt, và `pnpm test:feature` đạt nếu có chạm API hoặc database.
 
-Tự viết backend trước, sau đó mới nhờ review hoặc gợi ý.
-
 ## M1: Nền tảng
 
 **Đặc tả:** [Catalog](../document-hub/specifications/business-rules/01-catalog.md), phần M1
 
-Khung dự án và CRUD danh mục đã có, dùng làm mẫu. Phần còn lại là **bài tự làm đầu tiên: sản phẩm**.
+Backend đã xong: danh mục, sản phẩm, API xem hàng cho người mua. Còn lại là nối giao diện (M1-UI-03, M1-UI-04).
 
-### Hướng dẫn
-
-Đọc [README của `src/modules/catalog`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/src/modules/catalog/README.md) trong `shoplite-api` theo thứ tự gợi ý ở đó, rồi làm trong cùng module:
-
-1. Thêm model `Product` vào `prisma/schema/catalog.prisma`, chạy `pnpm db:migrate --name create_mst_product --create-only`, thêm partial unique index cho `slug`, rồi chạy `pnpm db:migrate`.
-2. Viết entity `Product` và các luật trong `domain/`, kèm unit test.
-3. Viết port `ProductRepository` và các Action, Query. Chưa đụng tới Prisma.
-4. Viết `PrismaProductRepository` trong `infrastructure/`.
-5. Viết request, resource và `AdminProductController`, nối tất cả trong `catalog.module.ts`.
-6. Viết feature test.
-
-Tự trả lời trước khi viết, rồi ghi kết quả vào PRD-03 và PRD-05:
-
-- Giá bằng 0, giá âm, giá lẻ `1000.5` thì sao?
-- Danh mục không tồn tại hoặc đã xóa thì trả lỗi gì, ở trường nào?
-- Xóa danh mục đang có sản phẩm thì sao? `DeleteCategoryAction` phải sửa thế nào?
+**Để học từ code có sẵn:** đọc [README của `src/modules/catalog`](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/src/modules/catalog/README.md) theo thứ tự gợi ý, rồi [cách thêm một tính năng](https://github.com/thuanthichlaptrinh/shoplite-api/blob/main/docs/guides/add-a-feature.md).
 
 **Xong khi:** gửi dữ liệu sai thì lỗi hiện đúng ô trong form, và khách xem được danh sách sản phẩm.
 

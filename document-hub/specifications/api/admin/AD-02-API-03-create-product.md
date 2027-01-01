@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-03 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -73,7 +74,7 @@ Không áp dụng.
 | `name`        | `name`        | string  | Có       | Không    | Tối đa 200; bỏ khoảng trắng hai đầu; không rỗng |
 | `slug`        | `slug`        | string  | Có       | Không    | Tối đa 220; `^[a-z0-9]+(-[a-z0-9]+)*$`          |
 | `description` | `description` | string  | Có       | Có       | Tối đa 5000. Để trống thì gửi `null`            |
-| `price`       | `price`       | integer | Có       | Không    | 1 tới 2.147.483.647. Xem mục 14                 |
+| `price`       | `price`       | integer | Có       | Không    | 1 tới 2.147.483.647                             |
 | `stock`       | `stock`       | integer | Có       | Không    | 0 tới 2.147.483.647                             |
 
 ### 5.3 Enum
@@ -141,9 +142,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                     | Phạm vi dữ liệu |
-| ------------------------------------------- | --------------- |
-| Nhân viên có quyền `product.manage` (từ M2) | Không giới hạn  |
+| Vai trò                                                     | Phạm vi dữ liệu |
+| ----------------------------------------------------------- | --------------- |
+| Nhân viên có quyền `product.manage` (từ M2, hiện chưa chặn) | Không giới hạn  |
 
 ## 10. Xử lý
 
@@ -180,10 +181,8 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-PRD-001, TC-PRD-002, TC-PRD-004.
+TC-PRD-001, TC-PRD-002, TC-PRD-004, TC-PRD-003. Có feature test trong `product.spec.ts` của `shoplite-api`, gồm cả trường hợp thêm sản phẩm đúng lúc danh mục bị xóa.
 
 ## 14. Liên quan và chưa chốt
 
-| #   | Câu hỏi                                                                    | Giả định đang dùng                   |
-| --- | -------------------------------------------------------------------------- | ------------------------------------ |
-| 1   | PRD-03: giá 0, giá âm, giá lẻ xử lý ra sao? **Bạn chốt khi làm M1-API-06** | Chỉ nhận số nguyên từ 1, sai thì 422 |
+Không có điểm chưa chốt.

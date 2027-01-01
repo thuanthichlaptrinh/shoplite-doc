@@ -4,7 +4,7 @@ Nơi duy nhất ghi trạng thái. `[ ]` chưa làm, `[~]` đang làm, `[x]` xon
 
 Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api), `UI` ở [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui), `QA` là kiểm thử, `OPS` là hạ tầng. Cột quy tắc dẫn tới [đặc tả](../document-hub/specifications/README.md).
 
-**Việc tiếp theo: M1-API-03.**
+**Việc tiếp theo: M1-UI-03, rồi M2-API-01.**
 
 ## M1: Nền tảng
 
@@ -14,12 +14,12 @@ Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-a
 | [x] | M1-API-02 | CRUD danh mục, làm mẫu                                                  | CAT-01 → CAT-05 |
 | [x] | M1-UI-01  | Khởi tạo monorepo và app admin                                          |                 |
 | [x] | M1-UI-02  | AD-01 Quản lý danh mục                                                  | CAT-01 → CAT-05 |
-| [ ] | M1-API-03 | Thiết kế bảng `mst_product`, migration, seed                            | PRD-01 → PRD-04 |
-| [ ] | M1-API-04 | Entity `Product`, port và use case, kèm unit test                       | PRD-01 → PRD-04 |
-| [ ] | M1-API-05 | Repository Prisma và API `/admin/products`                              | PRD-01, PRD-02  |
-| [ ] | M1-API-06 | Chốt và xử lý các trường hợp về giá                                     | PRD-03          |
-| [ ] | M1-API-07 | Chốt và xử lý xóa danh mục còn sản phẩm                                 | PRD-05          |
-| [ ] | M1-API-08 | API công khai `/buyer/categories`, `/buyer/products`                    |                 |
+| [x] | M1-API-03 | Thiết kế bảng `mst_product`, migration, seed                            | PRD-01 → PRD-04 |
+| [x] | M1-API-04 | Entity `Product`, port và use case, kèm unit test                       | PRD-01 → PRD-04 |
+| [x] | M1-API-05 | Repository Prisma và API `/admin/products`                              | PRD-01, PRD-02  |
+| [x] | M1-API-06 | Xử lý các trường hợp về giá                                             | PRD-03          |
+| [x] | M1-API-07 | Xử lý xóa danh mục còn sản phẩm                                         | PRD-05          |
+| [x] | M1-API-08 | API công khai `/buyer/categories`, `/buyer/products`                    |                 |
 | [ ] | M1-UI-03  | AD-02 Quản lý sản phẩm                                                  | PRD-01 → PRD-04 |
 | [~] | M1-UI-04  | App buyer, BU-01 Trang chủ, BU-13 Tìm kiếm. Giao diện xong, chờ nối API |                 |
 

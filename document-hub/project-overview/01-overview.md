@@ -32,7 +32,7 @@ flowchart LR
     api --> mail["Email"]
 ```
 
-Đây là hệ thống khi hoàn chỉnh. Hiện có giao diện của cả ba app, API danh mục và PostgreSQL; xem [kết quả hiện tại](04-current-result.md). Các phần khác thêm dần theo [milestone](../../milestone/roadmap.md).
+Đây là hệ thống khi hoàn chỉnh. Hiện có giao diện của cả ba app, API danh mục, sản phẩm và PostgreSQL; xem [kết quả hiện tại](04-current-result.md). Các phần khác thêm dần theo [milestone](../../milestone/roadmap.md).
 
 | Module API | Phụ trách                         | Đặc tả                                                      |
 | ---------- | --------------------------------- | ----------------------------------------------------------- |

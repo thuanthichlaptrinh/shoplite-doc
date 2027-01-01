@@ -108,15 +108,15 @@ Giống một phần tử `data[]` của [AD-01-API-01, mục 6.2](AD-01-API-01-
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                      | Khi nào                                | `field` / `message_key`                   | Frontend xử lý               |
-| ------ | --------------------------- | -------------------------------------- | ----------------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số, hoặc JSON hỏng     | -                                         | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                 | Danh mục không tồn tại hoặc đã xóa     | -                                         | Thông báo, tải lại danh sách |
-| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                   | `lock_version` / `optimistic_lock`        | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ      | Tên trường / `validation.*`               | Lỗi dưới ô                   |
-| 422    | `VALIDATION_FAILED`         | Slug đã có ở danh mục khác             | `slug` / `validation.unique`              | Lỗi dưới ô                   |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Danh mục cha không tồn tại hoặc đã xóa | `parent_id` / `business.parent_not_found` | Lỗi dưới ô                   |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Chuyển vào chính nó hoặc con cháu      | `parent_id` / `business.category_cycle`   | Lỗi dưới ô                   |
+| Status | `code`                      | Khi nào                                                          | `field` / `message_key`                   | Frontend xử lý               |
+| ------ | --------------------------- | ---------------------------------------------------------------- | ----------------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647, hoặc JSON hỏng | -                                         | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                 | Danh mục không tồn tại hoặc đã xóa                               | -                                         | Thông báo, tải lại danh sách |
+| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                                             | `lock_version` / `optimistic_lock`        | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ                                | Tên trường / `validation.*`               | Lỗi dưới ô                   |
+| 422    | `VALIDATION_FAILED`         | Slug đã có ở danh mục khác                                       | `slug` / `validation.unique`              | Lỗi dưới ô                   |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Danh mục cha không tồn tại hoặc đã xóa                           | `parent_id` / `business.parent_not_found` | Lỗi dưới ô                   |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Chuyển vào chính nó hoặc con cháu                                | `parent_id` / `business.category_cycle`   | Lỗi dưới ô                   |
 
 ## 7. Validation
 

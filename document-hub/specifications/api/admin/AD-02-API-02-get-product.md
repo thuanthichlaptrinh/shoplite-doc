@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-02 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -98,14 +99,14 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`        | Khi nào                   | `field` / `message_key` | Frontend xử lý                          |
-| ------ | ------------- | ------------------------- | ----------------------- | --------------------------------------- |
-| 400    | `BAD_REQUEST` | `id` không phải số        | -                       | Thông báo lỗi chung                     |
-| 404    | `NOT_FOUND`   | Không tồn tại hoặc đã xóa | -                       | Thông báo, đóng form, tải lại danh sách |
+| Status | `code`        | Khi nào                                          | `field` / `message_key` | Frontend xử lý                          |
+| ------ | ------------- | ------------------------------------------------ | ----------------------- | --------------------------------------- |
+| 400    | `BAD_REQUEST` | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                       | Thông báo lỗi chung                     |
+| 404    | `NOT_FOUND`   | Không tồn tại hoặc đã xóa                        | -                       | Thông báo, đóng form, tải lại danh sách |
 
 ## 7. Validation
 
-Chỉ kiểm tra `id` là số.
+Chỉ kiểm tra `id` là số nguyên từ 1 tới 2.147.483.647.
 
 ## 8. Quy tắc nghiệp vụ
 
@@ -117,9 +118,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                   | Phạm vi dữ liệu       |
-| ----------------------------------------- | --------------------- |
-| Nhân viên có quyền `product.view` (từ M2) | Mọi sản phẩm chưa xóa |
+| Vai trò                                                   | Phạm vi dữ liệu       |
+| --------------------------------------------------------- | --------------------- |
+| Nhân viên có quyền `product.view` (từ M2, hiện chưa chặn) | Mọi sản phẩm chưa xóa |
 
 ## 10. Xử lý
 
@@ -155,7 +156,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case. Cần thử: sản phẩm đã xóa trả 404.
+Có feature test trong `product.spec.ts` của `shoplite-api`: sản phẩm đã xóa trả 404, `id` quá lớn trả 400.
 
 ## 14. Liên quan và chưa chốt
 

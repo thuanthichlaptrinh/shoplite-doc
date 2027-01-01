@@ -86,10 +86,10 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`        | Khi nào                    | `field` / `message_key` | Frontend xử lý       |
-| ------ | ------------- | -------------------------- | ----------------------- | -------------------- |
-| 400    | `BAD_REQUEST` | `id` không phải số         | -                       | Thông báo lỗi chung  |
-| 404    | `NOT_FOUND`   | Không tồn tại hoặc bị khóa | -                       | Trang không tìm thấy |
+| Status | `code`        | Khi nào                                          | `field` / `message_key` | Frontend xử lý       |
+| ------ | ------------- | ------------------------------------------------ | ----------------------- | -------------------- |
+| 400    | `BAD_REQUEST` | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                       | Thông báo lỗi chung  |
+| 404    | `NOT_FOUND`   | Không tồn tại hoặc bị khóa                       | -                       | Trang không tìm thấy |
 
 ## 7. Validation
 

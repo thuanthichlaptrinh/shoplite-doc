@@ -70,14 +70,14 @@ Không áp dụng.
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                      | Khi nào                                   | `field` / `message_key`                       | Frontend xử lý               |
-| ------ | --------------------------- | ----------------------------------------- | --------------------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số                        | -                                             | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                 | Không tồn tại, hoặc ngoài phạm vi ở mục 9 | -                                             | Thông báo, tải lại danh sách |
-| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                      | `lock_version` / `optimistic_lock`            | Thông báo, tải lại dữ liệu   |
-| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ         | Tên trường / `validation.*`                   | Lỗi dưới ô                   |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Là role hệ thống                          | `id` / `business.system_role`                 | Thông báo nổi                |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Còn người dùng                            | `id` / `business.role_in_use`, `params.count` | Báo còn bao nhiêu người      |
+| Status | `code`                      | Khi nào                                          | `field` / `message_key`                       | Frontend xử lý               |
+| ------ | --------------------------- | ------------------------------------------------ | --------------------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647 | -                                             | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                 | Không tồn tại, hoặc ngoài phạm vi ở mục 9        | -                                             | Thông báo, tải lại danh sách |
+| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                             | `lock_version` / `optimistic_lock`            | Thông báo, tải lại dữ liệu   |
+| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ                | Tên trường / `validation.*`                   | Lỗi dưới ô                   |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Là role hệ thống                                 | `id` / `business.system_role`                 | Thông báo nổi                |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Còn người dùng                                   | `id` / `business.role_in_use`, `params.count` | Báo còn bao nhiêu người      |
 
 ## 7. Validation
 

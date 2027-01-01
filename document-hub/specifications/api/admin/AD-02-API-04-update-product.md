@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-04 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -110,14 +111,14 @@ Giống [AD-02-API-02, mục 6.2](AD-02-API-02-get-product.md#62-định-nghĩa-
 
 ### 6.3 Mã lỗi
 
-| Status | `code`                      | Khi nào                            | `field` / `message_key`                       | Frontend xử lý               |
-| ------ | --------------------------- | ---------------------------------- | --------------------------------------------- | ---------------------------- |
-| 400    | `BAD_REQUEST`               | `id` không phải số, hoặc JSON hỏng | -                                             | Thông báo lỗi chung          |
-| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa          | -                                             | Thông báo, tải lại danh sách |
-| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ               | `lock_version` / `optimistic_lock`            | Thông báo, tải lại danh sách |
-| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ  | Tên trường / `validation.*`                   | Lỗi dưới ô                   |
-| 422    | `VALIDATION_FAILED`         | Slug đã có ở sản phẩm khác         | `slug` / `validation.unique`                  | Lỗi dưới ô                   |
-| 422    | `BUSINESS_RULE_CONFLICT`    | Danh mục không tồn tại hoặc đã xóa | `category_id` / `business.category_not_found` | Lỗi dưới ô                   |
+| Status | `code`                      | Khi nào                                                          | `field` / `message_key`                       | Frontend xử lý               |
+| ------ | --------------------------- | ---------------------------------------------------------------- | --------------------------------------------- | ---------------------------- |
+| 400    | `BAD_REQUEST`               | `id` không phải số nguyên từ 1 tới 2.147.483.647, hoặc JSON hỏng | -                                             | Thông báo lỗi chung          |
+| 404    | `NOT_FOUND`                 | Không tồn tại hoặc đã xóa                                        | -                                             | Thông báo, tải lại danh sách |
+| 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ                                             | `lock_version` / `optimistic_lock`            | Thông báo, tải lại danh sách |
+| 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ                                | Tên trường / `validation.*`                   | Lỗi dưới ô                   |
+| 422    | `VALIDATION_FAILED`         | Slug đã có ở sản phẩm khác                                       | `slug` / `validation.unique`                  | Lỗi dưới ô                   |
+| 422    | `BUSINESS_RULE_CONFLICT`    | Danh mục không tồn tại hoặc đã xóa                               | `category_id` / `business.category_not_found` | Lỗi dưới ô                   |
 
 ## 7. Validation
 
@@ -140,9 +141,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò                                     | Phạm vi dữ liệu       |
-| ------------------------------------------- | --------------------- |
-| Nhân viên có quyền `product.manage` (từ M2) | Mọi sản phẩm chưa xóa |
+| Vai trò                                                     | Phạm vi dữ liệu       |
+| ----------------------------------------------------------- | --------------------- |
+| Nhân viên có quyền `product.manage` (từ M2, hiện chưa chặn) | Mọi sản phẩm chưa xóa |
 
 ## 10. Xử lý
 
@@ -180,11 +181,10 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-PRD-001, TC-PRD-002, TC-PRD-004. Cần thêm test case: hai người cùng sửa một sản phẩm.
+TC-PRD-001, TC-PRD-002, TC-PRD-004. Có feature test trong `product.spec.ts` của `shoplite-api`, gồm cả `lock_version` cũ.
 
 ## 14. Liên quan và chưa chốt
 
 | #   | Câu hỏi                                                                     | Giả định đang dùng                                        |
 | --- | --------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 1   | PRD-03: giá 0, giá âm, giá lẻ xử lý ra sao? **Bạn chốt khi làm M1-API-06**  | Chỉ nhận số nguyên từ 1, sai thì 422                      |
-| 2   | Admin nhập tồn kho đè lên số hiện có, trong khi từ M4 đơn hàng cũng trừ kho | Chấp nhận ở M1, vì chưa có đơn hàng và API này bị gỡ ở M3 |
+| 1   | Admin nhập tồn kho đè lên số hiện có, trong khi từ M4 đơn hàng cũng trừ kho | Chấp nhận ở M1, vì chưa có đơn hàng và API này bị gỡ ở M3 |
