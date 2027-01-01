@@ -1,0 +1,145 @@
+﻿Mã,Khu vực,Method,Đường dẫn,Việc,Màn hình,Quyền,Quy tắc,Milestone,Kế hoạch,Code,Spec
+AD-01-API-01,Quản trị,GET,/admin/categories,"Danh sách, tìm, phân trang",AD-01,category.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-01-list-categories.md
+AD-01-API-02,Quản trị,GET,/admin/categories/{id},Chi tiết,,category.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-02-get-category.md
+AD-01-API-03,Quản trị,POST,/admin/categories,Thêm,AD-01,category.manage,CAT-01 → CAT-03,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-03-create-category.md
+AD-01-API-04,Quản trị,PUT,/admin/categories/{id},"Sửa, chuyển danh mục cha",AD-01,category.manage,CAT-01 → CAT-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-04-update-category.md
+AD-01-API-05,Quản trị,DELETE,/admin/categories/{id},Xóa mềm,AD-01,category.manage,CAT-05; PRD-05,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-05-delete-category.md
+AD-02-API-01,Quản trị,GET,/admin/products,"Danh sách, lọc theo từ khóa, danh mục, shop, tab",AD-02; AD-06,product.view,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-01-list-products.md
+AD-02-API-02,Quản trị,GET,/admin/products/{id},"Chi tiết, gỡ ở M3",AD-02,product.view,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-02-get-product.md
+AD-02-API-03,Quản trị,POST,/admin/products,"Thêm, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-03-create-product.md
+AD-02-API-04,Quản trị,PUT,/admin/products/{id},"Sửa, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-04-update-product.md
+AD-02-API-05,Quản trị,DELETE,/admin/products/{id},"Xóa mềm, gỡ ở M3",AD-02,product.manage,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-05-delete-product.md
+AD-02-API-06,Quản trị,POST,/admin/products/{id}/hide,Ẩn sản phẩm vi phạm,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-06-hide-product.md
+AD-02-API-07,Quản trị,POST,/admin/products/{id}/unhide,Cho hiện lại,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-07-unhide-product.md
+AD-02-API-08,Quản trị,GET,/admin/products/summary,"Số đang hiện, bị ẩn, hết hàng",AD-02,product.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-08-product-summary.md
+AD-04-API-01,Quản trị,GET,/admin/shops,"Danh sách, lọc theo tên, trạng thái",AD-04; AD-02,shop.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-01-list-shops.md
+AD-04-API-02,Quản trị,POST,/admin/shops/{id}/suspend,Khóa shop,AD-04,shop.moderate,SHOP-04; SHOP-05,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-02-suspend-shop.md
+AD-04-API-03,Quản trị,POST,/admin/shops/{id}/activate,Mở lại shop,AD-04,shop.moderate,SHOP-04,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-03-activate-shop.md
+AD-04-API-04,Quản trị,GET,/admin/shops/summary,"Số shop theo trạng thái, doanh số 30 ngày",AD-04,shop.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-04-API-04-shop-summary.md
+AD-05-API-01,Quản trị,GET,/admin/dashboard,Số liệu toàn sàn theo `days`,AD-05,dashboard.view,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-05-API-01-dashboard.md
+AD-09-API-01,Quản trị,GET,/admin/users,"Danh sách, tìm, lọc theo role, trạng thái",AD-09,user.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-01-list-users.md
+AD-09-API-02,Quản trị,GET,/admin/users/{id},"Chi tiết, kèm shop, số đơn, thay đổi gần đây",AD-09,user.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-02-get-user.md
+AD-09-API-03,Quản trị,POST,/admin/users,"Tạo nhân viên, sinh mật khẩu tạm",AD-09,user.manage,USER-01; USER-02; USER-07; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-03-create-user.md
+AD-09-API-04,Quản trị,PUT,/admin/users/{id},"Sửa họ tên, email",AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-04-update-user.md
+AD-09-API-05,Quản trị,DELETE,/admin/users/{id},Xóa mềm,AD-09,user.manage,USER-04 → USER-06; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-05-delete-user.md
+AD-09-API-06,Quản trị,POST,/admin/users/{id}/lock,"Khóa, đăng xuất mọi thiết bị",AD-09,user.manage,USER-03 → USER-05; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-06-lock-user.md
+AD-09-API-07,Quản trị,POST,/admin/users/{id}/unlock,Mở khóa,AD-09,user.manage,USER-03; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-07-unlock-user.md
+AD-09-API-08,Quản trị,PUT,/admin/users/{id}/roles,"Gán, gỡ role",AD-09,user.assign_role,USER-04; USER-05; USER-07 → USER-09; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-08-assign-roles.md
+AD-09-API-09,Quản trị,POST,/admin/users/{id}/reset-password,Cấp lại mật khẩu tạm cho nhân viên,AD-09,user.manage,USER-02; USER-04; USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-09-reset-password.md
+AD-09-API-10,Quản trị,POST,/admin/users/{id}/revoke-sessions,Đăng xuất khỏi mọi thiết bị,AD-09,user.manage,USER-08; USER-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-09-API-10-revoke-sessions.md
+AD-11-API-01,Quản trị,GET,/admin/roles,"Danh sách role kèm quyền, số người dùng",AD-11; AD-09,role.view,ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-01-list-roles.md
+AD-11-API-02,Quản trị,GET,/admin/roles/{id},Chi tiết role,AD-11,role.view,,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-02-get-role.md
+AD-11-API-03,Quản trị,POST,/admin/roles,"Tạo role, chọn quyền",AD-11,role.manage,ROLE-01; ROLE-03; ROLE-05,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-03-create-role.md
+AD-11-API-04,Quản trị,PUT,/admin/roles/{id},"Sửa role, đổi quyền",AD-11,role.manage,ROLE-02; ROLE-03; ROLE-05; ROLE-06,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-04-update-role.md
+AD-11-API-05,Quản trị,DELETE,/admin/roles/{id},Xóa role không còn ai giữ,AD-11,role.manage,ROLE-02; ROLE-04,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-05-delete-role.md
+AD-11-API-06,Quản trị,GET,/admin/permissions,Danh sách quyền theo nhóm,AD-11,role.view,ROLE-01,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-11-API-06-list-permissions.md
+SE-02-API-01,Người bán,GET,/seller/shop,Shop của tôi,SE-01; SE-02; mọi màn,Đã đăng nhập,SHOP-06,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-01-get-my-shop.md
+SE-02-API-02,Người bán,POST,/seller/shop,Mở shop,SE-02,Đã đăng nhập,SHOP-01 → SHOP-03; SHOP-07,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-02-open-shop.md
+SE-02-API-03,Người bán,PUT,/seller/shop,Sửa thông tin shop,SE-02,SELLER,SHOP-03; SHOP-07,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-02-API-03-update-shop.md
+SE-03-API-01,Người bán,GET,/seller/products,"Danh sách, lọc theo tab, từ khóa, danh mục",SE-03,SELLER,PRD-10,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-01-list-products.md
+SE-03-API-02,Người bán,DELETE,/seller/products/{id},Xóa mềm,SE-03; SE-04,SELLER,PRD-10,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-02-delete-product.md
+SE-03-API-03,Người bán,POST,/seller/products/{id}/publish,Đăng bán,SE-03; SE-04,SELLER,PRD-14; PRD-15,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-03-publish-product.md
+SE-03-API-04,Người bán,POST,/seller/products/{id}/unpublish,Ngừng bán,SE-03; SE-04,SELLER,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-04-unpublish-product.md
+SE-03-API-05,Người bán,GET,/seller/products/summary,Số sản phẩm theo từng tab,SE-03,SELLER,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-05-product-summary.md
+SE-03-API-06,Người bán,GET,/seller/products/stock-overview,Giá trị và tình trạng tồn kho,SE-03,SELLER,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-03-API-06-stock-overview.md
+SE-04-API-01,Người bán,GET,/seller/products/{id},Chi tiết để sửa,SE-04,SELLER,PRD-10,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-04-API-01-get-product.md
+SE-04-API-02,Người bán,POST,/seller/products,"Thêm, luôn tạo bản nháp",SE-04,SELLER,PRD-10 → PRD-13,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-04-API-02-create-product.md
+SE-04-API-03,Người bán,PUT,/seller/products/{id},Sửa,SE-04,SELLER,PRD-10 → PRD-13; PRD-17,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-04-API-03-update-product.md
+SE-04-API-04,Người bán,POST,/seller/uploads,Tải ảnh lên,SE-04,SELLER,PRD-16,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-04-API-04-upload-image.md
+SE-05-API-01,Người bán,GET,/seller/orders,"Danh sách, lọc theo trạng thái, từ khóa, ngày",SE-05; SE-12,SELLER,SHOP-06,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-05-API-01-list-orders.md
+SE-05-API-02,Người bán,GET,/seller/orders/summary,Số đơn theo trạng thái,SE-05; menu,SELLER,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-05-API-02-order-summary.md
+SE-06-API-01,Người bán,GET,/seller/orders/{id},Chi tiết và lịch sử,SE-06,SELLER,ORD-08; ORD-12,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-01-get-order.md
+SE-06-API-02,Người bán,POST,/seller/orders/{id}/confirm,Xác nhận,SE-05; SE-06,SELLER,ORD-10; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-02-confirm-order.md
+SE-06-API-03,Người bán,POST,/seller/orders/{id}/ship,Giao hàng,SE-05; SE-06,SELLER,ORD-10; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-03-ship-order.md
+SE-06-API-04,Người bán,POST,/seller/orders/{id}/cancel,"Hủy, bắt buộc có lý do",SE-05; SE-06,SELLER,ORD-10; ORD-11; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-06-API-04-cancel-order.md
+SE-07-API-01,Người bán,GET,/seller/dashboard,Số liệu của shop theo `days`,SE-07,SELLER,SHOP-06,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/seller/SE-07-API-01-dashboard.md
+BU-01-API-01,Người mua,GET,/buyer/categories,Cây danh mục,BU-01; BU-13; SE-04; AD-02; SE-03,Khách,,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-01-API-01-list-categories.md
+BU-01-API-02,Người mua,GET,/buyer/products,"Tìm, lọc, sắp xếp, phân trang",BU-01; BU-04; BU-13; BU-14,Khách,PRD-14; PRD-18; PRD-19,M1,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-01-API-02-list-products.md
+BU-04-API-01,Người mua,GET,/buyer/products/{id},"Chi tiết, kèm biến thể và shop",BU-04,Khách,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-04-API-01-get-product.md
+BU-04-API-02,Người mua,GET,/buyer/products/{id}/reviews,Đánh giá của sản phẩm,BU-04,Khách,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-04-API-02-list-reviews.md
+BU-05-API-01,Người mua,GET,/buyer/cart,"Xem giỏ, nhóm theo shop",BU-05; BU-06; thanh đầu trang,BUYER,CART-01; CART-04; CART-05,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-01-get-cart.md
+BU-05-API-02,Người mua,POST,/buyer/cart/items,Thêm vào giỏ,BU-04,BUYER,CART-01 → CART-03,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-02-add-item.md
+BU-05-API-03,Người mua,PUT,/buyer/cart/items/{id},Đổi số lượng,BU-05,BUYER,CART-03,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-03-update-item.md
+BU-05-API-04,Người mua,DELETE,/buyer/cart/items/{id},Bỏ một món,BU-05,BUYER,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-04-remove-item.md
+BU-05-API-05,Người mua,POST,/buyer/cart/items/bulk-delete,Bỏ các món đã chọn,BU-05,BUYER,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-05-API-05-remove-items.md
+BU-06-API-01,Người mua,POST,/buyer/checkouts,Đặt hàng,BU-06,BUYER,ORD-01 → ORD-09; ORD-13,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-06-API-01-place-order.md
+BU-06-API-02,Người mua,POST,/buyer/checkouts/{id}/payments,"Tạo thanh toán, trả URL của cổng",BU-06; BU-08; BU-07; BU-09,BUYER,PAY-01; PAY-02,M5,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-06-API-02-create-payment.md
+BU-06-API-03,Người mua,GET,/buyer/vouchers,Voucher dùng được cho giỏ đang chọn,BU-06,BUYER,VOU-01,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-06-API-03-list-vouchers.md
+BU-07-API-01,Người mua,GET,/buyer/orders,"Đơn của tôi, lọc theo trạng thái",BU-07,BUYER,,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-07-API-01-list-orders.md
+BU-08-API-01,Người mua,GET,/buyer/orders/{id},Chi tiết và lịch sử,BU-08,BUYER,ORD-08; ORD-12,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-08-API-01-get-order.md
+BU-08-API-02,Người mua,POST,/buyer/orders/{id}/cancel,Hủy,BU-08; BU-07,BUYER,ORD-10; ORD-11; ORD-14,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-08-API-02-cancel-order.md
+BU-08-API-03,Người mua,POST,/buyer/orders/{id}/receive,Đã nhận hàng,BU-08; BU-07,BUYER,ORD-10,M4,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-08-API-03-receive-order.md
+BU-09-API-01,Người mua,GET,/buyer/checkouts/{id},Trạng thái thanh toán,BU-09,BUYER,PAY-03,M5,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-09-API-01-get-checkout.md
+BU-09-API-02,Người mua,POST,/buyer/checkouts/{id}/cancel,Hủy khi đang chờ thanh toán,BU-08; BU-09,BUYER,PAY-07,M5,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-09-API-02-cancel-checkout.md
+BU-10-API-01,Người mua,POST,/buyer/order-items/{id}/review,Gửi đánh giá,BU-10,BUYER,REV-01; REV-02,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-10-API-01-create-review.md
+BU-12-API-01,Người mua,GET,/buyer/flash-sales/current,Đợt đang chạy và sản phẩm,BU-12; BU-01,Khách,FS-01; FS-04,M7,Trong kế hoạch,Chưa,document-hub/specifications/api/buyer/BU-12-API-01-current-flash-sale.md
+AUTH-API-01,Tài khoản,POST,/auth/register,Đăng ký,BU-02,Khách,AUTH-01 → AUTH-03,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-01-register.md
+AUTH-API-02,Tài khoản,POST,/auth/login,Đăng nhập,AD-03; SE-01; BU-03,Khách,AUTH-04 → AUTH-06,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-02-login.md
+AUTH-API-03,Tài khoản,POST,/auth/refresh,Đổi token mới,Mọi app,Refresh token,AUTH-07; AUTH-10,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-03-refresh.md
+AUTH-API-04,Tài khoản,POST,/auth/logout,Đăng xuất,Mọi app,Đã đăng nhập,AUTH-08,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-04-logout.md
+AUTH-API-05,Tài khoản,GET,/auth/me,Thông tin và vai trò của mình,Mọi app,Đã đăng nhập,AUTH-09,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-05-me.md
+AUTH-API-06,Tài khoản,POST,/auth/password/change,"Đổi mật khẩu, thu hồi các phiên khác",AD-03; BU-16,Đã đăng nhập,AUTH-03; USER-02,M2,Trong kế hoạch,Chưa,document-hub/specifications/api/auth/AUTH-API-06-change-password.md
+NOTI-API-01,Thông báo,GET,/notifications,"Thông báo của tôi, kèm số chưa đọc",BU-11,Đã đăng nhập,NOTI-02,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-01-list-notifications.md
+NOTI-API-02,Thông báo,POST,/notifications/{id}/read,Đánh dấu đã đọc,BU-11,Đã đăng nhập,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-02-read-notification.md
+NOTI-API-03,Thông báo,POST,/notifications/read-all,Đánh dấu đọc hết,BU-11,Đã đăng nhập,,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-03-read-all.md
+NOTI-API-04,Thông báo,WS,/ws/notifications,Nhận thông báo ngay khi có,BU-11,Đã đăng nhập,NOTI-01,M6,Trong kế hoạch,Chưa,document-hub/specifications/api/notification/NOTI-API-04-realtime.md
+WH-API-01,Webhook,Theo cổng,/webhooks/vnpay,Nhận kết quả thanh toán,,Chữ ký của cổng,PAY-03 → PAY-05; PAY-08,M5,Trong kế hoạch,Chưa,document-hub/specifications/api/webhook/WH-API-01-vnpay-ipn.md
+BU-14-API-01,Người mua,GET,/buyer/shops/{id},Thông tin shop,BU-14,Khách,SHOP-05,M3,Đề xuất,Chưa,document-hub/specifications/api/buyer/BU-14-API-01-get-shop.md
+SE-08-API-01,Người bán,GET,/seller/vouchers,Danh sách voucher,SE-08,SELLER,VOU-01,M6,Đề xuất,Chưa,document-hub/specifications/api/seller/SE-08-API-01-list-vouchers.md
+SE-08-API-02,Người bán,POST,/seller/vouchers,Tạo voucher,SE-08,SELLER,VOU-01,M6,Đề xuất,Chưa,document-hub/specifications/api/seller/SE-08-API-02-create-voucher.md
+SE-08-API-03,Người bán,PUT,/seller/vouchers/{id},Sửa voucher chưa bắt đầu,SE-08,SELLER,VOU-01,M6,Đề xuất,Chưa,document-hub/specifications/api/seller/SE-08-API-03-update-voucher.md
+SE-08-API-04,Người bán,POST,/seller/vouchers/{id}/stop,Dừng voucher,SE-08,SELLER,VOU-01,M6,Đề xuất,Chưa,document-hub/specifications/api/seller/SE-08-API-04-stop-voucher.md
+AD-06-API-01,Quản trị,GET,/admin/flash-sales,Danh sách đợt,AD-06,flash_sale.manage,FS-01,M7,Đề xuất,Chưa,document-hub/specifications/api/admin/AD-06-API-01-list-flash-sales.md
+AD-06-API-02,Quản trị,POST,/admin/flash-sales,"Tạo đợt, chọn sản phẩm",AD-06,flash_sale.manage,FS-01,M7,Đề xuất,Chưa,document-hub/specifications/api/admin/AD-06-API-02-create-flash-sale.md
+AD-06-API-03,Quản trị,PUT,/admin/flash-sales/{id},Sửa đợt chưa bắt đầu,AD-06,flash_sale.manage,FS-01,M7,Đề xuất,Chưa,document-hub/specifications/api/admin/AD-06-API-03-update-flash-sale.md
+AD-06-API-04,Quản trị,POST,/admin/flash-sales/{id}/cancel,Hủy đợt,AD-06,flash_sale.manage,FS-01,M7,Đề xuất,Chưa,document-hub/specifications/api/admin/AD-06-API-04-cancel-flash-sale.md
+AUTH-API-07,Tài khoản,PUT,/auth/me,"Sửa họ tên, điện thoại",BU-16,Đã đăng nhập,,M2,Đề xuất,Chưa,
+AUTH-API-08,Tài khoản,GET,/auth/sessions,Các thiết bị đang đăng nhập,BU-16,Đã đăng nhập,AUTH-06,M2,Đề xuất,Chưa,
+AUTH-API-09,Tài khoản,POST,/auth/sessions/{id}/revoke,Đăng xuất một thiết bị từ xa,BU-16,Đã đăng nhập,AUTH-08,M2,Đề xuất,Chưa,
+AUTH-API-10,Tài khoản,POST,/auth/password/forgot,"Gửi link đặt lại mật khẩu, không lộ email có tồn tại hay không",BU-15,Khách,AUTH-04,M5,Đề xuất,Chưa,
+AUTH-API-11,Tài khoản,POST,/auth/password/reset,"Đặt lại bằng token dùng một lần, thu hồi mọi phiên",BU-15,Khách,AUTH-03,M5,Đề xuất,Chưa,
+AUTH-API-12,Tài khoản,POST,/auth/email/verify,Xác minh email bằng token,BU-15,Khách,,M5,Đề xuất,Chưa,
+BU-16-API-01,Người mua,GET,/buyer/addresses,Sổ địa chỉ,BU-16; BU-06,BUYER,ORD-07,M4,Đề xuất,Chưa,
+BU-16-API-02,Người mua,POST,/buyer/addresses,"Thêm địa chỉ, tối đa 20",BU-16; BU-06,BUYER,ORD-07,M4,Đề xuất,Chưa,
+BU-16-API-03,Người mua,PUT,/buyer/addresses/{id},"Sửa địa chỉ, đơn cũ không đổi",BU-16,BUYER,ORD-07,M4,Đề xuất,Chưa,
+BU-16-API-04,Người mua,DELETE,/buyer/addresses/{id},Xóa địa chỉ,BU-16,BUYER,,M4,Đề xuất,Chưa,
+BU-16-API-05,Người mua,POST,/buyer/addresses/{id}/set-default,"Đặt mặc định, luôn chỉ có một",BU-16,BUYER,,M4,Đề xuất,Chưa,
+BU-13-API-01,Người mua,GET,/buyer/search/suggestions,"Gợi ý khi đang gõ, có cache",BU-13,Khách,PRD-14,M5,Đề xuất,Chưa,
+BU-06-API-04,Người mua,POST,/buyer/checkouts/preview,"Tính thử tổng tiền, chia giảm giá, báo món có vấn đề; không ghi gì",BU-06,BUYER,ORD-03; ORD-05; ORD-06; ORD-13,M4,Đề xuất,Chưa,
+BU-08-API-04,Người mua,POST,/buyer/orders/{id}/reorder,"Mua lại: đưa món còn bán vào giỏ, báo món không còn",BU-07; BU-08,BUYER,CART-02; CART-03,M4,Đề xuất,Chưa,
+BU-17-API-01,Người mua,POST,/buyer/orders/{id}/return-requests,"Yêu cầu trả hàng trong 7 ngày, kèm ảnh",BU-17,BUYER,,M6,Đề xuất,Chưa,
+BU-17-API-02,Người mua,GET,/buyer/return-requests/{id},Theo dõi yêu cầu trả hàng,BU-17,BUYER,,M6,Đề xuất,Chưa,
+BU-17-API-03,Người mua,POST,/buyer/return-requests/{id}/cancel,Rút yêu cầu khi shop chưa xử lý,BU-17,BUYER,,M6,Đề xuất,Chưa,
+SE-09-API-01,Người bán,GET,/seller/inventory,"Tồn kho theo từng biến thể, lọc sắp hết",SE-09,SELLER,PRD-11,M4,Đề xuất,Chưa,
+SE-09-API-02,Người bán,POST,/seller/inventory/adjustments,"Nhập, xuất, kiểm kê theo số chênh lệch, không ghi đè số đang bán",SE-09,SELLER,ORD-04,M4,Đề xuất,Chưa,
+SE-09-API-03,Người bán,GET,/seller/inventory/movements,"Sổ kho: ai, lúc nào, vì đơn nào, còn bao nhiêu",SE-09,SELLER,ORD-04; ORD-11,M4,Đề xuất,Chưa,
+SE-03-API-07,Người bán,POST,/seller/products/bulk-status,"Đăng bán hoặc ngừng bán nhiều sản phẩm, trả kết quả từng món",SE-03,SELLER,PRD-14; PRD-15,M3,Đề xuất,Chưa,
+SE-03-API-08,Người bán,POST,/seller/product-imports,"Nhập sản phẩm từ CSV, chạy nền",SE-03,SELLER,PRD-10 → PRD-13,M5,Đề xuất,Chưa,
+SE-03-API-09,Người bán,GET,/seller/product-imports/{id},Tiến độ và lỗi từng dòng của lần nhập,SE-03,SELLER,,M5,Đề xuất,Chưa,
+SE-05-API-03,Người bán,POST,/seller/orders/bulk-confirm,"Xác nhận nhiều đơn, trả kết quả từng đơn",SE-05,SELLER,ORD-10; ORD-14,M4,Đề xuất,Chưa,
+SE-05-API-04,Người bán,GET,/seller/orders/export,"Xuất CSV theo bộ lọc, trả dần để không tốn bộ nhớ",SE-05,SELLER,SHOP-06,M4,Đề xuất,Chưa,
+SE-06-API-05,Người bán,POST,/seller/orders/{id}/delivery-failed,"Giao không thành công: hủy đơn, nhận hàng về kho",SE-06,SELLER,ORD-10; ORD-11,M4,Đề xuất,Chưa,
+SE-10-API-01,Người bán,GET,/seller/return-requests,Yêu cầu trả hàng của shop,SE-10,SELLER,SHOP-06,M6,Đề xuất,Chưa,
+SE-10-API-02,Người bán,GET,/seller/return-requests/{id},Chi tiết yêu cầu,SE-10,SELLER,SHOP-06,M6,Đề xuất,Chưa,
+SE-10-API-03,Người bán,POST,/seller/return-requests/{id}/approve,"Chấp nhận, chờ hàng về",SE-10,SELLER,,M6,Đề xuất,Chưa,
+SE-10-API-04,Người bán,POST,/seller/return-requests/{id}/reject,"Từ chối, bắt buộc có lý do",SE-10,SELLER,,M6,Đề xuất,Chưa,
+SE-10-API-05,Người bán,POST,/seller/return-requests/{id}/receive,"Đã nhận hàng: cộng kho, tạo khoản hoàn tiền",SE-10,SELLER,ORD-11; PAY-09,M6,Đề xuất,Chưa,
+SE-11-API-01,Người bán,GET,/seller/reviews,"Đánh giá của shop, lọc theo sao, chưa trả lời",SE-11,SELLER,SHOP-06,M6,Đề xuất,Chưa,
+SE-11-API-02,Người bán,POST,/seller/reviews/{id}/reply,"Trả lời đánh giá, một lần",SE-11,SELLER,,M6,Đề xuất,Chưa,
+AD-07-API-01,Quản trị,GET,/admin/orders,Tra cứu đơn toàn sàn,AD-07,order.view,,M4,Đề xuất,Chưa,
+AD-07-API-02,Quản trị,GET,/admin/orders/{id},"Chi tiết, lịch sử, thanh toán",AD-07,order.view,ORD-12,M4,Đề xuất,Chưa,
+AD-07-API-03,Quản trị,POST,/admin/orders/{id}/cancel,"Hủy can thiệp, bắt buộc có lý do",AD-07,order.cancel,ORD-10; ORD-11; PAY-09,M4,Đề xuất,Chưa,
+AD-08-API-01,Quản trị,GET,/admin/refunds,Các khoản cần hoàn tiền,AD-08,payment.view,PAY-08; PAY-09,M5,Đề xuất,Chưa,
+AD-08-API-02,Quản trị,POST,/admin/refunds/{id}/complete,"Ghi nhận đã hoàn, kèm mã giao dịch",AD-08,payment.manage,PAY-09,M5,Đề xuất,Chưa,
+AD-08-API-03,Quản trị,GET,/admin/payments,Tra cứu giao dịch thanh toán,AD-08,payment.view,PAY-04,M5,Đề xuất,Chưa,
+AD-08-API-04,Quản trị,POST,/admin/payments/{id}/reconcile,Hỏi lại cổng khi không nhận được webhook,AD-08,payment.manage,PAY-03 → PAY-05,M5,Đề xuất,Chưa,
+AD-10-API-01,Quản trị,GET,/admin/audit-logs,"Ai đã khóa, ẩn, hủy, hoàn tiền, lúc nào",AD-10,audit.view,,M4,Đề xuất,Chưa,
+CHAT-API-01,Chat,GET,/conversations,"Danh sách hội thoại, số chưa đọc",BU-18; SE-12,Đã đăng nhập,CHAT-03,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-01-list-conversations.md
+CHAT-API-02,Chat,POST,/conversations,"Mở hội thoại, chưa có thì tạo",BU-18; SE-12,Đã đăng nhập,CHAT-01; CHAT-02; CHAT-10,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-02-open-conversation.md
+CHAT-API-03,Chat,GET,/conversations/{id}/messages,"Tin nhắn cũ, và tin bị lỡ khi mất mạng",BU-18; SE-12,Đã đăng nhập,CHAT-03; CHAT-06,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-03-list-messages.md
+CHAT-API-04,Chat,POST,/conversations/{id}/messages,"Gửi chữ, ảnh, sản phẩm, đơn hàng; chống gửi trùng",BU-18; SE-12,Đã đăng nhập,CHAT-03 → CHAT-06; CHAT-08; CHAT-09,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-04-send-message.md
+CHAT-API-05,Chat,POST,/conversations/{id}/read,"Đánh dấu đã đọc, báo ""Đã xem""",BU-18; SE-12,Đã đăng nhập,CHAT-07,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-05-mark-read.md
+CHAT-API-06,Chat,POST,/conversations/uploads,Tải ảnh để gửi,BU-18; SE-12,Đã đăng nhập,CHAT-04,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-06-upload-image.md
+CHAT-API-07,Chat,WS,/ws/chat,"Nhận tin mới, đã đọc, đang gõ",BU-18; SE-12,Đã đăng nhập,CHAT-03; CHAT-06; CHAT-07,M6,Đề xuất,Chưa,document-hub/specifications/api/chat/CHAT-API-07-realtime.md
+SYS-API-01,Hệ thống,GET,/health/live,Tiến trình còn sống,,Khách,,M7,Đề xuất,Chưa,
+SYS-API-02,Hệ thống,GET,/health/ready,"Nối được database và Redis, để đưa vào cân bằng tải",,Khách,,M7,Đề xuất,Chưa,

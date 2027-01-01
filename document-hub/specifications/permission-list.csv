@@ -1,0 +1,20 @@
+﻿Mã quyền,Nhóm,Cho phép,Cần kèm quyền,SUPER_ADMIN,ADMIN (role mẫu),Màn hình,API,Milestone,Kế hoạch
+dashboard.view,Tổng quan,Xem tổng quan toàn sàn,,Có,Có,AD-05,AD-05-API-01,M4,Trong kế hoạch
+category.view,Danh mục,Xem danh mục,,Có,Có,AD-01,AD-01-API-01; AD-01-API-02,M2,Trong kế hoạch
+category.manage,Danh mục,"Thêm, sửa, xóa danh mục",category.view,Có,Có,AD-01,AD-01-API-03; AD-01-API-04; AD-01-API-05,M2,Trong kế hoạch
+product.view,Sản phẩm,Xem sản phẩm,,Có,Có,AD-02; AD-06,AD-02-API-01; AD-02-API-02; AD-02-API-08,M2,Trong kế hoạch
+product.manage,Sản phẩm,"Thêm, sửa, xóa sản phẩm; chỉ có ở M1, M2",product.view,Có,Có,AD-02,AD-02-API-03; AD-02-API-04; AD-02-API-05,M2,Trong kế hoạch
+product.moderate,Sản phẩm,"Ẩn, cho hiện lại sản phẩm",product.view,Có,Có,AD-02,AD-02-API-06; AD-02-API-07,M3,Trong kế hoạch
+shop.view,Shop,Xem shop,,Có,Có,AD-02; AD-04,AD-04-API-01; AD-04-API-04,M3,Trong kế hoạch
+shop.moderate,Shop,"Khóa, mở lại shop",shop.view,Có,Có,AD-04,AD-04-API-02; AD-04-API-03,M3,Trong kế hoạch
+user.view,Người dùng,Xem người dùng,,Có,Có,AD-09,AD-09-API-01; AD-09-API-02,M2,Trong kế hoạch
+user.manage,Người dùng,"Tạo, sửa, khóa, xóa người dùng, cấp lại mật khẩu",user.view,Có,,AD-09,AD-09-API-03; AD-09-API-04; AD-09-API-05; AD-09-API-06; AD-09-API-07; AD-09-API-09; AD-09-API-10,M2,Trong kế hoạch
+user.assign_role,Người dùng,"Gán, gỡ role",user.view,Có,,AD-09,AD-09-API-08,M2,Trong kế hoạch
+role.view,Role,Xem role và danh sách quyền,,Có,,AD-09; AD-11,AD-11-API-01; AD-11-API-02; AD-11-API-06,M2,Trong kế hoạch
+role.manage,Role,"Tạo, sửa, xóa role",role.view,Có,,AD-11,AD-11-API-03; AD-11-API-04; AD-11-API-05,M2,Trong kế hoạch
+order.view,Đơn hàng,Tra cứu đơn toàn sàn,,Có,Có,AD-07,AD-07-API-01; AD-07-API-02,M4,Đề xuất
+order.cancel,Đơn hàng,Hủy can thiệp,order.view,Có,,AD-07,AD-07-API-03,M4,Đề xuất
+payment.view,Thanh toán,"Xem giao dịch, khoản cần hoàn",,Có,,AD-08,AD-08-API-01; AD-08-API-03,M5,Đề xuất
+payment.manage,Thanh toán,"Ghi nhận hoàn tiền, đối soát",payment.view,Có,,AD-08,AD-08-API-02; AD-08-API-04,M5,Đề xuất
+flash_sale.manage,Flash sale,"Xem, tạo, sửa, hủy flash sale",,Có,Có,AD-06,AD-06-API-01; AD-06-API-02; AD-06-API-03; AD-06-API-04,M7,Đề xuất
+audit.view,Nhật ký,Xem nhật ký quản trị,,Có,,AD-10,AD-10-API-01,M4,Đề xuất
