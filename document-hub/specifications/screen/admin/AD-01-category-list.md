@@ -2,14 +2,14 @@
 
 ## 1. Thông tin màn hình
 
-| Hạng mục   | Nội dung      |
-| ---------- | ------------- |
-| Screen ID  | AD-01         |
-| App        | admin         |
-| Đường dẫn  | `/categories` |
-| Người dùng | ADMIN         |
-| Milestone  | M1            |
-| Trạng thái | Đã làm        |
+| Hạng mục   | Nội dung                     |
+| ---------- | ---------------------------- |
+| Screen ID  | AD-01                        |
+| App        | admin                        |
+| Đường dẫn  | `/categories`                |
+| Người dùng | Nhân viên có `category.view` |
+| Milestone  | M1                           |
+| Trạng thái | Đã làm                       |
 
 ## 2. Mục đích
 
@@ -17,7 +17,7 @@ Admin xem, tìm, thêm, sửa và xóa danh mục sản phẩm. Thêm và sửa 
 
 ## 3. Điều kiện truy cập
 
-Cần đăng nhập với vai trò `ADMIN`. **Phần này làm ở M2**, hiện ai mở được app cũng vào được.
+Cần đăng nhập và có quyền `category.view`. **Phần này làm ở M2**, hiện ai mở được app cũng vào được.
 
 ## 4. Di chuyển màn hình
 
@@ -86,11 +86,11 @@ Cần đăng nhập với vai trò `ADMIN`. **Phần này làm ở M2**, hiện 
 | API ID                                                                    | Dùng ở sự kiện | Trường gửi lên lấy từ đâu                                        |
 | ------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------- |
 | [AD-01-API-01](../../api/admin/AD-01-API-01-list-categories.md) Danh sách | E01, E02, E03  | `keyword` ← I02 hoặc I12; `page`, `per_page` ← I06               |
-| AD-01-API-03 Thêm                                                         | E04            | `name` ← I10, `slug` ← I11, `parent_id` ← I12 (trống gửi `null`) |
+| [AD-01-API-03](../../api/admin/AD-01-API-03-create-category.md) Thêm      | E04            | `name` ← I10, `slug` ← I11, `parent_id` ← I12 (trống gửi `null`) |
 | [AD-01-API-04](../../api/admin/AD-01-API-04-update-category.md) Sửa       | E05            | Như trên, thêm `lock_version` của bản ghi đã mở                  |
-| AD-01-API-05 Xóa                                                          | E07            | `id`, `lock_version` của dòng                                    |
+| [AD-01-API-05](../../api/admin/AD-01-API-05-delete-category.md) Xóa       | E07            | `id`, `lock_version` của dòng                                    |
 
-AD-01-API-02 (xem chi tiết) có sẵn nhưng màn này không dùng, vì danh sách đã đủ dữ liệu cho form.
+[AD-01-API-02](../../api/admin/AD-01-API-02-get-category.md) (xem chi tiết) có sẵn nhưng màn này không dùng, vì danh sách đã đủ dữ liệu cho form.
 
 ## 10. Thông báo
 
