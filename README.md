@@ -2,24 +2,35 @@
 
 Tài liệu chung của ShopLite: một sàn thương mại điện tử thu gọn lấy cảm hứng từ Shopee, làm để học NestJS.
 
+## Kết quả hiện tại
+
+| Phần              | Tình trạng                                                                    |
+| ----------------- | ----------------------------------------------------------------------------- |
+| Giao diện         | 15 / 27 màn, đủ ba app, chạy bằng dữ liệu mẫu                                 |
+| Backend           | Mới có danh mục                                                               |
+| Còn thiếu cho MVP | Đăng nhập, quản lý user và role, đặt hàng, đơn của người mua, và phần lớn API |
+
+**[Xem ảnh chụp và cách mở từng app](document-hub/project-overview/04-current-result.md)**
+
 ## Các repo
 
-| Repo                                                                 | Vai trò                                                   | Bắt đầu từ                                                                                         |
-| -------------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `shoplite-doc`                                                       | Tài liệu chung: nghiệp vụ, milestone, task, test case     | Bạn đang ở đây                                                                                     |
-| [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api) | Backend NestJS, kèm quy ước kỹ thuật và thiết kế database | [Cách chạy](https://github.com/thuanthichlaptrinh/shoplite-api#chạy)                               |
-| [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui)   | Frontend React + Ant Design                               | [Cách chạy](https://github.com/thuanthichlaptrinh/shoplite-ui#chạy), cần chạy `shoplite-api` trước |
-| [`shoplite-rag`](https://github.com/thuanthichlaptrinh/shoplite-rag) | Phần RAG, chưa chốt phạm vi                               | [README](https://github.com/thuanthichlaptrinh/shoplite-rag#readme)                                |
+| Repo                                                                 | Vai trò                                                   | Bắt đầu từ                                                                                             |
+| -------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `shoplite-doc`                                                       | Tài liệu chung: nghiệp vụ, milestone, task, test case     | Bạn đang ở đây                                                                                         |
+| [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api) | Backend NestJS, kèm quy ước kỹ thuật và thiết kế database | [Cách chạy](https://github.com/thuanthichlaptrinh/shoplite-api#chạy)                                   |
+| [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui)   | Frontend React + Ant Design                               | [Cách chạy](https://github.com/thuanthichlaptrinh/shoplite-ui#chạy), chạy được ngay, không cần backend |
+| [`shoplite-rag`](https://github.com/thuanthichlaptrinh/shoplite-rag) | Phần RAG, chưa chốt phạm vi                               | [README](https://github.com/thuanthichlaptrinh/shoplite-rag#readme)                                    |
 
 ## Đọc theo thứ tự
 
-| #   | Tài liệu                                                              | Có gì                                          |
-| --- | --------------------------------------------------------------------- | ---------------------------------------------- |
-| 1   | [Tổng quan](document-hub/project-overview/01-overview.md)             | Làm gì, cho ai, phạm vi, **các điểm cần chốt** |
-| 2   | [Luồng nghiệp vụ](document-hub/project-overview/02-business-flow.md)  | Mua hàng, vòng đời đơn, thanh toán             |
-| 3   | [Danh sách màn hình](document-hub/project-overview/03-screen-list.md) | 22 màn của 3 app                               |
-| 4   | [Milestone](milestone/roadmap.md)                                     | 7 giai đoạn, học gì, khi nào xong              |
-| 5   | [Danh sách task](task-db/tasks.md)                                    | Việc cụ thể và trạng thái                      |
+| #   | Tài liệu                                                               | Có gì                                          |
+| --- | ---------------------------------------------------------------------- | ---------------------------------------------- |
+| 1   | [Tổng quan](document-hub/project-overview/01-overview.md)              | Làm gì, cho ai, phạm vi, **các điểm cần chốt** |
+| 2   | [Luồng nghiệp vụ](document-hub/project-overview/02-business-flow.md)   | Mua hàng, vòng đời đơn, thanh toán             |
+| 3   | [Danh sách màn hình](document-hub/project-overview/03-screen-list.md)  | 27 màn trong kế hoạch, 14 màn đề xuất          |
+| 4   | [Kết quả hiện tại](document-hub/project-overview/04-current-result.md) | Ảnh chụp, cách mở, phần còn thiếu              |
+| 5   | [Milestone](milestone/roadmap.md)                                      | 7 giai đoạn, học gì, khi nào xong              |
+| 6   | [Danh sách task](task-db/tasks.md)                                     | Việc cụ thể và trạng thái                      |
 
 ## Tra cứu
 
@@ -27,8 +38,9 @@ Tài liệu chung của ShopLite: một sàn thương mại điện tử thu g�
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | Cách nối quy tắc, spec màn hình và spec API | [Hướng dẫn đặc tả](document-hub/specifications/README.md)                                                        |
 | Quy tắc nghiệp vụ                           | `document-hub/specifications/business-rules/`                                                                    |
-| Spec màn hình (frontend)                    | [Danh sách màn hình](document-hub/project-overview/03-screen-list.md)                                            |
-| Spec API (backend)                          | [Danh mục API](document-hub/specifications/api/README.md)                                                        |
+| Spec màn hình (frontend)                    | [screen-list.csv](document-hub/project-overview/screen-list.csv)                                                 |
+| Spec API (backend)                          | [api-list.csv](document-hub/specifications/api/api-list.csv)                                                     |
+| Phân quyền: ai làm được gì                  | [permission-list.csv](document-hub/specifications/permission-list.csv)                                           |
 | Test case và tiến độ test                   | [testing/test-case](testing/test-case/README.md)                                                                 |
 | Bug                                         | [testing/bug-list](testing/bug-list/bug-list.md)                                                                 |
 | Công nghệ                                   | [tech-stack.md](document-hub/tech-stack/tech-stack.md)                                                           |
@@ -40,12 +52,14 @@ Tài liệu chung của ShopLite: một sàn thương mại điện tử thu g�
 
 ## Mỗi thông tin chỉ ghi ở một nơi
 
-| Thông tin             | Nơi ghi                                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Quy tắc nghiệp vụ     | `business-rules/`. Nơi khác chỉ dẫn mã, ví dụ `ORD-04`                                                              |
-| Danh sách API         | `specifications/api/README.md`                                                                                      |
-| Trạng thái công việc  | `task-db/tasks.md`                                                                                                  |
-| Kết quả test          | File trong `testing/test-case/`                                                                                     |
-| Tên cột, kiểu dữ liệu | [`prisma/schema/`](https://github.com/thuanthichlaptrinh/shoplite-api/tree/main/prisma/schema) trong `shoplite-api` |
+| Thông tin                          | Nơi ghi                                                                                                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Quy tắc nghiệp vụ                  | `business-rules/`. Nơi khác chỉ dẫn mã, ví dụ `ORD-04`                                                              |
+| Danh sách API                      | `specifications/api/api-list.csv`                                                                                   |
+| Danh sách quyền                    | `specifications/permission-list.csv`                                                                                |
+| Trạng thái công việc               | `task-db/tasks.md`                                                                                                  |
+| Web trông thế nào, màn nào đã xong | `project-overview/screen-list.csv` và `04-current-result.md`                                                        |
+| Kết quả test                       | File trong `testing/test-case/`                                                                                     |
+| Tên cột, kiểu dữ liệu              | [`prisma/schema/`](https://github.com/thuanthichlaptrinh/shoplite-api/tree/main/prisma/schema) trong `shoplite-api` |
 
 Code và đặc tả khác nhau thì dừng lại, chốt bên nào đúng rồi sửa bên kia.

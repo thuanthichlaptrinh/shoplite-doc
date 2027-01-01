@@ -9,12 +9,12 @@ Không nhằm làm một sàn bán hàng thật. Dùng tên, logo và dữ liệ
 
 ## Người dùng
 
-| Vai trò              | Làm gì                                     | App      |
-| -------------------- | ------------------------------------------ | -------- |
-| Khách                | Xem và tìm sản phẩm                        | `buyer`  |
-| Người mua (`BUYER`)  | Giỏ hàng, đặt hàng, theo dõi đơn, đánh giá | `buyer`  |
-| Người bán (`SELLER`) | Quản lý shop, sản phẩm, xử lý đơn          | `seller` |
-| Quản trị (`ADMIN`)   | Quản lý danh mục, khóa shop, ẩn sản phẩm   | `admin`  |
+| Vai trò              | Làm gì                                                                       | App      |
+| -------------------- | ---------------------------------------------------------------------------- | -------- |
+| Khách                | Xem và tìm sản phẩm                                                          | `buyer`  |
+| Người mua (`BUYER`)  | Giỏ hàng, đặt hàng, theo dõi đơn, đánh giá                                   | `buyer`  |
+| Người bán (`SELLER`) | Quản lý shop, sản phẩm, xử lý đơn                                            | `seller` |
+| Nhân viên quản trị   | Việc làm được tùy quyền của role: danh mục, shop, sản phẩm, người dùng, role | `admin`  |
 
 Một tài khoản có thể có nhiều vai trò. Người mua mở shop thì có thêm vai trò `SELLER`.
 
@@ -32,7 +32,7 @@ flowchart LR
     api --> mail["Email"]
 ```
 
-Lúc đầu chỉ có `apps/admin`, API và PostgreSQL. Các phần khác thêm dần theo [milestone](../../milestone/roadmap.md).
+Đây là hệ thống khi hoàn chỉnh. Hiện có giao diện của cả ba app, API danh mục và PostgreSQL; xem [kết quả hiện tại](04-current-result.md). Các phần khác thêm dần theo [milestone](../../milestone/roadmap.md).
 
 | Module API | Phụ trách                         | Đặc tả                                                      |
 | ---------- | --------------------------------- | ----------------------------------------------------------- |
@@ -48,7 +48,7 @@ Lúc đầu chỉ có `apps/admin`, API và PostgreSQL. Các phần khác thêm 
 
 **Sau MVP, M5–M7:** thanh toán online, email, đánh giá, voucher, thông báo, flash sale, deploy.
 
-**Không làm:** kết nối đơn vị vận chuyển, hoàn tiền tự động, rút tiền cho người bán, quảng cáo, livestream, app di động, nhiều ngôn ngữ, gợi ý sản phẩm bằng AI. Repo [`shoplite-rag`](https://github.com/thuanthichlaptrinh/shoplite-rag) chưa có phạm vi, xem lại sau MVP.
+**Không làm:** kết nối đơn vị vận chuyển, hoàn tiền tự động, rút tiền cho người bán, quảng cáo, livestream, app di động, dịch nội dung do người bán nhập, gợi ý sản phẩm bằng AI. Repo [`shoplite-rag`](https://github.com/thuanthichlaptrinh/shoplite-rag) chưa có phạm vi, xem lại sau MVP.
 
 ## Điểm cần chốt
 

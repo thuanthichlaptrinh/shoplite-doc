@@ -12,14 +12,16 @@ Mục không ghi gì là đã có trong source. **(GĐ n)** là dự kiến thê
 
 ## Frontend
 
-- Architecture: Monorepo (pnpm workspace + Turborepo), mỗi khu vực một app: `admin`, `seller` (GĐ 3), `buyer` (khi làm danh sách sản phẩm)
+- Architecture: Monorepo (pnpm workspace + Turborepo), mỗi khu vực một app: `admin`, `seller`, `buyer`
 - Language: TypeScript 5.9
 - Framework: React 19
 - Routing: React Router 8, chế độ SPA
 - UI Framework: Ant Design 6, Tailwind CSS 4 chỉ dùng cho bố cục
+- Icon & Font: Lucide, Roboto
+- Đa ngôn ngữ: tiếng Việt và tiếng Anh, từ điển trong từng app, đổi không tải lại trang
 - HTTP Client: Axios ≥ 1.17.0
 - Server State: TanStack Query 5
-- Client State: Zustand (GĐ 2)
+- Client State: Zustand
 - Form & Validate: antd Form
 - Env Validate: Zod
 - Authentication: JWT, access token giữ trong bộ nhớ, refresh token trong cookie `httpOnly` (GĐ 2)
@@ -42,7 +44,7 @@ Mục không ghi gì là đã có trong source. **(GĐ n)** là dự kiến thê
 - ORM: Prisma 7.10.1 (`prisma` và `@prisma/client` phải cùng phiên bản)
 - API Document: Swagger (`@nestjs/swagger`)
 - Authentication: JWT, access token + refresh token (GĐ 2)
-- Authorization: Vai trò `BUYER`, `SELLER`, `ADMIN` (GĐ 2)
+- Authorization: Role và quyền. `BUYER`, `SELLER` có sẵn; role quản trị tự tạo, chọn từ danh sách quyền trong code (GĐ 2)
 - File Storage: Ổ đĩa local (GĐ 3), AWS S3 khi deploy (GĐ 7)
 - Queue & Jobs: BullMQ trên Redis (GĐ 5)
 - Scheduler: `@nestjs/schedule` (GĐ 5)
