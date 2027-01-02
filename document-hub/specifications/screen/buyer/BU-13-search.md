@@ -91,7 +91,7 @@ Không áp dụng.
 - Test case: [Sản phẩm](../../../../testing/test-case/04-product.md)
 - Task: M1-API-08, M1-UI-04
 
-**Khi dùng API thật**, giao diện chỉ hiện bộ lọc và cách sắp xếp mà API đã có (`app/config/features.ts` của app người mua): khoảng giá ẩn tới M3, Phổ biến và Bán chạy tới M4, đánh giá tới M6. Link cũ có các tham số này vẫn mở được, vì chúng bị bỏ qua trước khi gọi API. Dữ liệu mẫu thì hiện đủ.
+**Giao diện chỉ hiện** bộ lọc và cách sắp xếp mà API đã có (`app/config/features.ts` của app người mua): khoảng giá ẩn tới M3, Phổ biến và Bán chạy tới M4, đánh giá tới M6. Link cũ có các tham số này vẫn mở được, vì chúng bị bỏ qua trước khi gọi API.
 
 ## 13. Chưa chốt
 

@@ -21,11 +21,12 @@ Khách. Đã đăng nhập thì chuyển về [BU-01](BU-01-home.md). Chỉ nh�
 
 ## 4. Di chuyển màn hình
 
-| Từ              | Hành động       | Tới                                                      |
-| --------------- | --------------- | -------------------------------------------------------- |
-| Thanh đầu trang | Bấm "Đăng ký"   | BU-02                                                    |
-| BU-02           | Đăng ký xong    | Trang đang xem trước đó, mặc định [BU-01](BU-01-home.md) |
-| BU-02           | Bấm "Đăng nhập" | [BU-03](BU-03-login.md), giữ email đã nhập               |
+| Từ                                  | Hành động                          | Tới                                                      |
+| ----------------------------------- | ---------------------------------- | -------------------------------------------------------- |
+| Thanh đầu trang                     | Bấm "Đăng ký"                      | BU-02                                                    |
+| Thanh đầu trang, màn hẹp hơn 1024px | Bấm icon tài khoản, chọn "Đăng ký" | BU-02                                                    |
+| BU-02                               | Đăng ký xong                       | Trang đang xem trước đó, mặc định [BU-01](BU-01-home.md) |
+| BU-02                               | Bấm "Đăng nhập"                    | [BU-03](BU-03-login.md), giữ email đã nhập               |
 
 ## 5. Bố cục
 

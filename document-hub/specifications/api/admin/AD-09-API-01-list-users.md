@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                                  |
+| ------- | ---------- | --------------------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                              |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                                      |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
 
 ## 3. Tổng quan
 
@@ -49,14 +50,14 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên        | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                          |
-| ---------- | ------- | -------- | ------------- | ------------------------------------------------------------------------------------------------ |
-| `page`     | integer | Không    | 1             | Từ 1                                                                                             |
-| `per_page` | integer | Không    | 20            | 1 tới 100                                                                                        |
-| `keyword`  | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; không phân biệt hoa thường. Khớp một phần họ tên hoặc email |
-| `role_id`  | integer | Không    | -             | Từ 1                                                                                             |
-| `status`   | string  | Không    | -             | `ACTIVE`, `LOCKED`                                                                               |
-| `sort`     | string  | Không    | `-created_at` | `full_name`, `created_at`, `last_login_at`, và thêm `-`. Bằng nhau thì theo `id`                 |
+| Tên        | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                                                    |
+| ---------- | ------- | -------- | ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `page`     | integer | Không    | 1             | Từ 1 tới 2.147.483.647                                                                                                     |
+| `per_page` | integer | Không    | 20            | 1 tới 100                                                                                                                  |
+| `keyword`  | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; không phân biệt hoa thường. Khớp một phần họ tên hoặc email |
+| `role_id`  | integer | Không    | -             | Từ 1                                                                                                                       |
+| `status`   | string  | Không    | -             | `ACTIVE`, `LOCKED`                                                                                                         |
+| `sort`     | string  | Không    | `-created_at` | `full_name`, `created_at`, `last_login_at`, và thêm `-`. Bằng nhau thì theo `id`                                           |
 
 ## 5. Request body
 

@@ -11,7 +11,7 @@ Xem ảnh các màn đã làm ở [kết quả hiện tại](04-current-result.m
 | Mã        | `AD` quản trị, `SE` người bán, `BU` người mua                            |
 | Milestone | Nhiều số nghĩa là màn được bổ sung dần                                   |
 | Kế hoạch  | `Trong kế hoạch`, hoặc `Đề xuất` khi còn chờ quyết định                  |
-| Giao diện | `Đã làm` với dữ liệu mẫu, `Một phần`, hoặc `Chưa`                        |
+| Giao diện | `Đã làm`, kể cả khi còn dùng dữ liệu mẫu, `Một phần`, hoặc `Chưa`        |
 | API       | Các API màn này gọi, xem [danh mục API](../specifications/api/README.md) |
 | Spec, Ảnh | Đường dẫn file tính từ gốc repo. Trống là chưa có                        |
 

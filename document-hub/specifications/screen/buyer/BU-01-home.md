@@ -95,7 +95,7 @@ Không áp dụng.
 - Test case: [Sản phẩm](../../../../testing/test-case/04-product.md)
 - Task: M1-API-08, M1-UI-04
 
-**Khi dùng API thật**, phần chưa có dữ liệu được ẩn (`app/config/features.ts` của app người mua):
+**Phần chưa có API được ẩn** (`app/config/features.ts` của app người mua):
 
 - Khối flash sale ẩn tới M7.
 - Thẻ sản phẩm chỉ hiện nơi bán, đã bán, điểm đánh giá, nhãn giảm giá khi API có trả về.

@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                |
+| ------- | ---------- | --------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                            |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                    |
+| v1.1    | 2027-01-02 | Mỗi app một cookie, theo header `X-App` |
 
 ## 3. Tổng quan
 
@@ -40,6 +41,8 @@ POST /api/v1/auth/password/change
 ```
 
 ### 4.2 Header
+
+`X-App`: app đang gọi, `admin`, `seller` hoặc `buyer`. Quyết định tên cookie. Không gửi hoặc giá trị lạ thì dùng cookie `refresh_token`.
 
 Theo quy ước chung.
 

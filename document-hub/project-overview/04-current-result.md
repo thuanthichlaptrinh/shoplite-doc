@@ -4,25 +4,23 @@ Cập nhật 2027-01-02. Web đang trông thế nào, màn nào xem được, ph
 
 ## Tóm tắt
 
-| Phần                | Tình trạng              | Chi tiết                                                                                                                                                            |
-| ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Giao diện           | **20 / 27 màn**         | Đủ dùng thử cho cả ba app. Chạy bằng dữ liệu mẫu                                                                                                                    |
-| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có                                                                                    |
-| Nối hai bên         | **9 màn**               | Đăng nhập, người dùng, role, danh mục, sản phẩm của admin; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Bật bằng `VITE_USE_API=true` trong `.env` của app |
-| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                                                                                                       |
-| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                                                                                                         |
+| Phần                | Tình trạng              | Chi tiết                                                                                                                                                                   |
+| ------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giao diện           | **20 / 27 màn**         | Đủ xem cả ba app                                                                                                                                                           |
+| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có                                                                                           |
+| Nối hai bên         | **9 màn**               | Đăng nhập, người dùng, role, danh mục, sản phẩm của admin; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Các màn này chỉ chạy bằng API, dữ liệu để xem nằm ở seed |
+| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                                                                                                              |
+| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                                                                                                                |
 
 ## Xem web
 
-Chạy trong `shoplite-ui`, không cần backend:
+Bật `shoplite-api` trước bằng `make init` (lần đầu) hoặc `make up`. Rồi chạy trong `shoplite-ui`:
 
-| App       | Lệnh              | Địa chỉ               | Vào bằng                                        |
-| --------- | ----------------- | --------------------- | ----------------------------------------------- |
-| Người mua | `pnpm dev:buyer`  | http://localhost:5276 | Không cần đăng nhập; đăng ký thử được           |
-| Người bán | `pnpm dev:seller` | http://localhost:5275 | Chọn "Chủ shop đã có dữ liệu"                   |
-| Quản trị  | `pnpm dev:admin`  | http://localhost:5274 | Chọn "Quản trị cấp cao" hoặc "Nhân viên hỗ trợ" |
-
-Ở app người bán và quản trị, tải lại trang thì dữ liệu trở về ban đầu. Giỏ hàng của người mua được giữ trong trình duyệt.
+| App       | Lệnh              | Địa chỉ               | Vào bằng                                                                                    |
+| --------- | ----------------- | --------------------- | ------------------------------------------------------------------------------------------- |
+| Người mua | `pnpm dev:buyer`  | http://localhost:5276 | Không cần đăng nhập; đăng ký được                                                           |
+| Người bán | `pnpm dev:seller` | http://localhost:5275 | Chọn "Chủ shop đã có dữ liệu". App này chưa cần backend                                     |
+| Quản trị  | `pnpm dev:admin`  | http://localhost:5274 | Tài khoản do seed tạo, xem [README](https://github.com/thuanthichlaptrinh/shoplite-ui#chạy) |
 
 ## Người mua
 
@@ -50,7 +48,7 @@ Chạy trong `shoplite-ui`, không cần backend:
 
 ![Đăng nhập người mua](images/BU-03.webp)
 
-**Khi dùng API thật**, trang chủ và tìm kiếm chỉ hiện phần API đã có, và bấm vào sản phẩm ra thông báo đang xây dựng. Xem chi tiết và giỏ hàng thì dùng dữ liệu mẫu.
+Trang chủ và tìm kiếm chỉ hiện phần API đã có. Chi tiết sản phẩm và giỏ hàng đã có giao diện nhưng **chờ API ở M3, M4**: bấm vào sản phẩm ra thông báo đang xây dựng. Hai ảnh BU-04, BU-05 chụp lúc còn dữ liệu mẫu.
 
 **Còn thiếu:** đặt hàng, đơn của tôi, chi tiết đơn, kết quả thanh toán, đánh giá, thông báo, trang flash sale. Bấm "Mua hàng" hoặc "Đơn của tôi" hiện báo đang xây dựng.
 
@@ -118,18 +116,18 @@ Chạy trong `shoplite-ui`, không cần backend:
 
 ![Đăng nhập quản trị](images/AD-03.webp)
 
-Menu và nút hiện theo quyền của người đăng nhập. Tổng quan, shop và việc ẩn sản phẩm vẫn là dữ liệu mẫu.
+Menu và nút hiện theo quyền của người đăng nhập. Tổng quan và Shop còn dùng dữ liệu mẫu, có ghi rõ ở đầu màn. Ẩn sản phẩm chờ API ở M3.
 
 ## Dùng thử trọn một luồng
 
 Phần đã làm đủ để thử các việc sau:
 
-| Luồng     | Các bước                                                             | Thử được     |
-| --------- | -------------------------------------------------------------------- | ------------ |
-| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng            | Tới giỏ hàng |
-| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                                   | Trọn luồng   |
-| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho                  | Trọn luồng   |
-| Quản trị  | Khóa shop, thêm và ẩn sản phẩm, thêm danh mục, tạo role và nhân viên | Trọn luồng   |
+| Luồng     | Các bước                                                  | Thử được     |
+| --------- | --------------------------------------------------------- | ------------ |
+| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng | Tới tìm kiếm |
+| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                        | Trọn luồng   |
+| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho       | Trọn luồng   |
+| Quản trị  | Thêm danh mục, sản phẩm, tạo role và nhân viên            | Trọn luồng   |
 
 ## Việc tiếp theo
 

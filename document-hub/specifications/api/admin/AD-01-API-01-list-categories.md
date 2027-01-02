@@ -10,9 +10,10 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung                             |
-| ------- | ---------- | ------------------------------------ |
-| v1.0    | 2027-01-01 | Bản đầu tiên, viết theo code đang có |
+| Version | Ngày       | Nội dung                                                  |
+| ------- | ---------- | --------------------------------------------------------- |
+| v1.0    | 2027-01-01 | Bản đầu tiên, viết theo code đang có                      |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
 
 ## 3. Tổng quan
 
@@ -48,12 +49,12 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên        | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                                     |
-| ---------- | ------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------- |
-| `page`     | integer | Không    | 1        | Từ 1                                                                                                        |
-| `per_page` | integer | Không    | 20       | 1 tới 100                                                                                                   |
-| `keyword`  | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu |
-| `sort`     | string  | Không    | `name`   | `name`, `-name`, `updated_at`, `-updated_at`. Bằng nhau thì theo `id` tăng dần                              |
+| Tên        | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                                                               |
+| ---------- | ------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`     | integer | Không    | 1        | Từ 1 tới 2.147.483.647                                                                                                                |
+| `per_page` | integer | Không    | 20       | 1 tới 100                                                                                                                             |
+| `keyword`  | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu |
+| `sort`     | string  | Không    | `name`   | `name`, `-name`, `updated_at`, `-updated_at`. Bằng nhau thì theo `id` tăng dần                                                        |
 
 ## 5. Request body
 

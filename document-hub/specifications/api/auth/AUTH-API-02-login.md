@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                |
+| ------- | ---------- | --------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                            |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                    |
+| v1.1    | 2027-01-02 | Mỗi app một cookie, theo header `X-App` |
 
 ## 3. Tổng quan
 
@@ -40,6 +41,8 @@ POST /api/v1/auth/login
 ```
 
 ### 4.2 Header
+
+`X-App`: app đang gọi, `admin`, `seller` hoặc `buyer`. Quyết định tên cookie. Không gửi hoặc giá trị lạ thì dùng cookie `refresh_token`.
 
 Theo quy ước chung.
 
@@ -98,12 +101,12 @@ Không áp dụng.
 
 ### 6.2 Định nghĩa trường
 
-| Trường                 | Cột DB       | Kiểu    | Cho null | Mô tả                                                                                             |
-| ---------------------- | ------------ | ------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `data.access_token`    | -            | string  | Không    | JWT sống 15 phút, chứa `sub`, `roles`, `sid` (mã phiên). Frontend chỉ giữ trong bộ nhớ            |
-| `data.expires_in`      | -            | integer | Không    | Số giây còn lại                                                                                   |
-| `data.user`            | `mst_user`   | object  | Không    | `id`, `email`, `full_name`, `roles`, `must_change_password`                                       |
-| Cookie `refresh_token` | `token_hash` | -       | Không    | `HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=604800`. Không bao giờ nằm trong body |
+| Trường                       | Cột DB       | Kiểu    | Cho null | Mô tả                                                                                             |
+| ---------------------------- | ------------ | ------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `data.access_token`          | -            | string  | Không    | JWT sống 15 phút, chứa `sub`, `roles`, `sid` (mã phiên). Frontend chỉ giữ trong bộ nhớ            |
+| `data.expires_in`            | -            | integer | Không    | Số giây còn lại                                                                                   |
+| `data.user`                  | `mst_user`   | object  | Không    | `id`, `email`, `full_name`, `roles`, `must_change_password`                                       |
+| Cookie `refresh_token_<app>` | `token_hash` | -       | Không    | `HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=604800`. Không bao giờ nằm trong body |
 
 ### 6.3 Mã lỗi
 
@@ -177,6 +180,6 @@ TC-AUTH-002, TC-AUTH-005. Có feature test trong `auth.spec.ts` của `shoplite-
 
 ## 14. Liên quan và chưa chốt
 
-| #   | Câu hỏi                                                                                              | Giả định đang dùng                               |
-| --- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| 1   | Ba app cùng site nên dùng chung cookie: đăng nhập tài khoản khác ở app này sẽ thay phiên của app kia | Chấp nhận. Muốn tách thì đặt tên cookie theo app |
+| #   | Câu hỏi                           | Giả định đang dùng                                                                                 |
+| --- | --------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | Ba app có dùng chung phiên không? | **Đã chốt 2027-01-02:** không. Mỗi app một cookie, nên một người mở được hai app với hai tài khoản |

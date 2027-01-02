@@ -18,7 +18,7 @@ Admin xem và tìm mọi sản phẩm trên sàn. Việc admin làm được kh�
 - **M1:** chưa có người bán, nên admin tự thêm, sửa, xóa sản phẩm.
 - **M3:** người bán tự quản lý sản phẩm. Admin chỉ xem, ẩn và cho hiện lại; nút thêm, sửa, xóa bị gỡ.
 
-**Giao diện hiện có:** dùng API thật thì ra bản M1. Dùng dữ liệu mẫu thì hiện cả phần M1 lẫn phần M3, để xem trước.
+**Giao diện hiện có là bản M1.** Phần M3 đã viết sẵn nhưng đang ẩn, bật bằng `FEATURES.marketplace` khi có API.
 
 ## 3. Điều kiện truy cập
 
@@ -34,16 +34,14 @@ Cần đăng nhập và có quyền `product.view`. Thiếu `product.manage` th�
 
 ## 5. Bố cục
 
-Chạy bằng dữ liệu mẫu, có cả phần M1 và M3:
-
 ![Quản lý sản phẩm](../../../project-overview/images/AD-02.webp)
 
 Hộp thoại thêm, sửa:
 
 ![Form sản phẩm của admin](../../../project-overview/images/AD-02-form.webp)
 
-- **Bản M1** (API thật): không có thẻ số liệu, tab, lọc theo shop và cột Shop, Đã bán, Trạng thái.
-- **Bản M3**: gỡ nút Thêm sản phẩm, Sửa, Xóa.
+- **Bản M1** không có thẻ số liệu, tab, lọc theo shop và cột Shop, Đã bán, Trạng thái.
+- **Bản M3** có đủ các phần đó, và gỡ nút Thêm sản phẩm, Sửa, Xóa.
 
 ## 6. Thành phần
 

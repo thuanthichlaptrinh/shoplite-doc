@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                                  |
+| ------- | ---------- | --------------------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                              |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                                      |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
 
 ## 3. Tổng quan
 
@@ -49,15 +50,15 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên           | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                                                             |
-| ------------- | ------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `page`        | integer | Không    | 1             | Từ 1                                                                                                                                |
-| `per_page`    | integer | Không    | 20            | 1 tới 100                                                                                                                           |
-| `keyword`     | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu. Từ M3 khớp cả tên shop |
-| `category_id` | integer | Không    | -             | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                    |
-| `sort`        | string  | Không    | `-updated_at` | `name`, `price`, `updated_at`, và thêm `-` để giảm dần. Bằng nhau thì theo `id` tăng dần                                            |
-| `tab`         | string  | Không    | `all`         | **Từ M3.** `all`, `visible`, `hidden`                                                                                               |
-| `shop_id`     | integer | Không    | -             | **Từ M3.** Từ 1                                                                                                                     |
+| Tên           | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                                                                                       |
+| ------------- | ------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`        | integer | Không    | 1             | Từ 1 tới 2.147.483.647                                                                                                                                        |
+| `per_page`    | integer | Không    | 20            | 1 tới 100                                                                                                                                                     |
+| `keyword`     | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu. Từ M3 khớp cả tên shop |
+| `category_id` | integer | Không    | -             | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                                              |
+| `sort`        | string  | Không    | `-updated_at` | `name`, `price`, `updated_at`, và thêm `-` để giảm dần. Bằng nhau thì theo `id` tăng dần                                                                      |
+| `tab`         | string  | Không    | `all`         | **Từ M3.** `all`, `visible`, `hidden`                                                                                                                         |
+| `shop_id`     | integer | Không    | -             | **Từ M3.** Từ 1                                                                                                                                               |
 
 ## 5. Request body
 

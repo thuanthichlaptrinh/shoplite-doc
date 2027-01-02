@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                                  |
+| ------- | ---------- | --------------------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                              |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                                      |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
 
 ## 3. Tổng quan
 
@@ -51,9 +52,9 @@ Không áp dụng.
 
 | Tên                      | Kiểu    | Bắt buộc | Mặc định | Quy tắc                                                                                                                               |
 | ------------------------ | ------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `page`                   | integer | Không    | 1        | Từ 1. Quá trang cuối thì `data` rỗng                                                                                                  |
+| `page`                   | integer | Không    | 1        | Từ 1 tới 2.147.483.647. Quá trang cuối thì `data` rỗng                                                                                |
 | `per_page`               | integer | Không    | 20       | 1 tới 100                                                                                                                             |
-| `keyword`                | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu                           |
+| `keyword`                | string  | Không    | -        | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu |
 | `category_id`            | integer | Không    | -        | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                      |
 | `sort`                   | string  | Không    | `newest` | `newest`, `price`, `-price`. Bằng nhau: `newest` theo `id` giảm dần, giá theo `id` tăng dần. **Từ M4** thêm `popular`, `best_selling` |
 | `shop_id`                | integer | Không    | -        | **Từ M3, nếu duyệt màn BU-14.** Chỉ sản phẩm của shop này                                                                             |

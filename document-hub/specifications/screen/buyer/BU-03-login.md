@@ -21,12 +21,13 @@ Khách. Chỉ nhận đường dẫn bắt đầu bằng một dấu `/` ở tha
 
 ## 4. Di chuyển màn hình
 
-| Từ              | Hành động                       | Tới                                          |
-| --------------- | ------------------------------- | -------------------------------------------- |
-| Thanh đầu trang | Bấm "Đăng nhập"                 | BU-03                                        |
-| BU-04           | Thêm vào giỏ khi chưa đăng nhập | BU-03, xong quay lại và tự thêm món đó       |
-| BU-03           | Đăng nhập xong                  | `return_to`, mặc định [BU-01](BU-01-home.md) |
-| BU-03           | Bấm "Đăng ký"                   | [BU-02](BU-02-register.md)                   |
+| Từ                                  | Hành động                            | Tới                                          |
+| ----------------------------------- | ------------------------------------ | -------------------------------------------- |
+| Thanh đầu trang                     | Bấm "Đăng nhập"                      | BU-03                                        |
+| Thanh đầu trang, màn hẹp hơn 1024px | Bấm icon tài khoản, chọn "Đăng nhập" | BU-03                                        |
+| BU-04                               | Thêm vào giỏ khi chưa đăng nhập      | BU-03, xong quay lại và tự thêm món đó       |
+| BU-03                               | Đăng nhập xong                       | `return_to`, mặc định [BU-01](BU-01-home.md) |
+| BU-03                               | Bấm "Đăng ký"                        | [BU-02](BU-02-register.md)                   |
 
 ## 5. Bố cục
 
