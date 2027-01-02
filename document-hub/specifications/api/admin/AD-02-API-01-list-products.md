@@ -10,11 +10,12 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung                                                  |
-| ------- | ---------- | --------------------------------------------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên                                              |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm                                      |
-| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
+| Version | Ngày       | Nội dung                                                   |
+| ------- | ---------- | ---------------------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                               |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                                       |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường  |
+| v1.2    | 2027-01-02 | Thêm shop, tab, trạng thái ẩn; giá và kho tính từ biến thể |
 
 ## 3. Tổng quan
 
@@ -26,11 +27,11 @@
 | Module / bảng chính | `catalog` / `mst_product`                                                                          |
 | Loại                | Đọc                                                                                                |
 | Idempotency         | Không áp dụng                                                                                      |
-| Chống ghi đè        | Không áp dụng. Trả `lock_version` để dùng khi sửa, xóa                                             |
+| Chống ghi đè        | Không áp dụng                                                                                      |
 
 ### 3.2 Mô tả
 
-Trả danh sách sản phẩm chưa xóa, có tìm kiếm, lọc theo danh mục và phân trang.
+Trả danh sách sản phẩm chưa xóa, có tìm kiếm, lọc theo danh mục, shop, trạng thái ẩn và phân trang.
 
 ## 4. Endpoint
 
@@ -50,15 +51,15 @@ Không áp dụng.
 
 ### 4.4 Query parameter
 
-| Tên           | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                                                                                       |
-| ------------- | ------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `page`        | integer | Không    | 1             | Từ 1 tới 2.147.483.647                                                                                                                                        |
-| `per_page`    | integer | Không    | 20            | 1 tới 100                                                                                                                                                     |
-| `keyword`     | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu. Từ M3 khớp cả tên shop |
-| `category_id` | integer | Không    | -             | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                                              |
-| `sort`        | string  | Không    | `-updated_at` | `name`, `price`, `updated_at`, và thêm `-` để giảm dần. Bằng nhau thì theo `id` tăng dần                                                                      |
-| `tab`         | string  | Không    | `all`         | **Từ M3.** `all`, `visible`, `hidden`                                                                                                                         |
-| `shop_id`     | integer | Không    | -             | **Từ M3.** Từ 1                                                                                                                                               |
+| Tên           | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                                                                                 |
+| ------------- | ------- | -------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `page`        | integer | Không    | 1             | Từ 1 tới 2.147.483.647                                                                                                                                  |
+| `per_page`    | integer | Không    | 20            | 1 tới 100                                                                                                                                               |
+| `keyword`     | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; `%` và `_` là chữ thường; khớp một phần `name`, không phân biệt hoa thường, **có** phân biệt dấu. Khớp cả tên shop |
+| `category_id` | integer | Không    | -             | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                                        |
+| `sort`        | string  | Không    | `-updated_at` | `name`, `price`, `updated_at`, và thêm `-` để giảm dần. Bằng nhau thì theo `id` tăng dần                                                                |
+| `tab`         | string  | Không    | `all`         | `all`, `visible` (không bị ẩn), `hidden`                                                                                                                |
+| `shop_id`     | integer | Không    | -             | Từ 1                                                                                                                                                    |
 
 ## 5. Request body
 
@@ -77,10 +78,14 @@ Không áp dụng.
       "id": 10,
       "category_id": 2,
       "category_name": "Điện thoại",
+      "shop_id": 3,
+      "shop_name": "Lite Digital",
       "name": "Điện thoại Lite Mini pin 5000mAh",
       "slug": "dien-thoai-lite-mini-pin-5000mah",
+      "image_url": null,
       "price": 3590000,
       "stock": 64,
+      "is_hidden": false,
       "lock_version": 0,
       "created_at": "2027-01-01T10:12:02.854Z",
       "updated_at": "2027-01-01T10:12:02.854Z"
@@ -99,14 +104,14 @@ Không áp dụng.
 | `data[].category_name`               | `mst_category.name`    | string          | Không    | Lấy bằng JOIN, không gọi riêng cho từng dòng |
 | `data[].name`                        | `name`                 | string          | Không    |                                              |
 | `data[].slug`                        | `slug`                 | string          | Không    |                                              |
-| `data[].price`                       | `price`                | integer         | Không    | Đơn vị đồng                                  |
-| `data[].stock`                       | `stock`                | integer         | Không    |                                              |
-| `data[].lock_version`                | `lock_version`         | integer         | Không    | Gửi lại khi sửa, xóa                         |
+| `data[].price`                       | `min_price`            | integer         | Không    | Đơn vị đồng                                  |
+| `data[].stock`                       | Cộng từ biến thể       | integer         | Không    |                                              |
+| `data[].lock_version`                | `lock_version`         | integer         | Không    | Phiên bản của sản phẩm, admin không dùng     |
 | `data[].created_at`                  | `created_at`           | datetime        | Không    |                                              |
 | `data[].updated_at`                  | `updated_at`           | datetime        | Không    |                                              |
-| `data[].image_url`                   | Ảnh đầu tiên           | string          | Có       | **Từ M3**                                    |
-| `data[].shop_id`, `data[].shop_name` | `mst_shop`             | integer, string | Không    | **Từ M3**                                    |
-| `data[].is_hidden`                   | `hidden_at` có giá trị | boolean         | Không    | **Từ M3**                                    |
+| `data[].image_url`                   | Ảnh đầu tiên           | string          | Có       | Luôn `null` tới M3-API-04                    |
+| `data[].shop_id`, `data[].shop_name` | `mst_shop`             | integer, string | Không    |                                              |
+| `data[].is_hidden`                   | `hidden_at` có giá trị | boolean         | Không    |                                              |
 | `data[].sold_count`                  | Tổng số đã bán         | integer         | Không    | **Từ M4**                                    |
 
 ### 6.3 Mã lỗi
@@ -121,10 +126,10 @@ Chỉ có kiểm tra query ở 4.4.
 
 ## 8. Quy tắc nghiệp vụ
 
-| Mã                                           | Áp dụng thế nào ở API này                                                       |
-| -------------------------------------------- | ------------------------------------------------------------------------------- |
-| [PRD-02](../../business-rules/01-catalog.md) | Mỗi sản phẩm có đúng một danh mục, nên luôn có `category_name`                  |
-| [PRD-11](../../business-rules/01-catalog.md) | **Từ M3**, `price` là giá thấp nhất và `stock` là tổng tồn kho của các biến thể |
+| Mã                                           | Áp dụng thế nào ở API này                                                            |
+| -------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [PRD-02](../../business-rules/01-catalog.md) | Mỗi sản phẩm có đúng một danh mục, nên luôn có `category_name`                       |
+| [PRD-11](../../business-rules/01-catalog.md) | `price` là giá thấp nhất và `stock` là tổng tồn kho, tính trên các biến thể đang bật |
 
 ### 8.1 Chuyển trạng thái
 

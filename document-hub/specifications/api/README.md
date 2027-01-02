@@ -13,7 +13,7 @@
 | Quy tắc   | Mã trong `business-rules/` mà API phải tuân theo                                                                        |
 | Milestone | Khi nào làm API                                                                                                         |
 | Kế hoạch  | `Trong kế hoạch`, hoặc `Đề xuất` khi còn chờ quyết định                                                                 |
-| Code      | Đã có trong [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api) chưa                                   |
+| Code      | Đã có trong [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api) chưa: `Có`, `Chưa`, `Đã gỡ`            |
 | Spec      | Đường dẫn file tính từ gốc repo. Trống là chưa viết                                                                     |
 
 **Viết spec mới:** chép [mẫu](../../templates/api-spec.md) vào thư mục của khu vực, đặt tên `<mã>-<tên-ngắn>.md`, rồi ghi đường dẫn vào cột Spec.

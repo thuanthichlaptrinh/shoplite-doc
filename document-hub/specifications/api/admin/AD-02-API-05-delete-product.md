@@ -6,14 +6,15 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-05 |
 | Khu vực    | admin        |
-| Trạng thái | Đã làm       |
+| Trạng thái | Đã gỡ ở M3   |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                                    |
+| ------- | ---------- | ------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                        |
+| v1.1    | 2027-01-02 | Gỡ khỏi code, người bán tự quản lý sản phẩm |
 
 ## 3. Tổng quan
 

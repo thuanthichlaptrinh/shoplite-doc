@@ -84,6 +84,6 @@ Không có ô nhập cần kiểm tra.
 
 ## 13. Chưa chốt
 
-| #   | Câu hỏi                          | Giả định đang dùng                                                             |
-| --- | -------------------------------- | ------------------------------------------------------------------------------ |
-| 1   | Cột sản phẩm, đơn hàng, doanh số | Là 0 tới M3-API-02 và M4. Nút Xem sản phẩm ẩn tới khi AD-02 lọc được theo shop |
+| #   | Câu hỏi                | Giả định đang dùng |
+| --- | ---------------------- | ------------------ |
+| 1   | Cột đơn hàng, doanh số | Là 0 tới M4        |

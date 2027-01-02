@@ -5,13 +5,13 @@ AD-01-API-03,Quản trị,POST,/admin/categories,Thêm,AD-01,category.manage,CAT
 AD-01-API-04,Quản trị,PUT,/admin/categories/{id},"Sửa, chuyển danh mục cha",AD-01,category.manage,CAT-01 → CAT-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-04-update-category.md
 AD-01-API-05,Quản trị,DELETE,/admin/categories/{id},Xóa mềm,AD-01,category.manage,CAT-05; PRD-05,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-01-API-05-delete-category.md
 AD-02-API-01,Quản trị,GET,/admin/products,"Danh sách, lọc theo từ khóa, danh mục, shop, tab",AD-02; AD-06,product.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-01-list-products.md
-AD-02-API-02,Quản trị,GET,/admin/products/{id},"Chi tiết, gỡ ở M3",AD-02,product.view,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-02-get-product.md
-AD-02-API-03,Quản trị,POST,/admin/products,"Thêm, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-03-create-product.md
-AD-02-API-04,Quản trị,PUT,/admin/products/{id},"Sửa, gỡ ở M3",AD-02,product.manage,PRD-01 → PRD-04,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-04-update-product.md
-AD-02-API-05,Quản trị,DELETE,/admin/products/{id},"Xóa mềm, gỡ ở M3",AD-02,product.manage,,M1,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-05-delete-product.md
-AD-02-API-06,Quản trị,POST,/admin/products/{id}/hide,Ẩn sản phẩm vi phạm,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-06-hide-product.md
-AD-02-API-07,Quản trị,POST,/admin/products/{id}/unhide,Cho hiện lại,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-07-unhide-product.md
-AD-02-API-08,Quản trị,GET,/admin/products/summary,"Số đang hiện, bị ẩn, hết hàng",AD-02,product.view,,M3,Trong kế hoạch,Chưa,document-hub/specifications/api/admin/AD-02-API-08-product-summary.md
+AD-02-API-02,Quản trị,GET,/admin/products/{id},"Chi tiết, gỡ ở M3",AD-02,product.view,,M1,Trong kế hoạch,Đã gỡ,document-hub/specifications/api/admin/AD-02-API-02-get-product.md
+AD-02-API-03,Quản trị,POST,/admin/products,"Thêm, gỡ ở M3",AD-02,,PRD-01 → PRD-04,M1,Trong kế hoạch,Đã gỡ,document-hub/specifications/api/admin/AD-02-API-03-create-product.md
+AD-02-API-04,Quản trị,PUT,/admin/products/{id},"Sửa, gỡ ở M3",AD-02,,PRD-01 → PRD-04,M1,Trong kế hoạch,Đã gỡ,document-hub/specifications/api/admin/AD-02-API-04-update-product.md
+AD-02-API-05,Quản trị,DELETE,/admin/products/{id},"Xóa mềm, gỡ ở M3",AD-02,,,M1,Trong kế hoạch,Đã gỡ,document-hub/specifications/api/admin/AD-02-API-05-delete-product.md
+AD-02-API-06,Quản trị,POST,/admin/products/{id}/hide,Ẩn sản phẩm vi phạm,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-06-hide-product.md
+AD-02-API-07,Quản trị,POST,/admin/products/{id}/unhide,Cho hiện lại,AD-02,product.moderate,PRD-14,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-07-unhide-product.md
+AD-02-API-08,Quản trị,GET,/admin/products/summary,"Số đang hiện, bị ẩn, hết hàng",AD-02,product.view,,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-02-API-08-product-summary.md
 AD-04-API-01,Quản trị,GET,/admin/shops,"Danh sách, lọc theo tên, trạng thái",AD-04; AD-02,shop.view,,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-04-API-01-list-shops.md
 AD-04-API-02,Quản trị,POST,/admin/shops/{id}/suspend,Khóa shop,AD-04,shop.moderate,SHOP-04; SHOP-05,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-04-API-02-suspend-shop.md
 AD-04-API-03,Quản trị,POST,/admin/shops/{id}/activate,Mở lại shop,AD-04,shop.moderate,SHOP-04,M3,Trong kế hoạch,Có,document-hub/specifications/api/admin/AD-04-API-03-activate-shop.md

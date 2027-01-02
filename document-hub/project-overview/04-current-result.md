@@ -7,9 +7,9 @@ Cập nhật 2027-01-02. Web đang trông thế nào, màn nào xem được, ph
 | Phần                | Tình trạng                           | Chi tiết                                                                                                                                                                                                                       |
 | ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Giao diện           | **20 / 27 màn**                      | Đủ xem cả ba app                                                                                                                                                                                                               |
-| Backend             | **Xong M1, M2, một phần M3, 42 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền, shop. Biến thể, ảnh, đơn hàng chưa có                                                                                                                                |
+| Backend             | **Xong M1, M2, một phần M3, 41 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền, shop, biến thể. Người bán đăng sản phẩm, ảnh, đơn hàng chưa có                                                                                                       |
 | Nối hai bên         | **12 màn**                           | Đăng nhập, người dùng, role, danh mục, sản phẩm, shop của admin; đăng nhập, mở shop, hồ sơ shop của người bán; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Các màn này chỉ chạy bằng API, dữ liệu để xem nằm ở seed |
-| Dữ liệu giữa ba app | **Chung một phần**                   | Khóa shop ở admin thì app người bán thấy ngay. Sản phẩm chưa thuộc về shop nên trang người mua chưa đổi                                                                                                                        |
+| Dữ liệu giữa ba app | **Chung một phần**                   | Khóa shop hoặc ẩn sản phẩm ở admin thì trang người mua đổi ngay. App người bán chưa sửa được sản phẩm thật                                                                                                                     |
 | Ngôn ngữ            | Tiếng Việt, tiếng Anh                | Đổi không cần tải lại trang                                                                                                                                                                                                    |
 
 ## Xem web
@@ -98,8 +98,6 @@ Trang chủ và tìm kiếm chỉ hiện phần API đã có. Chi tiết sản p
 
 ![Quản lý sản phẩm](images/AD-02.webp)
 
-![Form sản phẩm của admin](images/AD-02-form.webp)
-
 ### AD-01 Danh mục
 
 ![Danh mục](images/AD-01.webp)
@@ -116,19 +114,19 @@ Trang chủ và tìm kiếm chỉ hiện phần API đã có. Chi tiết sản p
 
 ![Đăng nhập quản trị](images/AD-03.webp)
 
-Menu và nút hiện theo quyền của người đăng nhập. Tổng quan còn dùng dữ liệu mẫu, có ghi rõ ở đầu màn. Ở màn Shop, số sản phẩm, đơn hàng, doanh số là 0 tới khi có API. Ẩn sản phẩm chờ API ở M3.
+Menu và nút hiện theo quyền của người đăng nhập. Tổng quan còn dùng dữ liệu mẫu, có ghi rõ ở đầu màn. Ở màn Shop, số đơn hàng, doanh số là 0 tới khi có API.
 
 ## Dùng thử trọn một luồng
 
 Phần đã làm đủ để thử các việc sau:
 
-| Luồng     | Các bước                                                  | Thử được     |
-| --------- | --------------------------------------------------------- | ------------ |
-| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng | Tới tìm kiếm |
-| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                        | Trọn luồng   |
-| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho       | Trọn luồng   |
-| Quản trị  | Thêm danh mục, sản phẩm, tạo role và nhân viên            | Trọn luồng   |
+| Luồng     | Các bước                                                     | Thử được     |
+| --------- | ------------------------------------------------------------ | ------------ |
+| Mua hàng  | Tìm → xem chi tiết → chọn phân loại → thêm giỏ → đặt hàng    | Tới tìm kiếm |
+| Bán hàng  | Mở shop → thêm sản phẩm → đăng bán                           | Trọn luồng   |
+| Xử lý đơn | Chờ xác nhận → xác nhận → giao, hoặc hủy và trả kho          | Trọn luồng   |
+| Quản trị  | Thêm danh mục, ẩn sản phẩm, khóa shop, tạo role và nhân viên | Trọn luồng   |
 
 ## Việc tiếp theo
 
-M1, M2 và phần shop của M3 đã xong cả hai phía. Bước kế tiếp là **sản phẩm nhiều phân loại**, bắt đầu từ M3-API-02. Các việc khác ở [danh sách task](../../task-db/tasks.md).
+M1, M2, phần shop và biến thể của M3 đã xong. Hiện **chưa có chỗ nào thêm sản phẩm mới** ngoài seed. Bước kế tiếp là người bán đăng sản phẩm, M3-API-03 và M3-API-04. Các việc khác ở [danh sách task](../../task-db/tasks.md).

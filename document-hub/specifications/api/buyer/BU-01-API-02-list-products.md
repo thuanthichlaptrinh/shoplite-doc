@@ -10,11 +10,12 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung                                                  |
-| ------- | ---------- | --------------------------------------------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên                                              |
-| v1.0    | 2027-01-01 | Sửa theo code đã làm                                      |
-| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường |
+| Version | Ngày       | Nội dung                                                          |
+| ------- | ---------- | ----------------------------------------------------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên                                                      |
+| v1.0    | 2027-01-01 | Sửa theo code đã làm                                              |
+| v1.1    | 2027-01-02 | Chặn `page` quá lớn; `%`, `_` trong từ khóa là chữ thường         |
+| v1.2    | 2027-01-02 | Chỉ hiện hàng đang bán, thêm `shop_location`, giá lấy từ biến thể |
 
 ## 3. Tổng quan
 
@@ -58,7 +59,7 @@ Không áp dụng.
 | `category_id`            | integer | Không    | -        | Từ 1. Gồm cả danh mục con cháu. Không tồn tại thì danh sách rỗng                                                                      |
 | `sort`                   | string  | Không    | `newest` | `newest`, `price`, `-price`. Bằng nhau: `newest` theo `id` giảm dần, giá theo `id` tăng dần. **Từ M4** thêm `popular`, `best_selling` |
 | `shop_id`                | integer | Không    | -        | **Từ M3, nếu duyệt màn BU-14.** Chỉ sản phẩm của shop này                                                                             |
-| `min_price`, `max_price` | integer | Không    | -        | **Từ M3.** Từ 0, tính cả hai đầu. `min_price` lớn hơn `max_price` thì danh sách rỗng                                                  |
+| `min_price`, `max_price` | integer | Không    | -        | **Từ M3-API-05.** Từ 0, tính cả hai đầu. `min_price` lớn hơn `max_price` thì danh sách rỗng                                           |
 | `min_rating`             | integer | Không    | -        | **Từ M6.** 1 tới 5                                                                                                                    |
 
 ## 5. Request body
@@ -95,9 +96,9 @@ Không áp dụng.
 | `data[].category_id`   | `category_id`   | integer | Không    |                                                        |
 | `data[].name`          | `name`          | string  | Không    |                                                        |
 | `data[].slug`          | `slug`          | string  | Không    |                                                        |
-| `data[].image_url`     | Ảnh đầu tiên    | string  | Có       | M1 luôn `null`, có ảnh từ M3                           |
-| `data[].price`         | `price`         | integer | Không    | Đơn vị đồng. Từ M3 là giá thấp nhất trong các biến thể |
-| `data[].shop_location` | `mst_shop`      | string  | Không    | **Từ M3**                                              |
+| `data[].image_url`     | Ảnh đầu tiên    | string  | Có       | Luôn `null` tới M3-API-04                              |
+| `data[].price`         | `price`         | integer | Không    | Đơn vị đồng. Giá thấp nhất trong các biến thể đang bật |
+| `data[].shop_location` | `mst_shop`      | string  | Không    | Nơi gửi hàng của shop                                  |
 | `data[].sold_count`    | Tổng số đã bán  | integer | Không    | **Từ M4**                                              |
 | `data[].rating`        | Điểm trung bình | number  | Có       | **Từ M6.** `null` khi chưa có đánh giá                 |
 
@@ -113,11 +114,11 @@ Chỉ có kiểm tra query ở 4.4.
 
 ## 8. Quy tắc nghiệp vụ
 
-| Mã                                           | Áp dụng thế nào ở API này                                        |
-| -------------------------------------------- | ---------------------------------------------------------------- |
-| [PRD-14](../../business-rules/01-catalog.md) | **Từ M3.** M1 chưa có trạng thái, mọi sản phẩm chưa xóa đều hiện |
-| [PRD-18](../../business-rules/01-catalog.md) | M1 làm từ khóa, danh mục, sắp xếp; M3 thêm khoảng giá            |
-| [PRD-19](../../business-rules/01-catalog.md) | **Từ M3**                                                        |
+| Mã                                           | Áp dụng thế nào ở API này                                     |
+| -------------------------------------------- | ------------------------------------------------------------- |
+| [PRD-14](../../business-rules/01-catalog.md) | Chỉ `PUBLISHED`, không bị ẩn, của shop `ACTIVE`               |
+| [PRD-18](../../business-rules/01-catalog.md) | M1 làm từ khóa, danh mục, sắp xếp; khoảng giá làm ở M3-API-05 |
+| [PRD-19](../../business-rules/01-catalog.md) | Áp dụng đầy đủ                                                |
 
 ### 8.1 Chuyển trạng thái
 
@@ -125,9 +126,9 @@ Không áp dụng.
 
 ## 9. Phân quyền
 
-| Vai trò | Phạm vi dữ liệu                                                                           |
-| ------- | ----------------------------------------------------------------------------------------- |
-| Khách   | Sản phẩm chưa xóa. Từ M3 chỉ sản phẩm đang đăng bán, không bị ẩn, của shop đang hoạt động |
+| Vai trò | Phạm vi dữ liệu                                                                     |
+| ------- | ----------------------------------------------------------------------------------- |
+| Khách   | Sản phẩm chưa xóa. Chỉ sản phẩm đang đăng bán, không bị ẩn, của shop đang hoạt động |
 
 ## 10. Xử lý
 

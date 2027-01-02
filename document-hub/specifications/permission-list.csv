@@ -2,8 +2,7 @@
 dashboard.view,Tổng quan,Xem tổng quan toàn sàn,,Có,Có,AD-05,AD-05-API-01,M4,Trong kế hoạch
 category.view,Danh mục,Xem danh mục,,Có,Có,AD-01,AD-01-API-01; AD-01-API-02,M2,Trong kế hoạch
 category.manage,Danh mục,"Thêm, sửa, xóa danh mục",category.view,Có,Có,AD-01,AD-01-API-03; AD-01-API-04; AD-01-API-05,M2,Trong kế hoạch
-product.view,Sản phẩm,Xem sản phẩm,,Có,Có,AD-02; AD-06,AD-02-API-01; AD-02-API-02; AD-02-API-08,M2,Trong kế hoạch
-product.manage,Sản phẩm,"Thêm, sửa, xóa sản phẩm; chỉ có ở M1, M2",product.view,Có,Có,AD-02,AD-02-API-03; AD-02-API-04; AD-02-API-05,M2,Trong kế hoạch
+product.view,Sản phẩm,Xem sản phẩm,,Có,Có,AD-02; AD-06,AD-02-API-01; AD-02-API-08,M2,Trong kế hoạch
 product.moderate,Sản phẩm,"Ẩn, cho hiện lại sản phẩm",product.view,Có,Có,AD-02,AD-02-API-06; AD-02-API-07,M3,Trong kế hoạch
 shop.view,Shop,Xem shop,,Có,Có,AD-02; AD-04,AD-04-API-01; AD-04-API-04,M3,Trong kế hoạch
 shop.moderate,Shop,"Khóa, mở lại shop",shop.view,Có,Có,AD-04,AD-04-API-02; AD-04-API-03,M3,Trong kế hoạch

@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-02-API-08 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -66,11 +67,11 @@ Không áp dụng.
 
 ### 6.2 Định nghĩa trường
 
-| Trường                        | Cột DB           | Kiểu    | Cho null | Mô tả                                                  |
-| ----------------------------- | ---------------- | ------- | -------- | ------------------------------------------------------ |
-| `data.all`                    | Đếm              | integer | Không    | Chưa xóa                                               |
-| `data.visible`, `data.hidden` | Theo `hidden_at` | integer | Không    | Cộng lại bằng `all`                                    |
-| `data.sold_out`               | Đếm              | integer | Không    | Đang hiện và tổng tồn kho các biến thể đang bán bằng 0 |
+| Trường                        | Cột DB           | Kiểu    | Cho null | Mô tả                                                                                            |
+| ----------------------------- | ---------------- | ------- | -------- | ------------------------------------------------------------------------------------------------ |
+| `data.all`                    | Đếm              | integer | Không    | Chưa xóa                                                                                         |
+| `data.visible`, `data.hidden` | Theo `hidden_at` | integer | Không    | Cộng lại bằng `all`. `visible` là không bị quản trị ẩn, gồm cả bản nháp và hàng của shop bị khóa |
+| `data.sold_out`               | Đếm              | integer | Không    | Đang hiện và tổng tồn kho các biến thể đang bán bằng 0                                           |
 
 ### 6.3 Mã lỗi
 
@@ -130,7 +131,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+Có feature test trong `product.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

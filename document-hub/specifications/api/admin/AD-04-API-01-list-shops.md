@@ -10,10 +10,11 @@
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung             |
-| ------- | ---------- | -------------------- |
-| v0.1    | 2027-01-01 | Bản đầu tiên         |
-| v1.0    | 2027-01-02 | Sửa theo code đã làm |
+| Version | Ngày       | Nội dung                 |
+| ------- | ---------- | ------------------------ |
+| v0.1    | 2027-01-01 | Bản đầu tiên             |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm     |
+| v1.1    | 2027-01-02 | `product_count` đếm thật |
 
 ## 3. Tổng quan
 
@@ -92,7 +93,7 @@ Không áp dụng.
 | ------------------------------------------------ | ----------------- | ------- | -------- | ----------------------------------------------------------------------------------------- |
 | `id`, `name`, `location`, `status`, `created_at` | Cùng tên          | -       | Không    |                                                                                           |
 | `owner_email`                                    | `mst_user.email`  | string  | Không    | Lấy qua `public-api` của `identity`, một lần cho cả trang                                 |
-| `product_count`                                  | Đếm `mst_product` | integer | Không    | Chưa xóa, gồm cả nháp và bị ẩn. **Là 0 tới khi sản phẩm thuộc về shop (M3-API-02)**       |
+| `product_count`                                  | Đếm `mst_product` | integer | Không    | Chưa xóa, gồm cả nháp và bị ẩn.                                                           |
 | `order_count`, `revenue`                         | Tính từ `t_order` | integer | Không    | 30 ngày gần nhất, không gồm đơn hủy và đơn chưa thanh toán. **M3 luôn là 0, có số từ M4** |
 
 ### 6.3 Mã lỗi
