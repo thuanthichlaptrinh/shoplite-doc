@@ -59,6 +59,8 @@ Chưa đặt ngày hoàn thành vì tùy thời gian học của bạn mỗi tu�
 
 **Đặc tả:** [Shop](../document-hub/specifications/business-rules/03-shop.md), [Catalog](../document-hub/specifications/business-rules/01-catalog.md) phần M3
 
+Đã xong: mở shop, hồ sơ shop, đăng nhập người bán, admin khóa và mở lại shop. Còn lại: biến thể, sản phẩm của shop, ảnh, tìm kiếm.
+
 **Dễ sai:** nhận `shop_id` từ client; chuyển giá và tồn kho sang biến thể mà làm mất dữ liệu cũ; tin đuôi file khi upload.
 
 **Xong khi:** người bán A không sửa được sản phẩm của người bán B, kể cả khi gọi thẳng API, và có test cho việc đó.

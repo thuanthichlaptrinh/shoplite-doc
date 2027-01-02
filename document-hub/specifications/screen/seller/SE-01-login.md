@@ -9,7 +9,7 @@
 | Đường dẫn  | `/login` |
 | Người dùng | Khách    |
 | Milestone  | M3       |
-| Trạng thái | Nháp     |
+| Trạng thái | Đã làm   |
 
 ## 2. Mục đích
 
@@ -41,6 +41,7 @@ Không cần đăng nhập. Chỉ nhận đường dẫn bắt đầu bằng m�
 | I01 | Email      | Ô nhập     | Có    | Có       | Rỗng     | `email`    | `autocomplete="username"`                                  |
 | I02 | Mật khẩu   | Ô mật khẩu | Có    | Có       | Rỗng     | `password` | Có nút hiện, ẩn. `autocomplete="current-password"`         |
 | I03 | Đăng nhập  | Nút        | -     | -        | -        | -          | Khóa khi đang gửi                                          |
+| I05 | Đăng ký    | Liên kết   | -     | -        | -        | -          | Sang BU-02 ở app người mua                                 |
 | I04 | Giới thiệu | Chữ        | -     | -        | -        | -          | Ba lợi ích khi bán trên ShopLite, chỉ hiện ở màn hình rộng |
 
 ## 7. Validation
@@ -67,9 +68,10 @@ Không cần đăng nhập. Chỉ nhận đường dẫn bắt đầu bằng m�
 
 ## 10. Thông báo
 
-| Message key                  | Nội dung                       | Hiện ở đâu |
-| ---------------------------- | ------------------------------ | ---------- |
-| `errors.INVALID_CREDENTIALS` | Email hoặc mật khẩu không đúng | Trên form  |
+| Message key                       | Nội dung                                               | Hiện ở đâu |
+| --------------------------------- | ------------------------------------------------------ | ---------- |
+| `errors.INVALID_CREDENTIALS`      | Email hoặc mật khẩu không đúng                         | Trên form  |
+| `errors.PASSWORD_CHANGE_REQUIRED` | Hãy đăng nhập trang quản trị và đổi mật khẩu tạm trước | Trên form  |
 
 ## 11. Trạng thái và lỗi
 
@@ -77,18 +79,13 @@ Không cần đăng nhập. Chỉ nhận đường dẫn bắt đầu bằng m�
 | ----------------------- | ---------------------------------------------------------------------- |
 | Đang khôi phục phiên    | Khung tải toàn trang, không nháy form đăng nhập                        |
 | Sai email hoặc mật khẩu | Thông báo trên form, giữ email, xóa mật khẩu, không nói rõ sai cái nào |
-| Mất mạng                | Thông báo nổi, giữ nguyên form                                         |
+| Mất mạng                | Thông báo trên form, giữ email                                         |
 
 ## 12. Liên quan
 
 - Quy tắc: [AUTH-04 → AUTH-06](../../business-rules/02-identity.md), [SHOP-01](../../business-rules/03-shop.md)
 - Test case: TC-AUTH-002
 - Task: M3-UI-01
-
-**Cần sửa khi nối API:**
-
-- Bỏ hai tài khoản mẫu và thông báo "sẽ có ở milestone M2".
-- Thêm liên kết Đăng ký.
 
 ## 13. Chưa chốt
 

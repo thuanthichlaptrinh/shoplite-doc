@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-04-API-01 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -50,7 +51,7 @@ Không áp dụng.
 
 | Tên        | Kiểu    | Bắt buộc | Mặc định      | Quy tắc                                                                                 |
 | ---------- | ------- | -------- | ------------- | --------------------------------------------------------------------------------------- |
-| `page`     | integer | Không    | 1             | Từ 1                                                                                    |
+| `page`     | integer | Không    | 1             | Từ 1 tới 2.147.483.647                                                                  |
 | `per_page` | integer | Không    | 20            | 1 tới 100                                                                               |
 | `keyword`  | string  | Không    | -             | Tối đa 100; bỏ khoảng trắng hai đầu; không phân biệt hoa thường. Khớp một phần tên shop |
 | `status`   | string  | Không    | -             | `ACTIVE`, `SUSPENDED`                                                                   |
@@ -91,7 +92,7 @@ Không áp dụng.
 | ------------------------------------------------ | ----------------- | ------- | -------- | ----------------------------------------------------------------------------------------- |
 | `id`, `name`, `location`, `status`, `created_at` | Cùng tên          | -       | Không    |                                                                                           |
 | `owner_email`                                    | `mst_user.email`  | string  | Không    | Lấy qua `public-api` của `identity`, một lần cho cả trang                                 |
-| `product_count`                                  | Đếm `mst_product` | integer | Không    | Chưa xóa, gồm cả nháp và bị ẩn                                                            |
+| `product_count`                                  | Đếm `mst_product` | integer | Không    | Chưa xóa, gồm cả nháp và bị ẩn. **Là 0 tới khi sản phẩm thuộc về shop (M3-API-02)**       |
 | `order_count`, `revenue`                         | Tính từ `t_order` | integer | Không    | 30 ngày gần nhất, không gồm đơn hủy và đơn chưa thanh toán. **M3 luôn là 0, có số từ M4** |
 
 ### 6.3 Mã lỗi
@@ -153,7 +154,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+Có feature test trong `shop.spec.ts` của `shoplite-api`.
 
 ## 14. Liên quan và chưa chốt
 

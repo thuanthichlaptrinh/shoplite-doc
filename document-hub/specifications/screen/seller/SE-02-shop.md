@@ -9,7 +9,7 @@
 | Đường dẫn  | `/open-shop`, `/shop`      |
 | Người dùng | Người đã đăng nhập; SELLER |
 | Milestone  | M3                         |
-| Trạng thái | Nháp                       |
+| Trạng thái | Đã làm                     |
 
 ## 2. Mục đích
 
@@ -35,12 +35,13 @@ Người mới nhập vài thông tin để mở shop và bán được ngay. Ch
 
 ### Form
 
-| ID  | Tên          | Loại               | Input | Bắt buộc | Mặc định | Nguồn         | Mô tả                    |
-| --- | ------------ | ------------------ | ----- | -------- | -------- | ------------- | ------------------------ |
-| I01 | Tên shop     | Ô nhập             | Có    | Có       | Rỗng     | `name`        | Tối đa 100 ký tự, có đếm |
-| I02 | Nơi gửi hàng | Ô chọn có tìm kiếm | Có    | Có       | Trống    | `location`    | 6 thành phố cố định      |
-| I03 | Giới thiệu   | Ô nhiều dòng       | Có    | Không    | Rỗng     | `description` | Tối đa 500 ký tự, có đếm |
-| I04 | Mở shop, Lưu | Nút                | -     | -        | -        | -             |                          |
+| ID  | Tên          | Loại               | Input | Bắt buộc | Mặc định | Nguồn         | Mô tả                                          |
+| --- | ------------ | ------------------ | ----- | -------- | -------- | ------------- | ---------------------------------------------- |
+| I01 | Tên shop     | Ô nhập             | Có    | Có       | Rỗng     | `name`        | Tối đa 100 ký tự, có đếm                       |
+| I02 | Nơi gửi hàng | Ô chọn có tìm kiếm | Có    | Có       | Trống    | `location`    | 6 thành phố cố định                            |
+| I03 | Giới thiệu   | Ô nhiều dòng       | Có    | Không    | Rỗng     | `description` | Tối đa 500 ký tự, có đếm                       |
+| I04 | Mở shop, Lưu | Nút                | -     | -        | -        | -             |                                                |
+| I05 | Đăng xuất    | Nút                | -     | -        | -        | -             | Chỉ ở `/open-shop`, để đổi sang tài khoản khác |
 
 ### Chỉ ở `/shop`
 
@@ -74,11 +75,12 @@ Người mới nhập vài thông tin để mở shop và bán được ngay. Ch
 
 ## 10. Thông báo
 
-| Message key         | Nội dung             | Hiện ở đâu    |
-| ------------------- | -------------------- | ------------- |
-| `shop.opened`       | Đã mở shop           | Thông báo nổi |
-| `shop.saved`        | Đã lưu hồ sơ shop    | Thông báo nổi |
-| `validation.unique` | Giá trị đã được dùng | Dưới ô tên    |
+| Message key                    | Nội dung             | Hiện ở đâu    |
+| ------------------------------ | -------------------- | ------------- |
+| `shop.opened`                  | Đã mở shop           | Thông báo nổi |
+| `shop.saved`                   | Đã lưu hồ sơ shop    | Thông báo nổi |
+| `business.shop_already_opened` | Bạn đã có shop       | Thông báo nổi |
+| `validation.unique`            | Giá trị đã được dùng | Dưới ô tên    |
 
 ## 11. Trạng thái và lỗi
 
@@ -92,7 +94,7 @@ Người mới nhập vài thông tin để mở shop và bán được ngay. Ch
 ## 12. Liên quan
 
 - Quy tắc: [SHOP-01 → SHOP-04](../../business-rules/03-shop.md), [SHOP-07](../../business-rules/03-shop.md)
-- Test case: TC-SHOP-002
+- Test case: TC-SHOP-002, TC-SHOP-008, TC-SHOP-009
 - Task: M3-UI-01
 
 ## 13. Chưa chốt

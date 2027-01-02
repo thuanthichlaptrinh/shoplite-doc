@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | SE-02-API-01 |
 | Khu vực    | seller       |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -143,7 +144,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Cần thử: tài khoản chưa có shop nhận `data: null`.
+Có feature test: tài khoản chưa có shop nhận `data: null`.
 
 ## 14. Liên quan và chưa chốt
 

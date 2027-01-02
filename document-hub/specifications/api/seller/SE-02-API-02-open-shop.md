@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | SE-02-API-02 |
 | Khu vực    | seller       |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -140,14 +141,14 @@ Module `shop` không ghi thẳng bảng `mst_user`. Nó gọi `public-api` của
 
 ### 10.2 Transaction và khóa
 
-Một transaction. Hai request cùng lúc: unique index trên `owner_id` cho đúng một bên thành công.
+Một transaction. `identity` khóa dòng người dùng trước, nên request thứ hai chờ rồi thấy shop đã có. Unique index trên `owner_id` là lớp chặn cuối.
 
 ### 10.3 Bảng đọc và ghi
 
-| Bảng            | Thao tác | Điều kiện                            |
-| --------------- | -------- | ------------------------------------ |
-| `mst_shop`      | INSERT   | `status = ACTIVE`                    |
-| `mst_user_role` | INSERT   | Qua `identity`, chỉ thêm khi chưa có |
+| Bảng            | Thao tác | Điều kiện                                                            |
+| --------------- | -------- | -------------------------------------------------------------------- |
+| `mst_shop`      | INSERT   | `status = ACTIVE`                                                    |
+| `mst_user_role` | INSERT   | Qua `identity`, chỉ thêm khi chưa có. Ghi cả `t_audit_log` (USER-09) |
 
 ### 10.4 Việc làm sau commit
 
@@ -167,7 +168,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-SHOP-002.
+TC-SHOP-002, TC-SHOP-008.
 
 ## 14. Liên quan và chưa chốt
 

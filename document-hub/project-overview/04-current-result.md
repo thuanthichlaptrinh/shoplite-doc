@@ -4,13 +4,13 @@ Cập nhật 2027-01-02. Web đang trông thế nào, màn nào xem được, ph
 
 ## Tóm tắt
 
-| Phần                | Tình trạng              | Chi tiết                                                                                                                                                                   |
-| ------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Giao diện           | **20 / 27 màn**         | Đủ xem cả ba app                                                                                                                                                           |
-| Backend             | **Xong M1, M2, 35 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền. Shop, đơn hàng chưa có                                                                                           |
-| Nối hai bên         | **9 màn**               | Đăng nhập, người dùng, role, danh mục, sản phẩm của admin; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Các màn này chỉ chạy bằng API, dữ liệu để xem nằm ở seed |
-| Dữ liệu giữa ba app | **Chưa chung**          | Khóa shop ở admin chưa ảnh hưởng tới app người bán, người mua                                                                                                              |
-| Ngôn ngữ            | Tiếng Việt, tiếng Anh   | Đổi không cần tải lại trang                                                                                                                                                |
+| Phần                | Tình trạng                           | Chi tiết                                                                                                                                                                                                                       |
+| ------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Giao diện           | **20 / 27 màn**                      | Đủ xem cả ba app                                                                                                                                                                                                               |
+| Backend             | **Xong M1, M2, một phần M3, 42 API** | Danh mục, sản phẩm, đăng nhập, người dùng, role và quyền, shop. Biến thể, ảnh, đơn hàng chưa có                                                                                                                                |
+| Nối hai bên         | **12 màn**                           | Đăng nhập, người dùng, role, danh mục, sản phẩm, shop của admin; đăng nhập, mở shop, hồ sơ shop của người bán; đăng ký, đăng nhập, trang chủ, tìm kiếm của người mua. Các màn này chỉ chạy bằng API, dữ liệu để xem nằm ở seed |
+| Dữ liệu giữa ba app | **Chung một phần**                   | Khóa shop ở admin thì app người bán thấy ngay. Sản phẩm chưa thuộc về shop nên trang người mua chưa đổi                                                                                                                        |
+| Ngôn ngữ            | Tiếng Việt, tiếng Anh                | Đổi không cần tải lại trang                                                                                                                                                                                                    |
 
 ## Xem web
 
@@ -19,7 +19,7 @@ Bật `shoplite-api` trước bằng `make init` (lần đầu) hoặc `make up`
 | App       | Lệnh              | Địa chỉ               | Vào bằng                                                                                    |
 | --------- | ----------------- | --------------------- | ------------------------------------------------------------------------------------------- |
 | Người mua | `pnpm dev:buyer`  | http://localhost:5276 | Không cần đăng nhập; đăng ký được                                                           |
-| Người bán | `pnpm dev:seller` | http://localhost:5275 | Chọn "Chủ shop đã có dữ liệu". App này chưa cần backend                                     |
+| Người bán | `pnpm dev:seller` | http://localhost:5275 | `chushop@example.test` đã có shop, `nguoimua@example.test` chưa có                          |
 | Quản trị  | `pnpm dev:admin`  | http://localhost:5274 | Tài khoản do seed tạo, xem [README](https://github.com/thuanthichlaptrinh/shoplite-ui#chạy) |
 
 ## Người mua
@@ -82,7 +82,7 @@ Trang chủ và tìm kiếm chỉ hiện phần API đã có. Chi tiết sản p
 
 ![Đăng nhập](images/SE-01.webp)
 
-**Còn thiếu:** đăng nhập thật. Hiện chỉ vào bằng tài khoản mẫu, không có mật khẩu.
+Đăng nhập, mở shop và hồ sơ shop chạy bằng API. Sản phẩm, đơn hàng và tổng quan còn là dữ liệu mẫu, giống nhau ở mọi shop, có ghi rõ ở đầu màn.
 
 ## Quản trị
 
@@ -116,7 +116,7 @@ Trang chủ và tìm kiếm chỉ hiện phần API đã có. Chi tiết sản p
 
 ![Đăng nhập quản trị](images/AD-03.webp)
 
-Menu và nút hiện theo quyền của người đăng nhập. Tổng quan và Shop còn dùng dữ liệu mẫu, có ghi rõ ở đầu màn. Ẩn sản phẩm chờ API ở M3.
+Menu và nút hiện theo quyền của người đăng nhập. Tổng quan còn dùng dữ liệu mẫu, có ghi rõ ở đầu màn. Ở màn Shop, số sản phẩm, đơn hàng, doanh số là 0 tới khi có API. Ẩn sản phẩm chờ API ở M3.
 
 ## Dùng thử trọn một luồng
 
@@ -131,4 +131,4 @@ Phần đã làm đủ để thử các việc sau:
 
 ## Việc tiếp theo
 
-M1 và M2 đã xong cả hai phía. Bước kế tiếp là **shop và sản phẩm nhiều phân loại ở M3**, bắt đầu từ M3-API-01. Các việc khác ở [danh sách task](../../task-db/tasks.md).
+M1, M2 và phần shop của M3 đã xong cả hai phía. Bước kế tiếp là **sản phẩm nhiều phân loại**, bắt đầu từ M3-API-02. Các việc khác ở [danh sách task](../../task-db/tasks.md).

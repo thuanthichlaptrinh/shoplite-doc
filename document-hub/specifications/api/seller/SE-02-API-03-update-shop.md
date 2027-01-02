@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | SE-02-API-03 |
 | Khu vực    | seller       |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -114,6 +115,7 @@ Không áp dụng.
 | Status | `code`                      | Khi nào                           | `field` / `message_key`            | Frontend xử lý             |
 | ------ | --------------------------- | --------------------------------- | ---------------------------------- | -------------------------- |
 | 400    | `BAD_REQUEST`               | JSON hỏng                         | -                                  | Thông báo lỗi chung        |
+| 403    | `FORBIDDEN`                 | Token chưa có vai trò `SELLER`    | -                                  | Thông báo lỗi chung        |
 | 404    | `NOT_FOUND`                 | Chưa mở shop                      | -                                  | Sang màn mở shop           |
 | 409    | `DB_OPTIMISTIC_LOCK_FAILED` | `lock_version` đã cũ              | `lock_version` / `optimistic_lock` | Thông báo, tải lại dữ liệu |
 | 422    | `VALIDATION_FAILED`         | Sai quy tắc 5.2 hoặc có trường lạ | Tên trường / `validation.*`        | Lỗi dưới ô                 |
@@ -174,7 +176,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-Chưa có test case riêng.
+TC-SHOP-009.
 
 ## 14. Liên quan và chưa chốt
 

@@ -6,13 +6,14 @@
 | ---------- | ------------ |
 | API ID     | AD-04-API-02 |
 | Khu vực    | admin        |
-| Trạng thái | Nháp         |
+| Trạng thái | Đã làm       |
 
 ## 2. Lịch sử chỉnh sửa
 
-| Version | Ngày       | Nội dung     |
-| ------- | ---------- | ------------ |
-| v0.1    | 2027-01-01 | Bản đầu tiên |
+| Version | Ngày       | Nội dung             |
+| ------- | ---------- | -------------------- |
+| v0.1    | 2027-01-01 | Bản đầu tiên         |
+| v1.0    | 2027-01-02 | Sửa theo code đã làm |
 
 ## 3. Tổng quan
 
@@ -138,7 +139,7 @@ Không áp dụng.
 
 ## 11. Lịch sử và log
 
-Ghi `updated_by`. Nếu duyệt màn AD-10 thì ghi thêm nhật ký quản trị trong cùng transaction.
+Ghi `updated_by`, tăng `lock_version`. Nếu duyệt màn AD-10 thì ghi thêm nhật ký quản trị trong cùng transaction.
 
 ## 12. Tác vụ nền, thông báo, hệ thống ngoài
 
@@ -146,7 +147,7 @@ Không áp dụng.
 
 ## 13. Ghi chú test
 
-TC-SHOP-004. Cần thử thêm: shop bị khóa vẫn xác nhận và giao được đơn cũ.
+TC-SHOP-004, TC-SHOP-007. Cần thử thêm: shop bị khóa vẫn xác nhận và giao được đơn cũ.
 
 ## 14. Liên quan và chưa chốt
 

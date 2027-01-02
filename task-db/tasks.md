@@ -4,7 +4,7 @@ Nơi duy nhất ghi trạng thái. `[ ]` chưa làm, `[~]` đang làm, `[x]` xon
 
 Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-api), `UI` ở [`shoplite-ui`](https://github.com/thuanthichlaptrinh/shoplite-ui), `QA` là kiểm thử, `OPS` là hạ tầng. Cột quy tắc dẫn tới [đặc tả](../document-hub/specifications/README.md).
 
-**Việc tiếp theo: M3-API-01.**
+**Việc tiếp theo: M3-API-02.**
 
 ## M1: Nền tảng
 
@@ -42,18 +42,18 @@ Mã: `API` ở [`shoplite-api`](https://github.com/thuanthichlaptrinh/shoplite-a
 
 ## M3: Shop và sản phẩm đầy đủ
 
-|     | Mã        | Việc                                                                                   | Quy tắc                    |
-| --- | --------- | -------------------------------------------------------------------------------------- | -------------------------- |
-| [ ] | M3-API-01 | Mở shop, sửa shop, khóa shop                                                           | SHOP-01 → SHOP-07          |
-| [ ] | M3-API-02 | Thêm biến thể, migration chuyển dữ liệu sản phẩm cũ                                    | PRD-10 → PRD-13            |
-| [ ] | M3-API-03 | API `/seller/products`, đăng bán, ngừng bán                                            | PRD-10 → PRD-17            |
-| [ ] | M3-API-04 | Upload ảnh qua một port                                                                | PRD-15, PRD-16             |
-| [ ] | M3-API-05 | Tìm kiếm, lọc, sắp xếp, index                                                          | PRD-14, PRD-18, PRD-19     |
-| [ ] | M3-API-06 | Admin ẩn sản phẩm, gỡ API ghi ở `/admin/products`                                      | PRD-14                     |
-| [~] | M3-UI-01  | App seller, SE-01 Đăng nhập, SE-02 Shop. Giao diện xong, chờ nối API                   | SHOP-01 → SHOP-03, SHOP-07 |
-| [~] | M3-UI-02  | SE-03, SE-04 Sản phẩm, biến thể, ảnh. Giao diện xong, chờ nối API                      | PRD-10 → PRD-17            |
-| [~] | M3-UI-03  | Bộ lọc ở BU-13, BU-04 Chi tiết sản phẩm. Giao diện xong, chờ nối API                   | PRD-18, PRD-19             |
-| [~] | M3-UI-04  | AD-04 Quản lý shop, AD-02 dạng xem và ẩn, AD-05 Tổng quan. Giao diện xong, chờ nối API | SHOP-04, PRD-14            |
+|     | Mã        | Việc                                                                                              | Quy tắc                    |
+| --- | --------- | ------------------------------------------------------------------------------------------------- | -------------------------- |
+| [x] | M3-API-01 | Mở shop, sửa shop, khóa shop                                                                      | SHOP-01 → SHOP-07          |
+| [ ] | M3-API-02 | Thêm biến thể, migration chuyển dữ liệu sản phẩm cũ                                               | PRD-10 → PRD-13            |
+| [ ] | M3-API-03 | API `/seller/products`, đăng bán, ngừng bán                                                       | PRD-10 → PRD-17            |
+| [ ] | M3-API-04 | Upload ảnh qua một port                                                                           | PRD-15, PRD-16             |
+| [ ] | M3-API-05 | Tìm kiếm, lọc, sắp xếp, index                                                                     | PRD-14, PRD-18, PRD-19     |
+| [ ] | M3-API-06 | Admin ẩn sản phẩm, gỡ API ghi ở `/admin/products`                                                 | PRD-14                     |
+| [x] | M3-UI-01  | App seller, SE-01 Đăng nhập, SE-02 Shop                                                           | SHOP-01 → SHOP-03, SHOP-07 |
+| [~] | M3-UI-02  | SE-03, SE-04 Sản phẩm, biến thể, ảnh. Giao diện xong, chờ nối API                                 | PRD-10 → PRD-17            |
+| [~] | M3-UI-03  | Bộ lọc ở BU-13, BU-04 Chi tiết sản phẩm. Giao diện xong, chờ nối API                              | PRD-18, PRD-19             |
+| [~] | M3-UI-04  | AD-04 Quản lý shop đã nối API. AD-02 dạng xem và ẩn, AD-05 Tổng quan: giao diện xong, chờ nối API | SHOP-04, PRD-14            |
 
 ## M4: Giỏ hàng và đặt hàng (MVP)
 

@@ -9,7 +9,7 @@
 | Đường dẫn  | `/shops`                 |
 | Người dùng | Nhân viên có `shop.view` |
 | Milestone  | M3                       |
-| Trạng thái | Nháp                     |
+| Trạng thái | Đã làm                   |
 
 ## 2. Mục đích
 
@@ -79,11 +79,11 @@ Không có ô nhập cần kiểm tra.
 ## 12. Liên quan
 
 - Quy tắc: [SHOP-04](../../business-rules/03-shop.md), [SHOP-05](../../business-rules/03-shop.md)
-- Test case: TC-SHOP-004
+- Test case: TC-SHOP-004, TC-SHOP-007
 - Task: M3-UI-04
 
 ## 13. Chưa chốt
 
-| #   | Câu hỏi  | Giả định đang dùng |
-| --- | -------- | ------------------ |
-| -   | Không có | -                  |
+| #   | Câu hỏi                          | Giả định đang dùng                                                             |
+| --- | -------------------------------- | ------------------------------------------------------------------------------ |
+| 1   | Cột sản phẩm, đơn hàng, doanh số | Là 0 tới M3-API-02 và M4. Nút Xem sản phẩm ẩn tới khi AD-02 lọc được theo shop |
